@@ -5,7 +5,7 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
 from .audit_metadata import AuditMetadata, AuditMetadataDict
-from .enums.sitemap2 import Sitemap2OrStr
+from .enums.sitemap2 import Sitemap2, Sitemap2OrStr
 from .location import Location, LocationDict
 from .threat_protection_override import ThreatProtectionOverride, ThreatProtectionOverrideDict
 
@@ -18,22 +18,22 @@ class MapRequest(SdkBaseModel):
     """Specify a search query to order the results by relevance. Example: 'blog' will return URLs that contain the word
     'blog' in the URL ordered by relevance."""
 
-    sitemap: Optional[Sitemap2OrStr] = UNSET
+    sitemap: Sitemap2OrStr = Sitemap2.INCLUDE
     """Sitemap mode when mapping. If you set it to ``skip``, the sitemap won't be used to find URLs. If you set it to
     ``only``, only URLs that are in the sitemap will be returned. By default (``include``), the sitemap and other
     methods will be used together to find URLs."""
 
-    include_subdomains: Optional[bool] = Field(default=UNSET, alias="includeSubdomains")
+    include_subdomains: bool = Field(default=True, alias="includeSubdomains")
     """Include subdomains of the website"""
 
-    ignore_query_parameters: Optional[bool] = Field(default=UNSET, alias="ignoreQueryParameters")
+    ignore_query_parameters: bool = Field(default=True, alias="ignoreQueryParameters")
     """Do not return URLs with query parameters"""
 
-    ignore_cache: Optional[bool] = Field(default=UNSET, alias="ignoreCache")
+    ignore_cache: bool = Field(default=False, alias="ignoreCache")
     """Bypass the sitemap cache to retrieve fresh URLs. Sitemap data is cached for up to 7 days; use this parameter when
     your sitemap has been recently updated."""
 
-    limit: Optional[int] = UNSET
+    limit: int = 5000
     """Maximum number of links to return"""
 
     timeout: Optional[int] = UNSET
@@ -64,6 +64,6 @@ class MapRequestDict(TypedDict):
     ignore_cache: NotRequired[bool]
     limit: NotRequired[int]
     timeout: NotRequired[int]
-    location: NotRequired[Location | LocationDict]
-    audit_metadata: NotRequired[AuditMetadata | AuditMetadataDict]
-    threat_protection: NotRequired[ThreatProtectionOverride | ThreatProtectionOverrideDict]
+    location: NotRequired[LocationDict]
+    audit_metadata: NotRequired[AuditMetadataDict]
+    threat_protection: NotRequired[ThreatProtectionOverrideDict]

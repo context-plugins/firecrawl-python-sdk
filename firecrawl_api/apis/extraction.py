@@ -10,10 +10,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     json_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..errors.extract_data_error import ExtractDataErrorBody, extract_data_error_mapper
 from ..models.extract_request import ExtractRequest, ExtractRequestDict
@@ -33,30 +35,32 @@ class Extraction:
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Successful extraction
 
         Raises:
             ApiError: Invalid request Server error ``error`` is ``Extract400Error1 | Extract500Error1 | RawError``."""
-        return self._with_raw_response.extract_data(body, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.extract_data(body, request_options=request_options))
 
     def get_extract_status(
-        self, id: UUID, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: UUID, *, request_options: RequestOptionsOrDict | None = None
     ) -> ExtractStatusResponse:
         """Send a ``GET`` request.
 
         Args:
-            id: The ID of the extract job
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            id_: The ID of the extract job
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Successful response
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.get_extract_status(id, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.get_extract_status(id_, request_options=request_options))
 
     @property
     def with_raw_response(self) -> ExtractionWithRawResponse:
@@ -74,30 +78,32 @@ class AsyncExtraction:
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Successful extraction
 
         Raises:
             ApiError: Invalid request Server error ``error`` is ``Extract400Error1 | Extract500Error1 | RawError``."""
-        return (await self._with_raw_response.extract_data(body, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.extract_data(body, request_options=request_options))
 
     async def get_extract_status(
-        self, id: UUID, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: UUID, *, request_options: RequestOptionsOrDict | None = None
     ) -> ExtractStatusResponse:
         """Send a ``GET`` request.
 
         Args:
-            id: The ID of the extract job
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            id_: The ID of the extract job
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Successful response
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.get_extract_status(id, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.get_extract_status(id_, request_options=request_options))
 
     @property
     def with_raw_response(self) -> AsyncExtractionWithRawResponse:
@@ -112,7 +118,8 @@ class ExtractionWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -128,20 +135,21 @@ class ExtractionWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
         )
 
     def get_extract_status(
-        self, id: UUID, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: UUID, *, request_options: RequestOptionsOrDict | None = None
     ) -> ApiResult[ExtractStatusResponse, RawError]:
         """Send a ``GET`` request.
 
         Args:
-            id: The ID of the extract job
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            id_: The ID of the extract job
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
             url_template=self._server.default("/extract/{id}"),
-            path_params=[param[UUID]("id", id)],
+            path_params=[param[UUID]("id", id_)],
             auth_scheme=self._auth.bearer_auth,
             decoder=json_decoder[ExtractStatusResponse],
             error_mapper=raw_error_response,
@@ -157,7 +165,8 @@ class AsyncExtractionWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -167,28 +176,29 @@ class AsyncExtractionWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[ExtractRequest | ExtractRequestDict](body),
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[ExtractResponse],
+            decoder=async_json_decoder[ExtractResponse],
             error_mapper=extract_data_error_mapper,
             request_options=request_options,
         )
 
     async def get_extract_status(
-        self, id: UUID, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: UUID, *, request_options: RequestOptionsOrDict | None = None
     ) -> ApiResult[ExtractStatusResponse, RawError]:
         """Send a ``GET`` request.
 
         Args:
-            id: The ID of the extract job
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            id_: The ID of the extract job
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
             url_template=self._server.default("/extract/{id}"),
-            path_params=[param[UUID]("id", id)],
+            path_params=[param[UUID]("id", id_)],
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[ExtractStatusResponse],
+            decoder=async_json_decoder[ExtractStatusResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

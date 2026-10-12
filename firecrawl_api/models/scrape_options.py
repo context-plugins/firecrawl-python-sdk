@@ -7,7 +7,7 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
 from .audit_metadata import AuditMetadata, AuditMetadataDict
-from .enums.proxy import ProxyOrStr
+from .enums.proxy import Proxy, ProxyOrStr
 from .location import Location, LocationDict
 from .parser import Parser, ParserDict
 from .profile import Profile, ProfileDict
@@ -23,11 +23,11 @@ class ScrapeOptions(SdkBaseModel):
     ``'markdown'``) or as objects with additional options (e.g., ``{ type: 'json', schema: {...} }``). Some formats
     require specific options to be set. Example: ``['markdown', { type: 'json', schema: {...} }]``."""
 
-    only_main_content: Optional[bool] = Field(default=UNSET, alias="onlyMainContent")
+    only_main_content: bool = Field(default=True, alias="onlyMainContent")
     """Only return the main content of the page excluding headers, navs, footers, etc. This is a deterministic
     HTML-level filter applied before markdown is generated; no LLM is involved."""
 
-    only_clean_content: Optional[bool] = Field(default=UNSET, alias="onlyCleanContent")
+    only_clean_content: bool = Field(default=False, alias="onlyCleanContent")
     """Beta. Run an additional LLM-based pass over the generated markdown to remove residual boilerplate that
     ``onlyMainContent`` can miss (cookie banners, ad blocks, social share widgets, breadcrumbs, newsletter signups,
     comment sections, related-article lists). Headings, lists, tables, code blocks, image references, and inline links
@@ -41,7 +41,7 @@ class ScrapeOptions(SdkBaseModel):
     exclude_tags: Optional[list[str]] = Field(default=UNSET, alias="excludeTags")
     """Tags to exclude from the output."""
 
-    max_age: Optional[int] = Field(default=UNSET, alias="maxAge")
+    max_age: int = Field(default=172800000, alias="maxAge")
     """Returns a cached version of the page if it is younger than this age in milliseconds. If a cached version of the
     page is older than this value, the page will be scraped. If you do not need extremely fresh data, enabling this can
     speed up your scrapes by 500%. Defaults to 2 days."""
@@ -55,18 +55,18 @@ class ScrapeOptions(SdkBaseModel):
     headers: Optional[Any] = UNSET
     """Headers to send with the request. Can be used to send cookies, user-agent, etc."""
 
-    wait_for: Optional[int] = Field(default=UNSET, alias="waitFor")
+    wait_for: int = Field(default=0, alias="waitFor")
     """Specify a delay in milliseconds before fetching the content, allowing the page sufficient time to load. This
     waiting time is in addition to Firecrawl's smart wait feature."""
 
-    mobile: Optional[bool] = UNSET
+    mobile: bool = False
     """Set to true if you want to emulate scraping from a mobile device. Useful for testing responsive pages and taking
     mobile screenshots."""
 
-    skip_tls_verification: Optional[bool] = Field(default=UNSET, alias="skipTlsVerification")
+    skip_tls_verification: bool = Field(default=True, alias="skipTlsVerification")
     """Skip TLS certificate verification when making requests."""
 
-    timeout: Optional[int] = UNSET
+    timeout: int = 60000
     """Timeout in milliseconds for the request. Minimum is 1000 (1 second). Default is 60000 (60 seconds). Maximum is
     300000 (300 seconds)."""
 
@@ -82,14 +82,14 @@ class ScrapeOptions(SdkBaseModel):
     """Location settings for the request. When specified, this will use an appropriate proxy if available and emulate
     the corresponding language and timezone settings. Defaults to 'US' if not specified."""
 
-    remove_base64_images: Optional[bool] = Field(default=UNSET, alias="removeBase64Images")
+    remove_base64_images: bool = Field(default=True, alias="removeBase64Images")
     """Removes all base 64 images from the markdown output, which may be overwhelmingly long. This does not affect html
     or rawHtml formats. The image's alt text remains in the output, but the URL is replaced with a placeholder."""
 
-    block_ads: Optional[bool] = Field(default=UNSET, alias="blockAds")
+    block_ads: bool = Field(default=True, alias="blockAds")
     """Enables ad-blocking and cookie popup blocking."""
 
-    proxy: Optional[ProxyOrStr] = UNSET
+    proxy: ProxyOrStr = Proxy.AUTO
     """Specifies the type of proxy to use.
 
      - **basic**: Proxies for scraping sites with none to basic anti-bot solutions. Fast and usually works.
@@ -98,12 +98,12 @@ class ScrapeOptions(SdkBaseModel):
      - **auto**: Firecrawl will automatically retry scraping with enhanced proxies if the basic proxy fails. Enhanced
             proxies carry no credit surcharge, so either way only the regular cost is billed."""
 
-    store_in_cache: Optional[bool] = Field(default=UNSET, alias="storeInCache")
+    store_in_cache: bool = Field(default=True, alias="storeInCache")
     """If true, the page will be stored in the Firecrawl index and cache. Setting this to false is useful if your
     scraping activity may have data protection concerns. Using some parameters associated with sensitive scraping (e.g.
     actions, headers) will force this parameter to be false."""
 
-    lockdown: Optional[bool] = UNSET
+    lockdown: bool = False
     """If true, serves the request from Firecrawl's cache only and never makes an outbound request to the target URL.
     Designed for compliance-constrained or air-gapped environments where the scrape request itself could leak sensitive
     information. On cache miss, returns a 404 with error code SCRAPE_LOCKDOWN_CACHE_MISS (the URL is never logged on
@@ -131,7 +131,7 @@ class ScrapeOptions(SdkBaseModel):
 
 
 class ScrapeOptionsDict(TypedDict):
-    formats: NotRequired[list[Format1 | Format1Dict]]
+    formats: NotRequired[list[Format1Dict]]
     only_main_content: NotRequired[bool]
     only_clean_content: NotRequired[bool]
     include_tags: NotRequired[list[str]]
@@ -143,15 +143,15 @@ class ScrapeOptionsDict(TypedDict):
     mobile: NotRequired[bool]
     skip_tls_verification: NotRequired[bool]
     timeout: NotRequired[int]
-    parsers: NotRequired[list[Parser | ParserDict]]
-    actions: NotRequired[list[Action | ActionDict]]
-    location: NotRequired[Location | LocationDict]
+    parsers: NotRequired[list[ParserDict]]
+    actions: NotRequired[list[ActionDict]]
+    location: NotRequired[LocationDict]
     remove_base64_images: NotRequired[bool]
     block_ads: NotRequired[bool]
     proxy: NotRequired[ProxyOrStr]
     store_in_cache: NotRequired[bool]
     lockdown: NotRequired[bool]
-    redact_pii: NotRequired[RedactPii | RedactPiiDict]
-    profile: NotRequired[Profile | ProfileDict]
-    threat_protection: NotRequired[ThreatProtectionOverride | ThreatProtectionOverrideDict]
-    audit_metadata: NotRequired[AuditMetadata | AuditMetadataDict]
+    redact_pii: NotRequired[RedactPiiDict]
+    profile: NotRequired[ProfileDict]
+    threat_protection: NotRequired[ThreatProtectionOverrideDict]
+    audit_metadata: NotRequired[AuditMetadataDict]

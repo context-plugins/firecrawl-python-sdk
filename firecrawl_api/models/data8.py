@@ -18,6 +18,6 @@ class Data8(SdkBaseModel):
 
 
 class Data8Dict(TypedDict):
-    web: NotRequired[list[Web1 | Web1Dict]]
-    images: NotRequired[list[Images6 | Images6Dict]]
-    news: NotRequired[list[News1 | News1Dict]]
+    web: NotRequired[list[Web1Dict]]
+    images: NotRequired[list[Images6Dict]]
+    news: NotRequired[list[News1Dict]]

@@ -13,4 +13,4 @@ class TeamThreatProtectionResponse(SdkBaseModel):
 
 class TeamThreatProtectionResponseDict(TypedDict):
     success: NotRequired[bool]
-    data: NotRequired[Data9 | Data9Dict]
+    data: NotRequired[Data9Dict]

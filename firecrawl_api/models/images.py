@@ -1,16 +1,15 @@
 from __future__ import annotations
 
-from typing import Literal
-
 from pydantic import Field
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
+from .enums.type6 import Type6OrStr
 
 
 class Images(SdkBaseModel):
-    type_: Literal["images"] = Field(default="images", alias="type")
+    type_: Type6OrStr = Field(alias="type")
 
 
 class ImagesDict(TypedDict):
-    type_: NotRequired[Literal["images"]]
+    type_: Type6OrStr

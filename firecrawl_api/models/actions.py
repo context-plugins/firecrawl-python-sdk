@@ -27,6 +27,6 @@ class Actions(SdkBaseModel):
 
 class ActionsDict(TypedDict):
     screenshots: NotRequired[list[str]]
-    scrapes: NotRequired[list[Scrape1 | Scrape1Dict]]
-    javascript_returns: NotRequired[list[JavascriptReturn | JavascriptReturnDict]]
+    scrapes: NotRequired[list[Scrape1Dict]]
+    javascript_returns: NotRequired[list[JavascriptReturnDict]]
     pdfs: NotRequired[list[str]]

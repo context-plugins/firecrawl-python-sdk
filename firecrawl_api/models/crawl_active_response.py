@@ -13,4 +13,4 @@ class CrawlActiveResponse(SdkBaseModel):
 
 class CrawlActiveResponseDict(TypedDict):
     success: bool
-    crawls: NotRequired[list[Crawl | CrawlDict]]
+    crawls: NotRequired[list[CrawlDict]]

@@ -28,7 +28,7 @@ class Branding1(SdkBaseModel):
     colors: OptionalNullable[Colors] = UNSET
     """Brand colors extracted from the page."""
 
-    fonts: Optional[list[Font | None]] = UNSET
+    fonts: OptionalNullable[list[Font]] = UNSET
     """Array of font families used on the page."""
 
     typography: OptionalNullable[Typography] = UNSET
@@ -59,13 +59,13 @@ class Branding1(SdkBaseModel):
 class Branding1Dict(TypedDict):
     color_scheme: NotRequired[ColorSchemeOrStr]
     logo: NotRequired[str | None]
-    colors: NotRequired[Colors | ColorsDict | None]
-    fonts: NotRequired[list[Font | FontDict | None]]
-    typography: NotRequired[Typography | TypographyDict | None]
-    spacing: NotRequired[Spacing | SpacingDict | None]
-    components: NotRequired[Components | ComponentsDict | None]
+    colors: NotRequired[ColorsDict | None]
+    fonts: NotRequired[list[FontDict] | None]
+    typography: NotRequired[TypographyDict | None]
+    spacing: NotRequired[SpacingDict | None]
+    components: NotRequired[ComponentsDict | None]
     icons: NotRequired[Any | None]
-    images: NotRequired[Images2 | Images2Dict | None]
+    images: NotRequired[Images2Dict | None]
     animations: NotRequired[Any | None]
     layout: NotRequired[Any | None]
     personality: NotRequired[Any | None]

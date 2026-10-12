@@ -1,7 +1,17 @@
 from __future__ import annotations
 
 from ..auth import AsyncAuthSchemes, AuthSchemes
-from ..core import ApiResult, AsyncRawClient, RawClient, RequestOptionsOrDict, SecuredRawResponse, json_decoder, param
+from ..core import (
+    ApiResult,
+    AsyncRawClient,
+    RawClient,
+    RequestOptionsOrDict,
+    SecuredRawResponse,
+    async_json_decoder,
+    json_decoder,
+    param,
+    unwrap,
+)
 from ..errors.get_credit_usage_error import GetCreditUsageErrorBody, get_credit_usage_error_mapper
 from ..errors.get_historical_credit_usage_error import (
     GetHistoricalCreditUsageErrorBody,
@@ -27,7 +37,8 @@ class Billing:
         """Send a ``GET`` request.
 
         Args:
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Successful response
@@ -35,7 +46,7 @@ class Billing:
         Raises:
             ApiError: Credit usage information not found Server error ``error`` is ``TeamCreditUsage404Error1 |
                 TeamCreditUsage500Error1 | RawError``."""
-        return self._with_raw_response.get_credit_usage(request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.get_credit_usage(request_options=request_options))
 
     def get_historical_credit_usage(
         self, *, by_api_key: bool | None = False, request_options: RequestOptionsOrDict | None = None
@@ -44,16 +55,17 @@ class Billing:
 
         Args:
             by_api_key: Get historical credit usage by API key
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Successful response
 
         Raises:
             ApiError: Server error ``error`` is ``TeamCreditUsageHistorical500Error1 | RawError``."""
-        return self._with_raw_response.get_historical_credit_usage(
-            by_api_key=by_api_key, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_historical_credit_usage(by_api_key=by_api_key, request_options=request_options)
+        )
 
     def get_historical_token_usage(
         self, *, by_api_key: bool | None = False, request_options: RequestOptionsOrDict | None = None
@@ -62,22 +74,24 @@ class Billing:
 
         Args:
             by_api_key: Get historical token usage by API key
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Successful response
 
         Raises:
             ApiError: Server error ``error`` is ``TeamTokenUsageHistorical500Error1 | RawError``."""
-        return self._with_raw_response.get_historical_token_usage(
-            by_api_key=by_api_key, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_historical_token_usage(by_api_key=by_api_key, request_options=request_options)
+        )
 
     def get_token_usage(self, *, request_options: RequestOptionsOrDict | None = None) -> TeamTokenUsageResponse:
         """Send a ``GET`` request.
 
         Args:
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Successful response
@@ -85,7 +99,7 @@ class Billing:
         Raises:
             ApiError: Token usage information not found Server error ``error`` is ``TeamTokenUsage404Error1 |
                 TeamTokenUsage500Error1 | RawError``."""
-        return self._with_raw_response.get_token_usage(request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.get_token_usage(request_options=request_options))
 
     @property
     def with_raw_response(self) -> BillingWithRawResponse:
@@ -100,7 +114,8 @@ class AsyncBilling:
         """Send a ``GET`` request.
 
         Args:
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Successful response
@@ -108,7 +123,7 @@ class AsyncBilling:
         Raises:
             ApiError: Credit usage information not found Server error ``error`` is ``TeamCreditUsage404Error1 |
                 TeamCreditUsage500Error1 | RawError``."""
-        return (await self._with_raw_response.get_credit_usage(request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.get_credit_usage(request_options=request_options))
 
     async def get_historical_credit_usage(
         self, *, by_api_key: bool | None = False, request_options: RequestOptionsOrDict | None = None
@@ -117,18 +132,19 @@ class AsyncBilling:
 
         Args:
             by_api_key: Get historical credit usage by API key
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Successful response
 
         Raises:
             ApiError: Server error ``error`` is ``TeamCreditUsageHistorical500Error1 | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_historical_credit_usage(
                 by_api_key=by_api_key, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_historical_token_usage(
         self, *, by_api_key: bool | None = False, request_options: RequestOptionsOrDict | None = None
@@ -137,24 +153,26 @@ class AsyncBilling:
 
         Args:
             by_api_key: Get historical token usage by API key
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Successful response
 
         Raises:
             ApiError: Server error ``error`` is ``TeamTokenUsageHistorical500Error1 | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_historical_token_usage(
                 by_api_key=by_api_key, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def get_token_usage(self, *, request_options: RequestOptionsOrDict | None = None) -> TeamTokenUsageResponse:
         """Send a ``GET`` request.
 
         Args:
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Successful response
@@ -162,7 +180,7 @@ class AsyncBilling:
         Raises:
             ApiError: Token usage information not found Server error ``error`` is ``TeamTokenUsage404Error1 |
                 TeamTokenUsage500Error1 | RawError``."""
-        return (await self._with_raw_response.get_token_usage(request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.get_token_usage(request_options=request_options))
 
     @property
     def with_raw_response(self) -> AsyncBillingWithRawResponse:
@@ -176,7 +194,8 @@ class BillingWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
         """Send a ``GET`` request.
 
         Args:
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -196,7 +215,8 @@ class BillingWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
 
         Args:
             by_api_key: Get historical credit usage by API key
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -217,7 +237,8 @@ class BillingWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
 
         Args:
             by_api_key: Get historical token usage by API key
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -237,7 +258,8 @@ class BillingWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
         """Send a ``GET`` request.
 
         Args:
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -258,7 +280,8 @@ class AsyncBillingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         """Send a ``GET`` request.
 
         Args:
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -266,7 +289,7 @@ class AsyncBillingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
             http_method="GET",
             url_template=self._server.default("/team/credit-usage"),
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[TeamCreditUsageResponse],
+            decoder=async_json_decoder[TeamCreditUsageResponse],
             error_mapper=get_credit_usage_error_mapper,
             request_options=request_options,
         )
@@ -278,7 +301,8 @@ class AsyncBillingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
 
         Args:
             by_api_key: Get historical credit usage by API key
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -287,7 +311,7 @@ class AsyncBillingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
             url_template=self._server.default("/team/credit-usage/historical"),
             query_params=[param[bool | None]("byApiKey", by_api_key)],
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[TeamCreditUsageHistoricalResponse],
+            decoder=async_json_decoder[TeamCreditUsageHistoricalResponse],
             error_mapper=get_historical_credit_usage_error_mapper,
             request_options=request_options,
         )
@@ -299,7 +323,8 @@ class AsyncBillingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
 
         Args:
             by_api_key: Get historical token usage by API key
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -308,7 +333,7 @@ class AsyncBillingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
             url_template=self._server.default("/team/token-usage/historical"),
             query_params=[param[bool | None]("byApiKey", by_api_key)],
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[TeamTokenUsageHistoricalResponse],
+            decoder=async_json_decoder[TeamTokenUsageHistoricalResponse],
             error_mapper=get_historical_token_usage_error_mapper,
             request_options=request_options,
         )
@@ -319,7 +344,8 @@ class AsyncBillingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         """Send a ``GET`` request.
 
         Args:
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -327,7 +353,7 @@ class AsyncBillingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
             http_method="GET",
             url_template=self._server.default("/team/token-usage"),
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[TeamTokenUsageResponse],
+            decoder=async_json_decoder[TeamTokenUsageResponse],
             error_mapper=get_token_usage_error_mapper,
             request_options=request_options,
         )

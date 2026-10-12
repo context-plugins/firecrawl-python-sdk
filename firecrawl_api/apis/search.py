@@ -9,9 +9,11 @@ from ..core import (
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     json_body,
     json_decoder,
     param,
+    unwrap,
 )
 from ..errors.search_and_scrape_error import SearchAndScrapeErrorBody, search_and_scrape_error_mapper
 from ..errors.submit_search_feedback_error import SubmitSearchFeedbackErrorBody, submit_search_feedback_error_mapper
@@ -33,14 +35,15 @@ class Search:
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Successful response
 
         Raises:
             ApiError: Request timeout Server error ``error`` is ``Search408Error1 | Search500Error1 | RawError``."""
-        return self._with_raw_response.search_and_scrape(body, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.search_and_scrape(body, request_options=request_options))
 
     def submit_search_feedback(
         self,
@@ -54,7 +57,8 @@ class Search:
         Args:
             job_id: Search job id returned by /search.
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Feedback recorded
@@ -63,7 +67,7 @@ class Search:
             ApiError: Invalid request body Feedback is not available for this team Search not found for this team
                 Feedback cannot be recorded for this search Server error ``error`` is ``FeedbackErrorResponse |
                 RawError``."""
-        return self._with_raw_response.submit_search_feedback(job_id, body, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.submit_search_feedback(job_id, body, request_options=request_options))
 
     @property
     def with_raw_response(self) -> SearchWithRawResponse:
@@ -81,14 +85,15 @@ class AsyncSearch:
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Successful response
 
         Raises:
             ApiError: Request timeout Server error ``error`` is ``Search408Error1 | Search500Error1 | RawError``."""
-        return (await self._with_raw_response.search_and_scrape(body, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.search_and_scrape(body, request_options=request_options))
 
     async def submit_search_feedback(
         self,
@@ -102,7 +107,8 @@ class AsyncSearch:
         Args:
             job_id: Search job id returned by /search.
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Feedback recorded
@@ -111,9 +117,9 @@ class AsyncSearch:
             ApiError: Invalid request body Feedback is not available for this team Search not found for this team
                 Feedback cannot be recorded for this search Server error ``error`` is ``FeedbackErrorResponse |
                 RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.submit_search_feedback(job_id, body, request_options=request_options)
-        ).unwrap()
+        )
 
     @property
     def with_raw_response(self) -> AsyncSearchWithRawResponse:
@@ -128,7 +134,8 @@ class SearchWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -155,7 +162,8 @@ class SearchWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         Args:
             job_id: Search job id returned by /search.
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -180,7 +188,8 @@ class AsyncSearchWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -190,7 +199,7 @@ class AsyncSearchWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[SearchRequest | SearchRequestDict](body),
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[SearchResponse],
+            decoder=async_json_decoder[SearchResponse],
             error_mapper=search_and_scrape_error_mapper,
             request_options=request_options,
         )
@@ -207,7 +216,8 @@ class AsyncSearchWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         Args:
             job_id: Search job id returned by /search.
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -218,7 +228,7 @@ class AsyncSearchWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[SearchFeedbackRequest | SearchFeedbackRequestDict](body),
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[FeedbackResponse],
+            decoder=async_json_decoder[FeedbackResponse],
             error_mapper=submit_search_feedback_error_mapper,
             request_options=request_options,
         )

@@ -48,7 +48,7 @@ class MonitorCheckDict(TypedDict):
     reserved_credits: NotRequired[int | None]
     actual_credits: NotRequired[int | None]
     billing_status: NotRequired[str]
-    summary: NotRequired[MonitorSummary | MonitorSummaryDict]
+    summary: NotRequired[MonitorSummaryDict]
     target_results: NotRequired[str | None]
     notification_status: NotRequired[Any | None]
     error: NotRequired[str | None]

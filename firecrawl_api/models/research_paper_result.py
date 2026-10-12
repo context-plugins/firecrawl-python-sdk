@@ -32,4 +32,4 @@ class ResearchPaperResultDict(TypedDict):
     title: str
     abstract: str
     score: float
-    signals: NotRequired[ResearchPaperSignals | ResearchPaperSignalsDict]
+    signals: NotRequired[ResearchPaperSignalsDict]

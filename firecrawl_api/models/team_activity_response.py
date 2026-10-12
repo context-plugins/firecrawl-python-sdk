@@ -18,6 +18,6 @@ class TeamActivityResponse(SdkBaseModel):
 
 class TeamActivityResponseDict(TypedDict):
     success: NotRequired[bool]
-    data: NotRequired[list[Data7 | Data7Dict]]
+    data: NotRequired[list[Data7Dict]]
     cursor: NotRequired[str | None]
     has_more: NotRequired[bool]

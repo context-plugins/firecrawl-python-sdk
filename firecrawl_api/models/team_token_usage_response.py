@@ -13,4 +13,4 @@ class TeamTokenUsageResponse(SdkBaseModel):
 
 class TeamTokenUsageResponseDict(TypedDict):
     success: NotRequired[bool]
-    data: NotRequired[Data6 | Data6Dict]
+    data: NotRequired[Data6Dict]

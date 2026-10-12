@@ -17,7 +17,7 @@ class ResearchSimilarPapersResponse(SdkBaseModel):
 
 class ResearchSimilarPapersResponseDict(TypedDict):
     success: bool
-    results: list[ResearchPaperResult | ResearchPaperResultDict]
+    results: list[ResearchPaperResultDict]
     pool_size: int
     truncated: bool
     note: NotRequired[str | None]

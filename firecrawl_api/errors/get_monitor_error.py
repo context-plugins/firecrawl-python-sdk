@@ -3,19 +3,19 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Final, TypeAlias
 
-from ..core import ErrorMapper, HttpResponse, RawError
+from ..core import ErrorMapper, RawError
 
 GetMonitorErrorBody: TypeAlias = RawError
 
 
 @dataclass(frozen=True, slots=True)
 class _GetMonitorError:
-    def map(self, response: HttpResponse) -> GetMonitorErrorBody:
-        match response.status_code:
+    def map(self, status_code: int, content: bytes) -> GetMonitorErrorBody:
+        match status_code:
             case 404:
-                return RawError(response)
+                return RawError(status_code, content)
             case _:
-                return RawError(response)
+                return RawError(status_code, content)
 
 
 get_monitor_error_mapper: Final[ErrorMapper[GetMonitorErrorBody]] = _GetMonitorError()

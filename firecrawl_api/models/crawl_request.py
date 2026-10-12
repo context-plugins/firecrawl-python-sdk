@@ -4,7 +4,7 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .enums.sitemap import SitemapOrStr
+from .enums.sitemap import Sitemap, SitemapOrStr
 from .scrape_options import ScrapeOptions, ScrapeOptionsDict
 from .webhook1 import Webhook1, Webhook1Dict
 
@@ -34,22 +34,22 @@ class CrawlRequest(SdkBaseModel):
     For example, if you set it to 1, and you set ``sitemap: 'skip'``, you will only crawl the entered URL and all URLs
     that are linked on that page."""
 
-    sitemap: Optional[SitemapOrStr] = UNSET
+    sitemap: SitemapOrStr = Sitemap.INCLUDE
     """Sitemap mode when crawling. If you set it to 'skip', the crawler will ignore the website sitemap and only crawl
     the entered URL and discover pages from there onwards. If you set it to 'only', the crawler will only crawl URLs
     from the sitemap (plus the start URL) and will not discover links from HTML."""
 
-    ignore_query_parameters: Optional[bool] = Field(default=UNSET, alias="ignoreQueryParameters")
+    ignore_query_parameters: bool = Field(default=False, alias="ignoreQueryParameters")
     """Do not re-scrape the same path with different (or none) query parameters"""
 
-    regex_on_full_url: Optional[bool] = Field(default=UNSET, alias="regexOnFullURL")
+    regex_on_full_url: bool = Field(default=False, alias="regexOnFullURL")
     """When true, includePaths and excludePaths regex patterns are matched against the full URL (including query
     parameters) instead of just the URL pathname. Useful when you need to filter URLs based on query strings."""
 
-    limit: Optional[int] = UNSET
+    limit: int = 10000
     """Maximum number of pages to crawl. Default limit is 10000."""
 
-    crawl_entire_domain: Optional[bool] = Field(default=UNSET, alias="crawlEntireDomain")
+    crawl_entire_domain: bool = Field(default=False, alias="crawlEntireDomain")
     """Allows the crawler to follow internal links to sibling or parent URLs, not just child paths.
 
     false: Only crawls deeper (child) URLs. → e.g. /features/feature-1 → /features/feature-1/tips ✅ → Won't follow
@@ -59,16 +59,16 @@ class CrawlRequest(SdkBaseModel):
 
     Use true for broader internal coverage beyond nested paths."""
 
-    allow_external_links: Optional[bool] = Field(default=UNSET, alias="allowExternalLinks")
+    allow_external_links: bool = Field(default=False, alias="allowExternalLinks")
     """Allows the crawler to follow links to external websites. External links are followed one hop (the links found on
     those external pages are not crawled). Links pointing to an external site's homepage (a root URL with no path) are
     skipped and reported in Get Crawl Errors with the code EXTERNAL_LINK; redirects to an external homepage are skipped
     for the same reason."""
 
-    allow_subdomains: Optional[bool] = Field(default=UNSET, alias="allowSubdomains")
+    allow_subdomains: bool = Field(default=False, alias="allowSubdomains")
     """Allows the crawler to follow links to subdomains of the main domain."""
 
-    ignore_robots_txt: Optional[bool] = Field(default=UNSET, alias="ignoreRobotsTxt")
+    ignore_robots_txt: bool = Field(default=False, alias="ignoreRobotsTxt")
     """Ignore the website's robots.txt rules. Enterprise only — contact support@firecrawl.com to enable."""
 
     robots_user_agent: Optional[str] = Field(default=UNSET, alias="robotsUserAgent")
@@ -88,7 +88,7 @@ class CrawlRequest(SdkBaseModel):
     """A webhook specification object."""
 
     scrape_options: Optional[ScrapeOptions] = Field(default=UNSET, alias="scrapeOptions")
-    zero_data_retention: Optional[bool] = Field(default=UNSET, alias="zeroDataRetention")
+    zero_data_retention: bool = Field(default=False, alias="zeroDataRetention")
     """If true, this will enable zero data retention for this crawl. To enable this feature, please contact
     help@firecrawl.dev"""
 
@@ -110,6 +110,6 @@ class CrawlRequestDict(TypedDict):
     robots_user_agent: NotRequired[str]
     delay: NotRequired[float]
     max_concurrency: NotRequired[int]
-    webhook: NotRequired[Webhook1 | Webhook1Dict]
-    scrape_options: NotRequired[ScrapeOptions | ScrapeOptionsDict]
+    webhook: NotRequired[Webhook1Dict]
+    scrape_options: NotRequired[ScrapeOptionsDict]
     zero_data_retention: NotRequired[bool]

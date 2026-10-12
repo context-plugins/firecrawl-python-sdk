@@ -27,7 +27,7 @@ class Typography(SdkBaseModel):
 
 
 class TypographyDict(TypedDict):
-    font_families: NotRequired[FontFamilies | FontFamiliesDict]
-    font_sizes: NotRequired[FontSizes | FontSizesDict]
-    font_weights: NotRequired[FontWeights | FontWeightsDict]
-    line_heights: NotRequired[LineHeights | LineHeightsDict]
+    font_families: NotRequired[FontFamiliesDict]
+    font_sizes: NotRequired[FontSizesDict]
+    font_weights: NotRequired[FontWeightsDict]
+    line_heights: NotRequired[LineHeightsDict]

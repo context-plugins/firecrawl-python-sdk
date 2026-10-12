@@ -61,14 +61,14 @@ class Metadata(SdkBaseModel):
 
 
 class MetadataDict(TypedDict):
-    title: NotRequired[Title | TitleDict]
-    description: NotRequired[Description | DescriptionDict]
-    language: NotRequired[Language1 | Language1Dict | None]
+    title: NotRequired[TitleDict]
+    description: NotRequired[DescriptionDict]
+    language: NotRequired[Language1Dict | None]
     source_url: NotRequired[str]
     url: NotRequired[str]
-    keywords: NotRequired[Keywords | KeywordsDict]
+    keywords: NotRequired[KeywordsDict]
     og_locale_alternate: NotRequired[list[str]]
-    any_other_metadata: NotRequired[AnyOtherMetadata | AnyOtherMetadataDict]
+    any_other_metadata: NotRequired[AnyOtherMetadataDict]
     status_code: NotRequired[int]
     num_pages: NotRequired[int]
     total_pages: NotRequired[int]

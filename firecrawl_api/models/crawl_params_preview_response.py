@@ -13,4 +13,4 @@ class CrawlParamsPreviewResponse(SdkBaseModel):
 
 class CrawlParamsPreviewResponseDict(TypedDict):
     success: NotRequired[bool]
-    data: NotRequired[Data4 | Data4Dict]
+    data: NotRequired[Data4Dict]

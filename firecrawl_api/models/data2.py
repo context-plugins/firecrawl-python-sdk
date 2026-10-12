@@ -30,4 +30,4 @@ class Data2Dict(TypedDict):
     raw_html: NotRequired[str | None]
     links: NotRequired[list[str]]
     screenshot: NotRequired[str | None]
-    metadata: NotRequired[Metadata1 | Metadata1Dict]
+    metadata: NotRequired[Metadata1Dict]

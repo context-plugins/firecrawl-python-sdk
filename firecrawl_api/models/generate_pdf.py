@@ -1,30 +1,29 @@
 from __future__ import annotations
 
-from typing import Literal
-
 from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
-from ..core import UNSET, Optional, SdkBaseModel
-from .enums.format import FormatOrStr
+from ..core import SdkBaseModel
+from .enums.format import Format, FormatOrStr
+from .enums.type27 import Type27OrStr
 
 
 class GeneratePdf(SdkBaseModel):
-    type_: Literal["pdf"] = Field(default="pdf", alias="type")
+    type_: Type27OrStr = Field(alias="type")
     """Generate a PDF of the current page. The PDF will be returned in the ``actions.pdfs`` array of the response."""
 
-    format: Optional[FormatOrStr] = UNSET
+    format: FormatOrStr = Format.LETTER
     """The page size of the resulting PDF"""
 
-    landscape: Optional[bool] = UNSET
+    landscape: bool = False
     """Whether to generate the PDF in landscape orientation"""
 
-    scale: Optional[float] = UNSET
+    scale: float = 1.0
     """The scale multiplier of the resulting PDF"""
 
 
 class GeneratePdfDict(TypedDict):
-    type_: NotRequired[Literal["pdf"]]
+    type_: Type27OrStr
     format: NotRequired[FormatOrStr]
     landscape: NotRequired[bool]
     scale: NotRequired[float]

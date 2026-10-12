@@ -7,7 +7,7 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
 from .audit_metadata import AuditMetadata, AuditMetadataDict
-from .enums.model import ModelOrStr
+from .enums.model import Model, ModelOrStr
 from .threat_protection_override import ThreatProtectionOverride, ThreatProtectionOverrideDict
 
 
@@ -28,7 +28,7 @@ class AgentRequest(SdkBaseModel):
     strict_constrain_to_urls: Optional[bool] = Field(default=UNSET, alias="strictConstrainToURLs")
     """If true, agent will only visit URLs provided in the urls array"""
 
-    model: Optional[ModelOrStr] = UNSET
+    model: ModelOrStr = Model.SPARK_1_MINI
     """The model to use for the agent task. spark-1-mini (default) is 60% cheaper, spark-1-pro offers higher accuracy
     for complex tasks"""
 
@@ -51,5 +51,5 @@ class AgentRequestDict(TypedDict):
     max_credits: NotRequired[float]
     strict_constrain_to_urls: NotRequired[bool]
     model: NotRequired[ModelOrStr]
-    audit_metadata: NotRequired[AuditMetadata | AuditMetadataDict]
-    threat_protection: NotRequired[ThreatProtectionOverride | ThreatProtectionOverrideDict]
+    audit_metadata: NotRequired[AuditMetadataDict]
+    threat_protection: NotRequired[ThreatProtectionOverrideDict]

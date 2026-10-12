@@ -20,7 +20,7 @@ class ParseOptions(SdkBaseModel):
     """Output formats supported for ``/parse`` uploads. Browser-rendering formats and change tracking are not
     supported."""
 
-    only_main_content: Optional[bool] = Field(default=UNSET, alias="onlyMainContent")
+    only_main_content: bool = Field(default=True, alias="onlyMainContent")
     """Only return the main content of the page excluding headers, navs, footers, etc."""
 
     include_tags: Optional[list[str]] = Field(default=UNSET, alias="includeTags")
@@ -32,19 +32,19 @@ class ParseOptions(SdkBaseModel):
     headers: Optional[Any] = UNSET
     """Headers to send when additional network requests are required."""
 
-    timeout: Optional[int] = UNSET
+    timeout: int = 30000
     """Timeout in milliseconds for the request. Default is 30000 (30 seconds). Maximum is 300000 (300 seconds)."""
 
     parsers: Optional[list[Parser1]] = UNSET
     """Controls file parser behavior when relevant (for example PDF parser mode)."""
 
-    skip_tls_verification: Optional[bool] = Field(default=UNSET, alias="skipTlsVerification")
+    skip_tls_verification: bool = Field(default=True, alias="skipTlsVerification")
     """Skip TLS certificate verification when making requests."""
 
-    remove_base64_images: Optional[bool] = Field(default=UNSET, alias="removeBase64Images")
+    remove_base64_images: bool = Field(default=True, alias="removeBase64Images")
     """Remove base64-encoded images from output and keep alt text placeholders."""
 
-    block_ads: Optional[bool] = Field(default=UNSET, alias="blockAds")
+    block_ads: bool = Field(default=True, alias="blockAds")
     """Enable ad and cookie popup blocking."""
 
     redact_pii: Optional[RedactPii] = Field(default=UNSET, alias="redactPII")
@@ -54,7 +54,7 @@ class ParseOptions(SdkBaseModel):
     proxy: Optional[Proxy1OrStr] = UNSET
     """Proxy mode for parse uploads. ``/parse`` supports only ``basic`` and ``auto``."""
 
-    origin: Optional[str] = UNSET
+    origin: str = "api"
     """Origin identifier for analytics and logging."""
 
     integration: OptionalNullable[str] = UNSET
@@ -63,25 +63,25 @@ class ParseOptions(SdkBaseModel):
     audit_metadata: Optional[AuditMetadata] = Field(default=UNSET, alias="auditMetadata")
     """User attribution included with SIEM logging events when SIEM Logging is enabled for the organization."""
 
-    zero_data_retention: Optional[bool] = Field(default=UNSET, alias="zeroDataRetention")
+    zero_data_retention: bool = Field(default=False, alias="zeroDataRetention")
     """If true, this will enable zero data retention for this parse. To enable this feature, please contact
     help@firecrawl.dev"""
 
 
 class ParseOptionsDict(TypedDict):
-    formats: NotRequired[list[ParseFormat | ParseFormatDict]]
+    formats: NotRequired[list[ParseFormatDict]]
     only_main_content: NotRequired[bool]
     include_tags: NotRequired[list[str]]
     exclude_tags: NotRequired[list[str]]
     headers: NotRequired[Any]
     timeout: NotRequired[int]
-    parsers: NotRequired[list[Parser1 | Parser1Dict]]
+    parsers: NotRequired[list[Parser1Dict]]
     skip_tls_verification: NotRequired[bool]
     remove_base64_images: NotRequired[bool]
     block_ads: NotRequired[bool]
-    redact_pii: NotRequired[RedactPii | RedactPiiDict]
+    redact_pii: NotRequired[RedactPiiDict]
     proxy: NotRequired[Proxy1OrStr]
     origin: NotRequired[str]
     integration: NotRequired[str | None]
-    audit_metadata: NotRequired[AuditMetadata | AuditMetadataDict]
+    audit_metadata: NotRequired[AuditMetadataDict]
     zero_data_retention: NotRequired[bool]

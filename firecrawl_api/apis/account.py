@@ -8,9 +8,11 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.enums.endpoint1 import Endpoint1OrStr
 from ..models.team_activity_response import TeamActivityResponse
@@ -37,16 +39,19 @@ class Account:
             endpoint: Filter by endpoint
             limit: Maximum number of results per page
             cursor: Cursor for pagination. Use the cursor value from the previous response.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Successful response
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.get_activity(
-            endpoint=endpoint, limit=limit, cursor=cursor, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_activity(
+                endpoint=endpoint, limit=limit, cursor=cursor, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AccountWithRawResponse:
@@ -73,18 +78,19 @@ class AsyncAccount:
             endpoint: Filter by endpoint
             limit: Maximum number of results per page
             cursor: Cursor for pagination. Use the cursor value from the previous response.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Successful response
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_activity(
                 endpoint=endpoint, limit=limit, cursor=cursor, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncAccountWithRawResponse:
@@ -108,7 +114,8 @@ class AccountWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
             endpoint: Filter by endpoint
             limit: Maximum number of results per page
             cursor: Cursor for pagination. Use the cursor value from the previous response.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -144,7 +151,8 @@ class AsyncAccountWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
             endpoint: Filter by endpoint
             limit: Maximum number of results per page
             cursor: Cursor for pagination. Use the cursor value from the previous response.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -157,7 +165,7 @@ class AsyncAccountWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
                 param[str | None]("cursor", cursor),
             ],
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[TeamActivityResponse],
+            decoder=async_json_decoder[TeamActivityResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

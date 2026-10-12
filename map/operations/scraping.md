@@ -10,9 +10,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `DELETE /batch/scrape/{id}`
 - **Auth**: `bearer_auth`
-- **Signature**: `def cancel_batch_scrape(id: UUID, *, request_options: RequestOptionsOrDict | None = None)`
-  - required, positional: `id`
-- **Params**: `id` — path
+- **Signature**: `def cancel_batch_scrape(id_: UUID, *, request_options: RequestOptionsOrDict | None = None)`
+  - required, positional: `id_`
+- **Params**: `id_` — path `id`
 - **Returns (parsed)**: `BatchScrapeResponse`
 - **Returns (raw)**: `ApiResult[BatchScrapeResponse, CancelBatchScrapeErrorBody]`
 - **Error**: `CancelBatchScrapeErrorBody` — **Case A (typed)**
@@ -29,9 +29,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /batch/scrape/{id}/errors`
 - **Auth**: `bearer_auth`
-- **Signature**: `def get_batch_scrape_errors(id: UUID, *, request_options: RequestOptionsOrDict | None = None)`
-  - required, positional: `id`
-- **Params**: `id` — path
+- **Signature**: `def get_batch_scrape_errors(id_: UUID, *, request_options: RequestOptionsOrDict | None = None)`
+  - required, positional: `id_`
+- **Params**: `id_` — path `id`
 - **Returns (parsed)**: `CrawlErrorsResponseObj`
 - **Returns (raw)**: `ApiResult[CrawlErrorsResponseObj, GetBatchScrapeErrorsErrorBody]`
 - **Error**: `GetBatchScrapeErrorsErrorBody` — **Case A (typed)**
@@ -49,9 +49,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /batch/scrape/{id}`
 - **Auth**: `bearer_auth`
-- **Signature**: `def get_batch_scrape_status(id: UUID, *, request_options: RequestOptionsOrDict | None = None)`
-  - required, positional: `id`
-- **Params**: `id` — path
+- **Signature**: `def get_batch_scrape_status(id_: UUID, *, request_options: RequestOptionsOrDict | None = None)`
+  - required, positional: `id_`
+- **Params**: `id_` — path `id`
 - **Returns (parsed)**: `BatchScrapeStatusResponseObj`
 - **Returns (raw)**: `ApiResult[BatchScrapeStatusResponseObj, GetBatchScrapeStatusErrorBody]`
 - **Error**: `GetBatchScrapeStatusErrorBody` — **Case A (typed)**
@@ -116,9 +116,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /parse`
 - **Auth**: `bearer_auth`
-- **Signature**: `def parse_file(file: bytes, *, options: ParseOptions | ParseOptionsDict | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def parse_file(file: FileInput, *, options: ParseOptions | ParseOptionsDict | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `file`
-- **Params**: `options` — multipart field · `file` — multipart file
+- **Params**: `file` — multipart file · `options` — multipart JSON part
 - **Returns (parsed)**: `ScrapeResponse`
 - **Returns (raw)**: `ApiResult[ScrapeResponse, ParseFileErrorBody]`
 - **Error**: `ParseFileErrorBody` — **Case A (typed)**

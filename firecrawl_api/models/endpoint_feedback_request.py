@@ -18,7 +18,7 @@ class EndpointFeedbackRequest(SdkBaseModel):
     valuable_sources: Optional[list[ValuableSource]] = Field(default=UNSET, alias="valuableSources")
     missing_content: Optional[list[MissingContent]] = Field(default=UNSET, alias="missingContent")
     query_suggestions: Optional[str] = Field(default=UNSET, alias="querySuggestions")
-    origin: Optional[str] = UNSET
+    origin: str = "api"
     integration: OptionalNullable[str] = UNSET
     endpoint: EndpointOrStr
     job_id: UUID = Field(alias="jobId")
@@ -33,8 +33,8 @@ class EndpointFeedbackRequest(SdkBaseModel):
 
 class EndpointFeedbackRequestDict(TypedDict):
     rating: RatingOrStr
-    valuable_sources: NotRequired[list[ValuableSource | ValuableSourceDict]]
-    missing_content: NotRequired[list[MissingContent | MissingContentDict]]
+    valuable_sources: NotRequired[list[ValuableSourceDict]]
+    missing_content: NotRequired[list[MissingContentDict]]
     query_suggestions: NotRequired[str]
     origin: NotRequired[str]
     integration: NotRequired[str | None]

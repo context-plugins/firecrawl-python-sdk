@@ -9,9 +9,11 @@ from ..core import (
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     json_body,
     json_decoder,
     param,
+    unwrap,
 )
 from ..errors.ask_support_agent_error import AskSupportAgentErrorBody, ask_support_agent_error_mapper
 from ..errors.search_support_docs_error import SearchSupportDocsErrorBody, search_support_docs_error_mapper
@@ -33,7 +35,8 @@ class Support:
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Support agent answer
@@ -41,7 +44,7 @@ class Support:
         Raises:
             ApiError: Invalid request Missing or invalid bearer token Support agent unavailable Support agent timeout
                 ``error`` is ``SupportProxyErrorResponse | RawError``."""
-        return self._with_raw_response.ask_support_agent(body, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.ask_support_agent(body, request_options=request_options))
 
     def search_support_docs(
         self,
@@ -53,7 +56,8 @@ class Support:
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Docs-grounded answer
@@ -61,7 +65,7 @@ class Support:
         Raises:
             ApiError: Invalid request Missing or invalid bearer token Support agent unavailable Support agent timeout
                 ``error`` is ``SupportProxyErrorResponse | RawError``."""
-        return self._with_raw_response.search_support_docs(body, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.search_support_docs(body, request_options=request_options))
 
     @property
     def with_raw_response(self) -> SupportWithRawResponse:
@@ -79,7 +83,8 @@ class AsyncSupport:
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Support agent answer
@@ -87,7 +92,7 @@ class AsyncSupport:
         Raises:
             ApiError: Invalid request Missing or invalid bearer token Support agent unavailable Support agent timeout
                 ``error`` is ``SupportProxyErrorResponse | RawError``."""
-        return (await self._with_raw_response.ask_support_agent(body, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.ask_support_agent(body, request_options=request_options))
 
     async def search_support_docs(
         self,
@@ -99,7 +104,8 @@ class AsyncSupport:
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Docs-grounded answer
@@ -107,7 +113,7 @@ class AsyncSupport:
         Raises:
             ApiError: Invalid request Missing or invalid bearer token Support agent unavailable Support agent timeout
                 ``error`` is ``SupportProxyErrorResponse | RawError``."""
-        return (await self._with_raw_response.search_support_docs(body, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.search_support_docs(body, request_options=request_options))
 
     @property
     def with_raw_response(self) -> AsyncSupportWithRawResponse:
@@ -122,7 +128,8 @@ class SupportWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -147,7 +154,8 @@ class SupportWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -171,7 +179,8 @@ class AsyncSupportWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -181,7 +190,7 @@ class AsyncSupportWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[SupportAskRequest | SupportAskRequestDict](body),
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[SupportAskResponse],
+            decoder=async_json_decoder[SupportAskResponse],
             error_mapper=ask_support_agent_error_mapper,
             request_options=request_options,
         )
@@ -196,7 +205,8 @@ class AsyncSupportWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -206,7 +216,7 @@ class AsyncSupportWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[SupportDocsSearchRequest | SupportDocsSearchRequestDict](body),
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[SupportDocsSearchResponse],
+            decoder=async_json_decoder[SupportDocsSearchResponse],
             error_mapper=search_support_docs_error_mapper,
             request_options=request_options,
         )

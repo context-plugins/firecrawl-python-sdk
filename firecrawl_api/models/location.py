@@ -9,7 +9,7 @@ class Location(SdkBaseModel):
     """Location settings for the request. When specified, this will use an appropriate proxy if available and emulate
     the corresponding language and timezone settings. Defaults to 'US' if not specified."""
 
-    country: Optional[str] = UNSET
+    country: str = "US"
     """ISO 3166-1 alpha-2 country code (e.g., 'US', 'AU', 'DE', 'JP')"""
 
     languages: Optional[list[str]] = UNSET

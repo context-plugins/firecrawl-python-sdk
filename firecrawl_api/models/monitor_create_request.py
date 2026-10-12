@@ -20,7 +20,7 @@ class MonitorCreateRequest(SdkBaseModel):
 
     notification: Optional[MonitorNotification] = UNSET
     targets: list[MonitorTarget]
-    retention_days: Optional[int] = Field(default=UNSET, alias="retentionDays")
+    retention_days: int = Field(default=30, alias="retentionDays")
     goal: OptionalNullable[str] = UNSET
     """Plain-language goal used to judge whether changed pages are meaningful. If provided and ``judgeEnabled`` is
     omitted, judging is enabled automatically. Required (non-empty) when any target is a ``search`` target, unless
@@ -32,10 +32,10 @@ class MonitorCreateRequest(SdkBaseModel):
 
 class MonitorCreateRequestDict(TypedDict):
     name: str
-    schedule: MonitorSchedule | MonitorScheduleDict
-    webhook: NotRequired[MonitorWebhook | MonitorWebhookDict]
-    notification: NotRequired[MonitorNotification | MonitorNotificationDict]
-    targets: list[MonitorTarget | MonitorTargetDict]
+    schedule: MonitorScheduleDict
+    webhook: NotRequired[MonitorWebhookDict]
+    notification: NotRequired[MonitorNotificationDict]
+    targets: list[MonitorTargetDict]
     retention_days: NotRequired[int]
     goal: NotRequired[str | None]
     judge_enabled: NotRequired[bool]

@@ -3,19 +3,19 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Final, TypeAlias
 
-from ..core import ErrorMapper, HttpResponse, RawError
+from ..core import ErrorMapper, RawError
 
 ResearchGetPaperErrorBody: TypeAlias = RawError
 
 
 @dataclass(frozen=True, slots=True)
 class _ResearchGetPaperError:
-    def map(self, response: HttpResponse) -> ResearchGetPaperErrorBody:
-        match response.status_code:
+    def map(self, status_code: int, content: bytes) -> ResearchGetPaperErrorBody:
+        match status_code:
             case 400 | 401 | 404 | 429 | 500:
-                return RawError(response)
+                return RawError(status_code, content)
             case _:
-                return RawError(response)
+                return RawError(status_code, content)
 
 
 research_get_paper_error_mapper: Final[ErrorMapper[ResearchGetPaperErrorBody]] = _ResearchGetPaperError()

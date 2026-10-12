@@ -1,16 +1,15 @@
 from __future__ import annotations
 
-from typing import Literal
-
 from pydantic import Field
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
+from .enums.type12 import Type12OrStr
 
 
 class Menu(SdkBaseModel):
-    type_: Literal["menu"] = Field(default="menu", alias="type")
+    type_: Type12OrStr = Field(alias="type")
 
 
 class MenuDict(TypedDict):
-    type_: NotRequired[Literal["menu"]]
+    type_: Type12OrStr

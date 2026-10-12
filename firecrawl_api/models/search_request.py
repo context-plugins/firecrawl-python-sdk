@@ -15,7 +15,7 @@ class SearchRequest(SdkBaseModel):
     query: str
     """The search query"""
 
-    limit: Optional[int] = UNSET
+    limit: int = 10
     """Maximum number of results to return (per source type when using multiple sources)"""
 
     sources: Optional[list[Source1]] = UNSET
@@ -41,7 +41,7 @@ class SearchRequest(SdkBaseModel):
     """Location parameter for search results (e.g. ``San Francisco,California,United States``). For best results, set
     both this and the ``country`` parameter."""
 
-    country: Optional[str] = UNSET
+    country: str = "US"
     """ISO country code for geo-targeting search results (e.g. ``US``). For best results, set both this and the
     ``location`` parameter."""
 
@@ -49,14 +49,14 @@ class SearchRequest(SdkBaseModel):
     """When ``true``, filters explicit content from search results (SafeSearch). Omit to keep the default behavior,
     which does not apply the filter."""
 
-    timeout: Optional[int] = UNSET
+    timeout: int = 60000
     """Timeout in milliseconds"""
 
-    ignore_invalid_urls: Optional[bool] = Field(default=UNSET, alias="ignoreInvalidURLs")
+    ignore_invalid_urls: bool = Field(default=False, alias="ignoreInvalidURLs")
     """Excludes URLs from the search results that are invalid for other Firecrawl endpoints. This helps reduce errors if
     you are piping data from search into other Firecrawl API endpoints."""
 
-    highlights: Optional[bool] = UNSET
+    highlights: bool = True
     """Generate query-relevant highlights for search results. Set to false to return provider descriptions or snippets
     without highlighting."""
 
@@ -79,8 +79,8 @@ class SearchRequest(SdkBaseModel):
 class SearchRequestDict(TypedDict):
     query: str
     limit: NotRequired[int]
-    sources: NotRequired[list[Source1 | Source1Dict]]
-    categories: NotRequired[list[Category | CategoryDict]]
+    sources: NotRequired[list[Source1Dict]]
+    categories: NotRequired[list[CategoryDict]]
     include_domains: NotRequired[list[str]]
     exclude_domains: NotRequired[list[str]]
     tbs: NotRequired[str]
@@ -91,5 +91,5 @@ class SearchRequestDict(TypedDict):
     ignore_invalid_urls: NotRequired[bool]
     highlights: NotRequired[bool]
     enterprise: NotRequired[list[EnterpriseOrStr]]
-    scrape_options: NotRequired[ScrapeOptions | ScrapeOptionsDict]
-    threat_protection: NotRequired[ThreatProtectionOverride | ThreatProtectionOverrideDict]
+    scrape_options: NotRequired[ScrapeOptionsDict]
+    threat_protection: NotRequired[ThreatProtectionOverrideDict]

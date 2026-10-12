@@ -47,6 +47,40 @@ from .status10 import Status10, Status10OrStr
 from .trigger import Trigger, TriggerOrStr
 from .type import Type, TypeOrStr
 from .type1 import Type1, Type1OrStr
+from .type2 import Type2, Type2OrStr
+from .type3 import Type3, Type3OrStr
+from .type4 import Type4, Type4OrStr
+from .type5 import Type5, Type5OrStr
+from .type6 import Type6, Type6OrStr
+from .type7 import Type7, Type7OrStr
+from .type8 import Type8, Type8OrStr
+from .type9 import Type9, Type9OrStr
+from .type10 import Type10, Type10OrStr
+from .type11 import Type11, Type11OrStr
+from .type12 import Type12, Type12OrStr
+from .type13 import Type13, Type13OrStr
+from .type14 import Type14, Type14OrStr
+from .type15 import Type15, Type15OrStr
+from .type16 import Type16, Type16OrStr
+from .type17 import Type17, Type17OrStr
+from .type18 import Type18, Type18OrStr
+from .type19 import Type19, Type19OrStr
+from .type20 import Type20, Type20OrStr
+from .type21 import Type21, Type21OrStr
+from .type22 import Type22, Type22OrStr
+from .type23 import Type23, Type23OrStr
+from .type24 import Type24, Type24OrStr
+from .type25 import Type25, Type25OrStr
+from .type26 import Type26, Type26OrStr
+from .type27 import Type27, Type27OrStr
+from .type28 import Type28, Type28OrStr
+from .type29 import Type29, Type29OrStr
+from .type30 import Type30, Type30OrStr
+from .type39 import Type39, Type39OrStr
+from .type40 import Type40, Type40OrStr
+from .type42 import Type42, Type42OrStr
+from .type43 import Type43, Type43OrStr
+from .type44 import Type44, Type44OrStr
 from .types1 import Types1, Types1OrStr
 from .visibility import Visibility, VisibilityOrStr
 
@@ -147,7 +181,75 @@ __all__ = [
     "TriggerOrStr",
     "Type",
     "Type1",
+    "Type10",
+    "Type10OrStr",
+    "Type11",
+    "Type11OrStr",
+    "Type12",
+    "Type12OrStr",
+    "Type13",
+    "Type13OrStr",
+    "Type14",
+    "Type14OrStr",
+    "Type15",
+    "Type15OrStr",
+    "Type16",
+    "Type16OrStr",
+    "Type17",
+    "Type17OrStr",
+    "Type18",
+    "Type18OrStr",
+    "Type19",
+    "Type19OrStr",
     "Type1OrStr",
+    "Type2",
+    "Type20",
+    "Type20OrStr",
+    "Type21",
+    "Type21OrStr",
+    "Type22",
+    "Type22OrStr",
+    "Type23",
+    "Type23OrStr",
+    "Type24",
+    "Type24OrStr",
+    "Type25",
+    "Type25OrStr",
+    "Type26",
+    "Type26OrStr",
+    "Type27",
+    "Type27OrStr",
+    "Type28",
+    "Type28OrStr",
+    "Type29",
+    "Type29OrStr",
+    "Type2OrStr",
+    "Type3",
+    "Type30",
+    "Type30OrStr",
+    "Type39",
+    "Type39OrStr",
+    "Type3OrStr",
+    "Type4",
+    "Type40",
+    "Type40OrStr",
+    "Type42",
+    "Type42OrStr",
+    "Type43",
+    "Type43OrStr",
+    "Type44",
+    "Type44OrStr",
+    "Type4OrStr",
+    "Type5",
+    "Type5OrStr",
+    "Type6",
+    "Type6OrStr",
+    "Type7",
+    "Type7OrStr",
+    "Type8",
+    "Type8OrStr",
+    "Type9",
+    "Type9OrStr",
     "TypeOrStr",
     "Types1",
     "Types1OrStr",

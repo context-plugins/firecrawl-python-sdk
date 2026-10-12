@@ -13,4 +13,4 @@ class ScrapeResponse(SdkBaseModel):
 
 class ScrapeResponseDict(TypedDict):
     success: NotRequired[bool]
-    data: NotRequired[Data1 | Data1Dict]
+    data: NotRequired[Data1Dict]

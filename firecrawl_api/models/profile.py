@@ -3,7 +3,7 @@ from __future__ import annotations
 from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
-from ..core import UNSET, Optional, SdkBaseModel
+from ..core import SdkBaseModel
 
 
 class Profile(SdkBaseModel):
@@ -13,7 +13,7 @@ class Profile(SdkBaseModel):
     name: str
     """A name for the profile. Scrapes with the same name share browser state (cookies, localStorage, sessions)."""
 
-    save_changes: Optional[bool] = Field(default=UNSET, alias="saveChanges")
+    save_changes: bool = Field(default=True, alias="saveChanges")
     """When true, browser state is saved back to the profile when the interact session stops. Set to false to load
     existing data without writing. Only one saving session is allowed at a time."""
 

@@ -16,7 +16,7 @@ class MonitorSchedule(SdkBaseModel):
     ``hourly``, ``every 2 hours``, ``daily``, ``daily at 9:00``, ``daily at 9am``, ``daily at 5:30 PM``, and
     ``weekly``."""
 
-    timezone: Optional[str] = UNSET
+    timezone: str = "UTC"
     """IANA timezone for the schedule."""
 
 

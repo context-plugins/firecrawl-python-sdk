@@ -1,18 +1,17 @@
 from __future__ import annotations
 
-from typing import Literal
-
 from pydantic import Field
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
+from .enums.type14 import Type14OrStr
 
 
 class Video(SdkBaseModel):
     """Extract best-quality video from supported video URLs, e.g. YouTube. Returns a signed GCS URL."""
 
-    type_: Literal["video"] = Field(default="video", alias="type")
+    type_: Type14OrStr = Field(alias="type")
 
 
 class VideoDict(TypedDict):
-    type_: NotRequired[Literal["video"]]
+    type_: Type14OrStr

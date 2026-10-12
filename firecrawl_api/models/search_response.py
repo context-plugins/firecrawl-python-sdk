@@ -25,7 +25,7 @@ class SearchResponse(SdkBaseModel):
 
 class SearchResponseDict(TypedDict):
     success: NotRequired[bool]
-    data: NotRequired[Data8 | Data8Dict]
+    data: NotRequired[Data8Dict]
     warning: NotRequired[str | None]
     id: NotRequired[str]
     credits_used: NotRequired[int]

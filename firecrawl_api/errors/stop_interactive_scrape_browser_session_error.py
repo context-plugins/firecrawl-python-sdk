@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Final, TypeAlias
 
-from ..core import ErrorMapper, HttpResponse, RawError, decode_json
+from ..core import ErrorMapper, RawError, decode_json
 from ..models.scrape_interact403_error1 import ScrapeInteract403Error1
 from ..models.scrape_interact404_error1 import ScrapeInteract404Error1
 
@@ -12,14 +12,14 @@ StopInteractiveScrapeBrowserSessionErrorBody: TypeAlias = ScrapeInteract403Error
 
 @dataclass(frozen=True, slots=True)
 class _StopInteractiveScrapeBrowserSessionError:
-    def map(self, response: HttpResponse) -> StopInteractiveScrapeBrowserSessionErrorBody:
-        match response.status_code:
+    def map(self, status_code: int, content: bytes) -> StopInteractiveScrapeBrowserSessionErrorBody:
+        match status_code:
             case 403:
-                return decode_json[ScrapeInteract403Error1](response)
+                return decode_json[ScrapeInteract403Error1](content)
             case 404:
-                return decode_json[ScrapeInteract404Error1](response)
+                return decode_json[ScrapeInteract404Error1](content)
             case _:
-                return RawError(response)
+                return RawError(status_code, content)
 
 
 stop_interactive_scrape_browser_session_error_mapper: Final[

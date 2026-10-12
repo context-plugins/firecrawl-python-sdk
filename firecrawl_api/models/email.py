@@ -7,9 +7,9 @@ from ..core import UNSET, Optional, SdkBaseModel
 
 
 class Email(SdkBaseModel):
-    enabled: Optional[bool] = UNSET
+    enabled: bool = False
     recipients: Optional[list[EmailStr]] = UNSET
-    include_diffs: Optional[bool] = Field(default=UNSET, alias="includeDiffs")
+    include_diffs: bool = Field(default=False, alias="includeDiffs")
     """Include changed page details in email summaries."""
 
 

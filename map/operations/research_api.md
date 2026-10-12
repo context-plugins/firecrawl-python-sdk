@@ -10,9 +10,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /search/research/papers/{id}`
 - **Auth**: `bearer_auth`
-- **Signature**: `def research_get_paper(id: str, *, query: str | None = None, k: int | None = 4, request_options: RequestOptionsOrDict | None = None)`
-  - required, positional: `id`
-- **Params**: `id` — path · `query` — query · `k` — query
+- **Signature**: `def research_get_paper(id_: str, *, query: str | None = None, k: int | None = 4, request_options: RequestOptionsOrDict | None = None)`
+  - required, positional: `id_`
+- **Params**: `id_` — path `id` · `query` — query · `k` — query
 - **Returns (parsed)**: `SearchResearchPapersResponse`
 - **Returns (raw)**: `ApiResult[SearchResearchPapersResponse, ResearchGetPaperErrorBody]`
 - **Error**: `ResearchGetPaperErrorBody` — **Case A (typed)**
@@ -27,9 +27,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /search/research/papers/{id}/similar`
 - **Auth**: `bearer_auth`
-- **Signature**: `def research_related_papers(id: str, intent: str, *, mode: Mode5OrStr | None = None, k: int | None = 40, rerank: bool | None = None, anchor: str | None = None, request_options: RequestOptionsOrDict | None = None)`
-  - required, positional: `id`, `intent`
-- **Params**: `id` — path · `intent` — query · `mode` — query · `k` — query · `rerank` — query · `anchor` — query
+- **Signature**: `def research_related_papers(id_: str, intent: str, *, mode: Mode5OrStr | None = Mode5.SIMILAR, k: int | None = 40, rerank: bool | None = None, anchor: str | None = None, request_options: RequestOptionsOrDict | None = None)`
+  - required, positional: `id_`, `intent`
+- **Params**: `id_` — path `id` · `intent` — query · `mode` — query · `k` — query · `rerank` — query · `anchor` — query
 - **Returns (parsed)**: `ResearchSimilarPapersResponse`
 - **Returns (raw)**: `ApiResult[ResearchSimilarPapersResponse, ResearchRelatedPapersErrorBody]`
 - **Error**: `ResearchRelatedPapersErrorBody` — **Case A (typed)**

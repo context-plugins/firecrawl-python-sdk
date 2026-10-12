@@ -13,4 +13,4 @@ class ResearchPaperMetadataResponse(SdkBaseModel):
 
 class ResearchPaperMetadataResponseDict(TypedDict):
     success: bool
-    paper: ResearchPaperMetadata | ResearchPaperMetadataDict
+    paper: ResearchPaperMetadataDict

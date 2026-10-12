@@ -1,16 +1,17 @@
 from __future__ import annotations
 
-from typing import Any, Literal
+from typing import Any
 
 from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
 from .enums.mode import ModeOrStr
+from .enums.type9 import Type9OrStr
 
 
 class ChangeTracking(SdkBaseModel):
-    type_: Literal["changeTracking"] = Field(default="changeTracking", alias="type")
+    type_: Type9OrStr = Field(alias="type")
     modes: Optional[list[ModeOrStr]] = UNSET
     """The mode to use for change tracking. 'git-diff' provides a detailed diff, and 'json' compares extracted JSON
     data."""
@@ -29,7 +30,7 @@ class ChangeTracking(SdkBaseModel):
 
 
 class ChangeTrackingDict(TypedDict):
-    type_: NotRequired[Literal["changeTracking"]]
+    type_: Type9OrStr
     modes: NotRequired[list[ModeOrStr]]
     schema_value: NotRequired[Any]
     prompt: NotRequired[str]

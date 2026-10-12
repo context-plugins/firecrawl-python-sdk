@@ -22,4 +22,4 @@ class MonitorPageJudgmentDict(TypedDict):
     meaningful: NotRequired[bool]
     confidence: NotRequired[ConfidenceOrStr]
     reason: NotRequired[str]
-    meaningful_changes: NotRequired[list[MeaningfulChange | MeaningfulChangeDict]]
+    meaningful_changes: NotRequired[list[MeaningfulChangeDict]]

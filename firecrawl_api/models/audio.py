@@ -1,18 +1,17 @@
 from __future__ import annotations
 
-from typing import Literal
-
 from pydantic import Field
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
+from .enums.type13 import Type13OrStr
 
 
 class Audio(SdkBaseModel):
     """Extract audio (MP3) from supported video URLs, e.g. YouTube. Returns a signed GCS URL."""
 
-    type_: Literal["audio"] = Field(default="audio", alias="type")
+    type_: Type13OrStr = Field(alias="type")
 
 
 class AudioDict(TypedDict):
-    type_: NotRequired[Literal["audio"]]
+    type_: Type13OrStr

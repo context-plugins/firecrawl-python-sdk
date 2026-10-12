@@ -1,16 +1,15 @@
 from __future__ import annotations
 
-from typing import Literal
-
 from pydantic import Field
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
+from .enums.type5 import Type5OrStr
 
 
 class Links(SdkBaseModel):
-    type_: Literal["links"] = Field(default="links", alias="type")
+    type_: Type5OrStr = Field(alias="type")
 
 
 class LinksDict(TypedDict):
-    type_: NotRequired[Literal["links"]]
+    type_: Type5OrStr

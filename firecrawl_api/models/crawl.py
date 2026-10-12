@@ -27,4 +27,4 @@ class CrawlDict(TypedDict):
     id: UUID
     team_id: str
     url: str
-    options: Options | OptionsDict
+    options: OptionsDict

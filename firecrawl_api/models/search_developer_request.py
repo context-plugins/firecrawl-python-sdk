@@ -9,7 +9,7 @@ from .enums.types1 import Types1OrStr
 
 class SearchDeveloperRequest(SdkBaseModel):
     query: str
-    k: Optional[int] = UNSET
+    k: int = 10
     types: Optional[list[Types1OrStr]] = UNSET
     repos: Optional[list[str]] = UNSET
     """Repository slugs to scope the repository half of the index to. Applies to the ``issue``, ``pull_request``, and
@@ -25,7 +25,7 @@ class SearchDeveloperRequest(SdkBaseModel):
     skills: Optional[Skills1OrStr] = UNSET
     """Set to ``only`` to limit the search to indexed agent-skill files."""
 
-    passages: Optional[int] = UNSET
+    passages: int = 1
     language: Optional[str] = UNSET
     """Repository primary language, such as ``Rust``. Applies to repository results only; sending it with no ``sources``
     scope returns no ``doc`` results. See `how the repository filters scope a search

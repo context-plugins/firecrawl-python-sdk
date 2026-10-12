@@ -37,10 +37,10 @@ class MonitorUpdateRequest(SdkBaseModel):
 
 class MonitorUpdateRequestDict(TypedDict):
     name: NotRequired[str]
-    schedule: NotRequired[MonitorSchedule | MonitorScheduleDict]
-    webhook: NotRequired[MonitorWebhook | MonitorWebhookDict]
-    notification: NotRequired[MonitorNotification | MonitorNotificationDict]
-    targets: NotRequired[list[MonitorTarget | MonitorTargetDict]]
+    schedule: NotRequired[MonitorScheduleDict]
+    webhook: NotRequired[MonitorWebhookDict]
+    notification: NotRequired[MonitorNotificationDict]
+    targets: NotRequired[list[MonitorTargetDict]]
     retention_days: NotRequired[int]
     goal: NotRequired[str | None]
     judge_enabled: NotRequired[bool]

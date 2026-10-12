@@ -10,9 +10,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /search/developer`
 - **Auth**: `bearer_auth`
-- **Signature**: `def developer_search(query: str, *, k: int | None = 10, types: list[Types1OrStr] | None = None, repos: list[str] | None = None, sources: list[str] | None = None, skills: SkillsOrStr | None = None, passages: int | None = 1, language: str | None = None, topic: str | None = None, license: str | None = None, min_stars: int | None = None, max_stars: int | None = None, archived: bool | None = None, fork: bool | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def developer_search(query: str, *, k: int | None = 10, types: list[Types1OrStr] | None = None, repos: list[str] | None = None, sources: list[str] | None = None, skills: SkillsOrStr | None = None, passages: int | None = 1, language: str | None = None, topic: str | None = None, license_: str | None = None, min_stars: int | None = None, max_stars: int | None = None, archived: bool | None = None, fork: bool | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `query`
-- **Params**: `query` — query · `k` — query · `types` — query · `repos` — query · `sources` — query · `skills` — query · `passages` — query · `language` — query · `topic` — query · `license` — query · `min_stars` — query · `max_stars` — query · `archived` — query · `fork` — query
+- **Params**: `query` — query · `k` — query · `types` — query · `repos` — query · `sources` — query · `skills` — query · `passages` — query · `language` — query · `topic` — query · `license_` — query `license` · `min_stars` — query · `max_stars` — query · `archived` — query · `fork` — query
 - **Returns (parsed)**: `DeveloperSearchResponse`
 - **Returns (raw)**: `ApiResult[DeveloperSearchResponse, DeveloperSearchErrorBody]`
 - **Error**: `DeveloperSearchErrorBody` — **Case A (typed)**

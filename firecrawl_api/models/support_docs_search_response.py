@@ -22,6 +22,6 @@ class SupportDocsSearchResponse(SdkBaseModel):
 class SupportDocsSearchResponseDict(TypedDict):
     request_id: NotRequired[str]
     answer: NotRequired[str]
-    evidence: NotRequired[list[Evidence | EvidenceDict]]
-    usage: NotRequired[Usage | UsageDict]
+    evidence: NotRequired[list[EvidenceDict]]
+    usage: NotRequired[UsageDict]
     duration_ms: NotRequired[int]

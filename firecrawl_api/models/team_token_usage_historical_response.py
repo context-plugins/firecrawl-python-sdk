@@ -13,4 +13,4 @@ class TeamTokenUsageHistoricalResponse(SdkBaseModel):
 
 class TeamTokenUsageHistoricalResponseDict(TypedDict):
     success: NotRequired[bool]
-    periods: NotRequired[list[Period1 | Period1Dict]]
+    periods: NotRequired[list[Period1Dict]]

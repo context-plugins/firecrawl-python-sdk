@@ -10,10 +10,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     json_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..errors.create_monitor_error import CreateMonitorErrorBody, create_monitor_error_mapper
 from ..errors.delete_monitor_error import DeleteMonitorErrorBody, delete_monitor_error_mapper
@@ -48,14 +50,15 @@ class Monitoring:
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Monitor created
 
         Raises:
             ApiError: Invalid monitor request ``error`` is ``RawError``."""
-        return self._with_raw_response.create_monitor(body, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.create_monitor(body, request_options=request_options))
 
     def delete_monitor(
         self, monitor_id: UUID, *, request_options: RequestOptionsOrDict | None = None
@@ -64,28 +67,30 @@ class Monitoring:
 
         Args:
             monitor_id: The monitor ID
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Monitor deleted
 
         Raises:
             ApiError: Monitor not found ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_monitor(monitor_id, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.delete_monitor(monitor_id, request_options=request_options))
 
     def get_monitor(self, monitor_id: UUID, *, request_options: RequestOptionsOrDict | None = None) -> MonitorResponse:
         """Send a ``GET`` request.
 
         Args:
             monitor_id: The monitor ID
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Monitor details
 
         Raises:
             ApiError: Monitor not found ``error`` is ``RawError``."""
-        return self._with_raw_response.get_monitor(monitor_id, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.get_monitor(monitor_id, request_options=request_options))
 
     def get_monitor_check(
         self,
@@ -105,16 +110,19 @@ class Monitoring:
             limit: Value sent with the request.
             skip: Number of page results to skip. Use the ``next`` URL from the previous response for pagination.
             status: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Monitor check details
 
         Raises:
             ApiError: Monitor check not found ``error`` is ``RawError``."""
-        return self._with_raw_response.get_monitor_check(
-            monitor_id, check_id, limit=limit, skip=skip, status=status, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.get_monitor_check(
+                monitor_id, check_id, limit=limit, skip=skip, status=status, request_options=request_options
+            ),
+        )
 
     def list_monitor_checks(
         self,
@@ -132,16 +140,19 @@ class Monitoring:
             limit: Value sent with the request.
             offset: Value sent with the request.
             status: Filter checks by status.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Monitor checks
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_monitor_checks(
-            monitor_id, limit=limit, offset=offset, status=status, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_monitor_checks(
+                monitor_id, limit=limit, offset=offset, status=status, request_options=request_options
+            ),
+        )
 
     def list_monitors(
         self, *, limit: int | None = 25, offset: int | None = 0, request_options: RequestOptionsOrDict | None = None
@@ -151,16 +162,17 @@ class Monitoring:
         Args:
             limit: Value sent with the request.
             offset: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             List of monitors
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_monitors(
-            limit=limit, offset=offset, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_monitors(limit=limit, offset=offset, request_options=request_options)
+        )
 
     def run_monitor(
         self, monitor_id: UUID, *, request_options: RequestOptionsOrDict | None = None
@@ -169,14 +181,15 @@ class Monitoring:
 
         Args:
             monitor_id: The monitor ID
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Monitor check queued
 
         Raises:
             ApiError: A monitor check is already running ``error`` is ``RawError``."""
-        return self._with_raw_response.run_monitor(monitor_id, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.run_monitor(monitor_id, request_options=request_options))
 
     def update_monitor(
         self,
@@ -190,14 +203,15 @@ class Monitoring:
         Args:
             monitor_id: The monitor ID
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Monitor updated
 
         Raises:
             ApiError: Monitor not found ``error`` is ``RawError``."""
-        return self._with_raw_response.update_monitor(monitor_id, body, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.update_monitor(monitor_id, body, request_options=request_options))
 
     @property
     def with_raw_response(self) -> MonitoringWithRawResponse:
@@ -218,14 +232,15 @@ class AsyncMonitoring:
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Monitor created
 
         Raises:
             ApiError: Invalid monitor request ``error`` is ``RawError``."""
-        return (await self._with_raw_response.create_monitor(body, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.create_monitor(body, request_options=request_options))
 
     async def delete_monitor(
         self, monitor_id: UUID, *, request_options: RequestOptionsOrDict | None = None
@@ -234,14 +249,15 @@ class AsyncMonitoring:
 
         Args:
             monitor_id: The monitor ID
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Monitor deleted
 
         Raises:
             ApiError: Monitor not found ``error`` is ``RawError``."""
-        return (await self._with_raw_response.delete_monitor(monitor_id, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.delete_monitor(monitor_id, request_options=request_options))
 
     async def get_monitor(
         self, monitor_id: UUID, *, request_options: RequestOptionsOrDict | None = None
@@ -250,14 +266,15 @@ class AsyncMonitoring:
 
         Args:
             monitor_id: The monitor ID
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Monitor details
 
         Raises:
             ApiError: Monitor not found ``error`` is ``RawError``."""
-        return (await self._with_raw_response.get_monitor(monitor_id, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.get_monitor(monitor_id, request_options=request_options))
 
     async def get_monitor_check(
         self,
@@ -277,18 +294,19 @@ class AsyncMonitoring:
             limit: Value sent with the request.
             skip: Number of page results to skip. Use the ``next`` URL from the previous response for pagination.
             status: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Monitor check details
 
         Raises:
             ApiError: Monitor check not found ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.get_monitor_check(
                 monitor_id, check_id, limit=limit, skip=skip, status=status, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def list_monitor_checks(
         self,
@@ -306,18 +324,19 @@ class AsyncMonitoring:
             limit: Value sent with the request.
             offset: Value sent with the request.
             status: Filter checks by status.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Monitor checks
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_monitor_checks(
                 monitor_id, limit=limit, offset=offset, status=status, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def list_monitors(
         self, *, limit: int | None = 25, offset: int | None = 0, request_options: RequestOptionsOrDict | None = None
@@ -327,16 +346,17 @@ class AsyncMonitoring:
         Args:
             limit: Value sent with the request.
             offset: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             List of monitors
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_monitors(limit=limit, offset=offset, request_options=request_options)
-        ).unwrap()
+        )
 
     async def run_monitor(
         self, monitor_id: UUID, *, request_options: RequestOptionsOrDict | None = None
@@ -345,14 +365,15 @@ class AsyncMonitoring:
 
         Args:
             monitor_id: The monitor ID
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Monitor check queued
 
         Raises:
             ApiError: A monitor check is already running ``error`` is ``RawError``."""
-        return (await self._with_raw_response.run_monitor(monitor_id, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.run_monitor(monitor_id, request_options=request_options))
 
     async def update_monitor(
         self,
@@ -366,16 +387,15 @@ class AsyncMonitoring:
         Args:
             monitor_id: The monitor ID
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Monitor updated
 
         Raises:
             ApiError: Monitor not found ``error`` is ``RawError``."""
-        return (
-            await self._with_raw_response.update_monitor(monitor_id, body, request_options=request_options)
-        ).unwrap()
+        return unwrap(await self._with_raw_response.update_monitor(monitor_id, body, request_options=request_options))
 
     @property
     def with_raw_response(self) -> AsyncMonitoringWithRawResponse:
@@ -393,7 +413,8 @@ class MonitoringWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -415,7 +436,8 @@ class MonitoringWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
 
         Args:
             monitor_id: The monitor ID
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -437,7 +459,8 @@ class MonitoringWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
 
         Args:
             monitor_id: The monitor ID
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -469,7 +492,8 @@ class MonitoringWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             limit: Value sent with the request.
             skip: Number of page results to skip. Use the ``next`` URL from the previous response for pagination.
             status: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -504,7 +528,8 @@ class MonitoringWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             limit: Value sent with the request.
             offset: Value sent with the request.
             status: Filter checks by status.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -531,7 +556,8 @@ class MonitoringWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
         Args:
             limit: Value sent with the request.
             offset: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -552,7 +578,8 @@ class MonitoringWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
 
         Args:
             monitor_id: The monitor ID
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -579,7 +606,8 @@ class MonitoringWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
         Args:
             monitor_id: The monitor ID
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -607,7 +635,8 @@ class AsyncMonitoringWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -617,7 +646,7 @@ class AsyncMonitoringWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[MonitorCreateRequest | MonitorCreateRequestDict](body),
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[MonitorResponse],
+            decoder=async_json_decoder[MonitorResponse],
             error_mapper=create_monitor_error_mapper,
             request_options=request_options,
         )
@@ -629,7 +658,8 @@ class AsyncMonitoringWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
 
         Args:
             monitor_id: The monitor ID
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -639,7 +669,7 @@ class AsyncMonitoringWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             path_params=[param[UUID]("monitorId", monitor_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[SuccessResponse],
+            decoder=async_json_decoder[SuccessResponse],
             error_mapper=delete_monitor_error_mapper,
             request_options=request_options,
         )
@@ -651,7 +681,8 @@ class AsyncMonitoringWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
 
         Args:
             monitor_id: The monitor ID
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -660,7 +691,7 @@ class AsyncMonitoringWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             url_template=self._server.default("/monitor/{monitorId}"),
             path_params=[param[UUID]("monitorId", monitor_id)],
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[MonitorResponse],
+            decoder=async_json_decoder[MonitorResponse],
             error_mapper=get_monitor_error_mapper,
             request_options=request_options,
         )
@@ -683,7 +714,8 @@ class AsyncMonitoringWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             limit: Value sent with the request.
             skip: Number of page results to skip. Use the ``next`` URL from the previous response for pagination.
             status: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -697,7 +729,7 @@ class AsyncMonitoringWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
                 param[Status3OrStr | None]("status", status),
             ],
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[MonitorCheckDetailResponse],
+            decoder=async_json_decoder[MonitorCheckDetailResponse],
             error_mapper=get_monitor_check_error_mapper,
             request_options=request_options,
         )
@@ -718,7 +750,8 @@ class AsyncMonitoringWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             limit: Value sent with the request.
             offset: Value sent with the request.
             status: Filter checks by status.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -732,7 +765,7 @@ class AsyncMonitoringWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
                 param[Status2OrStr | None]("status", status),
             ],
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[MonitorCheckListResponse],
+            decoder=async_json_decoder[MonitorCheckListResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -745,7 +778,8 @@ class AsyncMonitoringWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         Args:
             limit: Value sent with the request.
             offset: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -754,7 +788,7 @@ class AsyncMonitoringWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             url_template=self._server.default("/monitor"),
             query_params=[param[int | None]("limit", limit), param[int | None]("offset", offset)],
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[MonitorListResponse],
+            decoder=async_json_decoder[MonitorListResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -766,7 +800,8 @@ class AsyncMonitoringWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
 
         Args:
             monitor_id: The monitor ID
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -776,7 +811,7 @@ class AsyncMonitoringWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             path_params=[param[UUID]("monitorId", monitor_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[MonitorRunResponse],
+            decoder=async_json_decoder[MonitorRunResponse],
             error_mapper=run_monitor_error_mapper,
             request_options=request_options,
         )
@@ -793,7 +828,8 @@ class AsyncMonitoringWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         Args:
             monitor_id: The monitor ID
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -804,7 +840,7 @@ class AsyncMonitoringWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[MonitorUpdateRequest | MonitorUpdateRequestDict](body),
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[MonitorResponse],
+            decoder=async_json_decoder[MonitorResponse],
             error_mapper=update_monitor_error_mapper,
             request_options=request_options,
         )

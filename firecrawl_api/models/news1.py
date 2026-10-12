@@ -65,4 +65,4 @@ class News1Dict(TypedDict):
     screenshot: NotRequired[str | None]
     audio: NotRequired[str | None]
     video: NotRequired[str | None]
-    metadata: NotRequired[Metadata3 | Metadata3Dict]
+    metadata: NotRequired[Metadata3Dict]

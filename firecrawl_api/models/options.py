@@ -14,4 +14,4 @@ class Options(SdkBaseModel):
 
 
 class OptionsDict(TypedDict):
-    scrape_options: NotRequired[ScrapeOptions | ScrapeOptionsDict]
+    scrape_options: NotRequired[ScrapeOptionsDict]

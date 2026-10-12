@@ -40,7 +40,7 @@ class VariantDict(TypedDict):
     sku: NotRequired[str]
     title: NotRequired[str]
     values: NotRequired[dict[str, str]]
-    price: NotRequired[Price | PriceDict]
-    sale: NotRequired[Sale | SaleDict]
-    availability: Availability | AvailabilityDict
-    images: NotRequired[list[Images3 | Images3Dict]]
+    price: NotRequired[PriceDict]
+    sale: NotRequired[SaleDict]
+    availability: AvailabilityDict
+    images: NotRequired[list[Images3Dict]]

@@ -9,9 +9,11 @@ from ..core import (
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     json_body,
     json_decoder,
     param,
+    unwrap,
 )
 from ..errors.developer_search_error import DeveloperSearchErrorBody, developer_search_error_mapper
 from ..errors.developer_search_post_error import DeveloperSearchPostErrorBody, developer_search_post_error_mapper
@@ -38,7 +40,7 @@ class Developer:
         passages: int | None = 1,
         language: str | None = None,
         topic: str | None = None,
-        license: str | None = None,
+        license_: str | None = None,
         min_stars: int | None = None,
         max_stars: int | None = None,
         archived: bool | None = None,
@@ -69,7 +71,7 @@ class Developer:
                 </api-reference/endpoint/developer-search#how-the-repository-filters-scope-a-search>`__.
             topic: Repository topic, such as ``async``. Applies to repository results only; sending it with no
                 ``sources`` scope returns no ``doc`` results.
-            license: Repository license, such as ``MIT``. Applies to repository results only; sending it with no
+            license_: Repository license, such as ``MIT``. Applies to repository results only; sending it with no
                 ``sources`` scope returns no ``doc`` results.
             min_stars: Lower bound on repository stars. Applies to repository results only; sending it with no
                 ``sources`` scope returns no ``doc`` results.
@@ -79,7 +81,8 @@ class Developer:
                 ``sources`` scope returns no ``doc`` results.
             fork: Include or exclude forks. Applies to repository results only; sending it with no ``sources`` scope
                 returns no ``doc`` results.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Ranked developer results with matched passages.
@@ -87,23 +90,25 @@ class Developer:
         Raises:
             ApiError: Invalid request, including a filter that cannot match any requested type Missing or invalid bearer
                 token Rate limit exceeded Internal server error ``error`` is ``RawError``."""
-        return self._with_raw_response.developer_search(
-            query,
-            k=k,
-            types=types,
-            repos=repos,
-            sources=sources,
-            skills=skills,
-            passages=passages,
-            language=language,
-            topic=topic,
-            license=license,
-            min_stars=min_stars,
-            max_stars=max_stars,
-            archived=archived,
-            fork=fork,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.developer_search(
+                query,
+                k=k,
+                types=types,
+                repos=repos,
+                sources=sources,
+                skills=skills,
+                passages=passages,
+                language=language,
+                topic=topic,
+                license_=license_,
+                min_stars=min_stars,
+                max_stars=max_stars,
+                archived=archived,
+                fork=fork,
+                request_options=request_options,
+            ),
+        )
 
     def developer_search_post(
         self,
@@ -115,7 +120,8 @@ class Developer:
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Ranked developer results with matched passages.
@@ -123,7 +129,7 @@ class Developer:
         Raises:
             ApiError: Invalid request, including a filter that cannot match any requested type Missing or invalid bearer
                 token Rate limit exceeded Internal server error ``error`` is ``RawError``."""
-        return self._with_raw_response.developer_search_post(body, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.developer_search_post(body, request_options=request_options))
 
     @property
     def with_raw_response(self) -> DeveloperWithRawResponse:
@@ -146,7 +152,7 @@ class AsyncDeveloper:
         passages: int | None = 1,
         language: str | None = None,
         topic: str | None = None,
-        license: str | None = None,
+        license_: str | None = None,
         min_stars: int | None = None,
         max_stars: int | None = None,
         archived: bool | None = None,
@@ -177,7 +183,7 @@ class AsyncDeveloper:
                 </api-reference/endpoint/developer-search#how-the-repository-filters-scope-a-search>`__.
             topic: Repository topic, such as ``async``. Applies to repository results only; sending it with no
                 ``sources`` scope returns no ``doc`` results.
-            license: Repository license, such as ``MIT``. Applies to repository results only; sending it with no
+            license_: Repository license, such as ``MIT``. Applies to repository results only; sending it with no
                 ``sources`` scope returns no ``doc`` results.
             min_stars: Lower bound on repository stars. Applies to repository results only; sending it with no
                 ``sources`` scope returns no ``doc`` results.
@@ -187,7 +193,8 @@ class AsyncDeveloper:
                 ``sources`` scope returns no ``doc`` results.
             fork: Include or exclude forks. Applies to repository results only; sending it with no ``sources`` scope
                 returns no ``doc`` results.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Ranked developer results with matched passages.
@@ -195,7 +202,7 @@ class AsyncDeveloper:
         Raises:
             ApiError: Invalid request, including a filter that cannot match any requested type Missing or invalid bearer
                 token Rate limit exceeded Internal server error ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.developer_search(
                 query,
                 k=k,
@@ -206,14 +213,14 @@ class AsyncDeveloper:
                 passages=passages,
                 language=language,
                 topic=topic,
-                license=license,
+                license_=license_,
                 min_stars=min_stars,
                 max_stars=max_stars,
                 archived=archived,
                 fork=fork,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def developer_search_post(
         self,
@@ -225,7 +232,8 @@ class AsyncDeveloper:
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Ranked developer results with matched passages.
@@ -233,7 +241,7 @@ class AsyncDeveloper:
         Raises:
             ApiError: Invalid request, including a filter that cannot match any requested type Missing or invalid bearer
                 token Rate limit exceeded Internal server error ``error`` is ``RawError``."""
-        return (await self._with_raw_response.developer_search_post(body, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.developer_search_post(body, request_options=request_options))
 
     @property
     def with_raw_response(self) -> AsyncDeveloperWithRawResponse:
@@ -253,7 +261,7 @@ class DeveloperWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
         passages: int | None = 1,
         language: str | None = None,
         topic: str | None = None,
-        license: str | None = None,
+        license_: str | None = None,
         min_stars: int | None = None,
         max_stars: int | None = None,
         archived: bool | None = None,
@@ -284,7 +292,7 @@ class DeveloperWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
                 </api-reference/endpoint/developer-search#how-the-repository-filters-scope-a-search>`__.
             topic: Repository topic, such as ``async``. Applies to repository results only; sending it with no
                 ``sources`` scope returns no ``doc`` results.
-            license: Repository license, such as ``MIT``. Applies to repository results only; sending it with no
+            license_: Repository license, such as ``MIT``. Applies to repository results only; sending it with no
                 ``sources`` scope returns no ``doc`` results.
             min_stars: Lower bound on repository stars. Applies to repository results only; sending it with no
                 ``sources`` scope returns no ``doc`` results.
@@ -294,7 +302,8 @@ class DeveloperWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
                 ``sources`` scope returns no ``doc`` results.
             fork: Include or exclude forks. Applies to repository results only; sending it with no ``sources`` scope
                 returns no ``doc`` results.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -311,7 +320,7 @@ class DeveloperWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
                 param[int | None]("passages", passages),
                 param[str | None]("language", language),
                 param[str | None]("topic", topic),
-                param[str | None]("license", license),
+                param[str | None]("license", license_),
                 param[int | None]("min_stars", min_stars),
                 param[int | None]("max_stars", max_stars),
                 param[bool | None]("archived", archived),
@@ -333,7 +342,8 @@ class DeveloperWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -362,7 +372,7 @@ class AsyncDeveloperWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         passages: int | None = 1,
         language: str | None = None,
         topic: str | None = None,
-        license: str | None = None,
+        license_: str | None = None,
         min_stars: int | None = None,
         max_stars: int | None = None,
         archived: bool | None = None,
@@ -393,7 +403,7 @@ class AsyncDeveloperWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
                 </api-reference/endpoint/developer-search#how-the-repository-filters-scope-a-search>`__.
             topic: Repository topic, such as ``async``. Applies to repository results only; sending it with no
                 ``sources`` scope returns no ``doc`` results.
-            license: Repository license, such as ``MIT``. Applies to repository results only; sending it with no
+            license_: Repository license, such as ``MIT``. Applies to repository results only; sending it with no
                 ``sources`` scope returns no ``doc`` results.
             min_stars: Lower bound on repository stars. Applies to repository results only; sending it with no
                 ``sources`` scope returns no ``doc`` results.
@@ -403,7 +413,8 @@ class AsyncDeveloperWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
                 ``sources`` scope returns no ``doc`` results.
             fork: Include or exclude forks. Applies to repository results only; sending it with no ``sources`` scope
                 returns no ``doc`` results.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -420,14 +431,14 @@ class AsyncDeveloperWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
                 param[int | None]("passages", passages),
                 param[str | None]("language", language),
                 param[str | None]("topic", topic),
-                param[str | None]("license", license),
+                param[str | None]("license", license_),
                 param[int | None]("min_stars", min_stars),
                 param[int | None]("max_stars", max_stars),
                 param[bool | None]("archived", archived),
                 param[bool | None]("fork", fork),
             ],
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[DeveloperSearchResponse],
+            decoder=async_json_decoder[DeveloperSearchResponse],
             error_mapper=developer_search_error_mapper,
             request_options=request_options,
         )
@@ -442,7 +453,8 @@ class AsyncDeveloperWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -452,7 +464,7 @@ class AsyncDeveloperWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[SearchDeveloperRequest | SearchDeveloperRequestDict](body),
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[DeveloperSearchResponse],
+            decoder=async_json_decoder[DeveloperSearchResponse],
             error_mapper=developer_search_post_error_mapper,
             request_options=request_options,
         )

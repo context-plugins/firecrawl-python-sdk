@@ -34,8 +34,8 @@ class DeveloperSearchResponse(SdkBaseModel):
 
 class DeveloperSearchResponseDict(TypedDict):
     success: NotRequired[bool]
-    results: NotRequired[list[DeveloperSearchResult | DeveloperSearchResultDict]]
-    coverage: NotRequired[Coverage | CoverageDict]
+    results: NotRequired[list[DeveloperSearchResultDict]]
+    coverage: NotRequired[CoverageDict]
     reranked: NotRequired[bool]
-    repos: NotRequired[list[Repo | RepoDict]]
-    sources: NotRequired[list[Source | SourceDict]]
+    repos: NotRequired[list[RepoDict]]
+    sources: NotRequired[list[SourceDict]]

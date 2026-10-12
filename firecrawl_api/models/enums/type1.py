@@ -5,12 +5,7 @@ from ...core import open_enum_validator
 
 
 class Type1(str, Enum):
-    """Result kind."""
-
-    DOC = "doc"
-    ISSUE = "issue"
-    PULL_REQUEST = "pull_request"
-    README = "readme"
+    MARKDOWN = "markdown"
 
     __str__ = str.__str__
 

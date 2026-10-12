@@ -24,4 +24,4 @@ class SectionDict(TypedDict):
     id: NotRequired[str]
     name: str
     description: NotRequired[str | None]
-    items: list[Item | ItemDict]
+    items: list[ItemDict]

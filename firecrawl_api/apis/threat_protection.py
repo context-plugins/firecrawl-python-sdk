@@ -9,9 +9,11 @@ from ..core import (
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     json_body,
     json_decoder,
     param,
+    unwrap,
 )
 from ..errors.get_threat_protection_error import GetThreatProtectionErrorBody, get_threat_protection_error_mapper
 from ..errors.update_threat_protection_error import (
@@ -33,7 +35,8 @@ class ThreatProtection:
         """Send a ``GET`` request.
 
         Args:
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Effective threat protection policy for the team's organization.
@@ -41,7 +44,7 @@ class ThreatProtection:
         Raises:
             ApiError: Threat protection is not enabled for this team, or a request override was sent while overrides are
                 disabled. ``error`` is ``RawError``."""
-        return self._with_raw_response.get_threat_protection(request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.get_threat_protection(request_options=request_options))
 
     def update_threat_protection(
         self,
@@ -53,7 +56,8 @@ class ThreatProtection:
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Effective threat protection policy for the team's organization.
@@ -61,7 +65,7 @@ class ThreatProtection:
         Raises:
             ApiError: Invalid policy document. Threat protection is not enabled for this team, or a request override was
                 sent while overrides are disabled. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_threat_protection(body, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.update_threat_protection(body, request_options=request_options))
 
     @property
     def with_raw_response(self) -> ThreatProtectionWithRawResponse:
@@ -78,7 +82,8 @@ class AsyncThreatProtection:
         """Send a ``GET`` request.
 
         Args:
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Effective threat protection policy for the team's organization.
@@ -86,7 +91,7 @@ class AsyncThreatProtection:
         Raises:
             ApiError: Threat protection is not enabled for this team, or a request override was sent while overrides are
                 disabled. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.get_threat_protection(request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.get_threat_protection(request_options=request_options))
 
     async def update_threat_protection(
         self,
@@ -98,7 +103,8 @@ class AsyncThreatProtection:
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Effective threat protection policy for the team's organization.
@@ -106,7 +112,7 @@ class AsyncThreatProtection:
         Raises:
             ApiError: Invalid policy document. Threat protection is not enabled for this team, or a request override was
                 sent while overrides are disabled. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.update_threat_protection(body, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.update_threat_protection(body, request_options=request_options))
 
     @property
     def with_raw_response(self) -> AsyncThreatProtectionWithRawResponse:
@@ -120,7 +126,8 @@ class ThreatProtectionWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
         """Send a ``GET`` request.
 
         Args:
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -143,7 +150,8 @@ class ThreatProtectionWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -166,7 +174,8 @@ class AsyncThreatProtectionWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         """Send a ``GET`` request.
 
         Args:
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -174,7 +183,7 @@ class AsyncThreatProtectionWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             http_method="GET",
             url_template=self._server.default("/team/threat-protection"),
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[TeamThreatProtectionResponse],
+            decoder=async_json_decoder[TeamThreatProtectionResponse],
             error_mapper=get_threat_protection_error_mapper,
             request_options=request_options,
         )
@@ -189,7 +198,8 @@ class AsyncThreatProtectionWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -199,7 +209,7 @@ class AsyncThreatProtectionWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[TeamThreatProtectionRequest | TeamThreatProtectionRequestDict](body),
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[TeamThreatProtectionResponse],
+            decoder=async_json_decoder[TeamThreatProtectionResponse],
             error_mapper=update_threat_protection_error_mapper,
             request_options=request_options,
         )

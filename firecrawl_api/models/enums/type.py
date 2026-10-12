@@ -5,9 +5,7 @@ from ...core import open_enum_validator
 
 
 class Type(str, Enum):
-    ADDED = "added"
-    REMOVED = "removed"
-    CHANGED = "changed"
+    SCRAPE = "scrape"
 
     __str__ = str.__str__
 

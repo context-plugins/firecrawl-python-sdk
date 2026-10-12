@@ -1,13 +1,13 @@
 from __future__ import annotations
 
-from typing import Literal
 from uuid import UUID
 
 from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .enums.search_window import SearchWindowOrStr
+from .enums.search_window import SearchWindow, SearchWindowOrStr
+from .enums.type29 import Type29OrStr
 
 
 class SearchTarget(SdkBaseModel):
@@ -17,14 +17,14 @@ class SearchTarget(SdkBaseModel):
     id: Optional[UUID] = UNSET
     """Optional stable ID for this target. Generated if omitted."""
 
-    type_: Literal["search"] = Field(default="search", alias="type")
+    type_: Type29OrStr = Field(alias="type")
     queries: list[str]
     """Search queries to run on each check (1-12)."""
 
-    search_window: Optional[SearchWindowOrStr] = Field(default=UNSET, alias="searchWindow")
+    search_window: SearchWindowOrStr = Field(default=SearchWindow._24H, alias="searchWindow")
     """Recency filter — only consider results published within this window."""
 
-    max_results: Optional[int] = Field(default=UNSET, alias="maxResults")
+    max_results: int = Field(default=10, alias="maxResults")
     """Total results to evaluate per check, merged and deduped across all queries (a combined cap, not per-query)."""
 
     include_domains: Optional[list[str]] = Field(default=UNSET, alias="includeDomains")
@@ -36,7 +36,7 @@ class SearchTarget(SdkBaseModel):
 
 class SearchTargetDict(TypedDict):
     id: NotRequired[UUID]
-    type_: NotRequired[Literal["search"]]
+    type_: Type29OrStr
     queries: list[str]
     search_window: NotRequired[SearchWindowOrStr]
     max_results: NotRequired[int]

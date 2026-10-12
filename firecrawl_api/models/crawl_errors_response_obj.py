@@ -16,5 +16,5 @@ class CrawlErrorsResponseObj(SdkBaseModel):
 
 
 class CrawlErrorsResponseObjDict(TypedDict):
-    errors: NotRequired[list[Error | ErrorDict]]
+    errors: NotRequired[list[ErrorDict]]
     robots_blocked: NotRequired[list[str]]

@@ -1,15 +1,14 @@
 from __future__ import annotations
 
-from typing import Literal
-
 from pydantic import Field
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
+from .enums.type26 import Type26OrStr
 
 
 class ExecuteJavaScript(SdkBaseModel):
-    type_: Literal["executeJavascript"] = Field(default="executeJavascript", alias="type")
+    type_: Type26OrStr = Field(alias="type")
     """Execute JavaScript code on the page"""
 
     script: str
@@ -17,5 +16,5 @@ class ExecuteJavaScript(SdkBaseModel):
 
 
 class ExecuteJavaScriptDict(TypedDict):
-    type_: NotRequired[Literal["executeJavascript"]]
+    type_: Type26OrStr
     script: str

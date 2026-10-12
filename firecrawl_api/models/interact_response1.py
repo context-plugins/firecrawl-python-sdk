@@ -13,4 +13,4 @@ class InteractResponse1(SdkBaseModel):
 
 class InteractResponse1Dict(TypedDict):
     success: NotRequired[bool]
-    sessions: NotRequired[list[Session | SessionDict]]
+    sessions: NotRequired[list[SessionDict]]

@@ -13,4 +13,4 @@ class TeamCreditUsageHistoricalResponse(SdkBaseModel):
 
 class TeamCreditUsageHistoricalResponseDict(TypedDict):
     success: NotRequired[bool]
-    periods: NotRequired[list[Period | PeriodDict]]
+    periods: NotRequired[list[PeriodDict]]

@@ -10,10 +10,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     json_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..errors.start_agent_error import StartAgentErrorBody, start_agent_error_mapper
 from ..models.agent_request import AgentRequest, AgentRequestDict
@@ -32,28 +34,30 @@ class Agent:
 
         Args:
             job_id: The ID of the agent job
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Agent job cancelled successfully
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.cancel_agent(job_id, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.cancel_agent(job_id, request_options=request_options))
 
     def get_agent_status(self, job_id: UUID, *, request_options: RequestOptionsOrDict | None = None) -> AgentResponse1:
         """Send a ``GET`` request.
 
         Args:
             job_id: The ID of the agent job
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Successful response
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.get_agent_status(job_id, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.get_agent_status(job_id, request_options=request_options))
 
     def start_agent(
         self, body: AgentRequest | AgentRequestDict, *, request_options: RequestOptionsOrDict | None = None
@@ -62,14 +66,15 @@ class Agent:
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Agent task started successfully
 
         Raises:
             ApiError: Payment required Too many requests ``error`` is ``Agent402Error1 | Agent429Error1 | RawError``."""
-        return self._with_raw_response.start_agent(body, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.start_agent(body, request_options=request_options))
 
     @property
     def with_raw_response(self) -> AgentWithRawResponse:
@@ -87,14 +92,15 @@ class AsyncAgent:
 
         Args:
             job_id: The ID of the agent job
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Agent job cancelled successfully
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.cancel_agent(job_id, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.cancel_agent(job_id, request_options=request_options))
 
     async def get_agent_status(
         self, job_id: UUID, *, request_options: RequestOptionsOrDict | None = None
@@ -103,14 +109,15 @@ class AsyncAgent:
 
         Args:
             job_id: The ID of the agent job
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Successful response
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.get_agent_status(job_id, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.get_agent_status(job_id, request_options=request_options))
 
     async def start_agent(
         self, body: AgentRequest | AgentRequestDict, *, request_options: RequestOptionsOrDict | None = None
@@ -119,14 +126,15 @@ class AsyncAgent:
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Agent task started successfully
 
         Raises:
             ApiError: Payment required Too many requests ``error`` is ``Agent402Error1 | Agent429Error1 | RawError``."""
-        return (await self._with_raw_response.start_agent(body, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.start_agent(body, request_options=request_options))
 
     @property
     def with_raw_response(self) -> AsyncAgentWithRawResponse:
@@ -141,7 +149,8 @@ class AgentWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
 
         Args:
             job_id: The ID of the agent job
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -163,7 +172,8 @@ class AgentWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
 
         Args:
             job_id: The ID of the agent job
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -184,7 +194,8 @@ class AgentWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -208,7 +219,8 @@ class AsyncAgentWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
 
         Args:
             job_id: The ID of the agent job
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -218,7 +230,7 @@ class AsyncAgentWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
             path_params=[param[UUID]("jobId", job_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[SuccessResponse],
+            decoder=async_json_decoder[SuccessResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -230,7 +242,8 @@ class AsyncAgentWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
 
         Args:
             job_id: The ID of the agent job
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -239,7 +252,7 @@ class AsyncAgentWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
             url_template=self._server.default("/agent/{jobId}"),
             path_params=[param[UUID]("jobId", job_id)],
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[AgentResponse1],
+            decoder=async_json_decoder[AgentResponse1],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -251,7 +264,8 @@ class AsyncAgentWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -261,7 +275,7 @@ class AsyncAgentWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[AgentRequest | AgentRequestDict](body),
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[AgentResponse],
+            decoder=async_json_decoder[AgentResponse],
             error_mapper=start_agent_error_mapper,
             request_options=request_options,
         )

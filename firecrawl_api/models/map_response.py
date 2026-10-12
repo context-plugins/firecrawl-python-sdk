@@ -13,4 +13,4 @@ class MapResponse(SdkBaseModel):
 
 class MapResponseDict(TypedDict):
     success: NotRequired[bool]
-    links: NotRequired[list[Links2 | Links2Dict]]
+    links: NotRequired[list[Links2Dict]]

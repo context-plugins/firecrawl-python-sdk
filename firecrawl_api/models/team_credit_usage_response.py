@@ -13,4 +13,4 @@ class TeamCreditUsageResponse(SdkBaseModel):
 
 class TeamCreditUsageResponseDict(TypedDict):
     success: NotRequired[bool]
-    data: NotRequired[Data5 | Data5Dict]
+    data: NotRequired[Data5Dict]

@@ -10,9 +10,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `DELETE /crawl/{id}`
 - **Auth**: `bearer_auth`
-- **Signature**: `def cancel_crawl(id: UUID, *, request_options: RequestOptionsOrDict | None = None)`
-  - required, positional: `id`
-- **Params**: `id` — path
+- **Signature**: `def cancel_crawl(id_: UUID, *, request_options: RequestOptionsOrDict | None = None)`
+  - required, positional: `id_`
+- **Params**: `id_` — path `id`
 - **Returns (parsed)**: `CrawlResponse1`
 - **Returns (raw)**: `ApiResult[CrawlResponse1, CancelCrawlErrorBody]`
 - **Error**: `CancelCrawlErrorBody` — **Case A (typed)**
@@ -91,9 +91,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /crawl/{id}/errors`
 - **Auth**: `bearer_auth`
-- **Signature**: `def get_crawl_errors(id: UUID, *, request_options: RequestOptionsOrDict | None = None)`
-  - required, positional: `id`
-- **Params**: `id` — path
+- **Signature**: `def get_crawl_errors(id_: UUID, *, request_options: RequestOptionsOrDict | None = None)`
+  - required, positional: `id_`
+- **Params**: `id_` — path `id`
 - **Returns (parsed)**: `CrawlErrorsResponseObj`
 - **Returns (raw)**: `ApiResult[CrawlErrorsResponseObj, GetCrawlErrorsErrorBody]`
 - **Error**: `GetCrawlErrorsErrorBody` — **Case A (typed)**
@@ -111,9 +111,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /crawl/{id}`
 - **Auth**: `bearer_auth`
-- **Signature**: `def get_crawl_status(id: UUID, *, request_options: RequestOptionsOrDict | None = None)`
-  - required, positional: `id`
-- **Params**: `id` — path
+- **Signature**: `def get_crawl_status(id_: UUID, *, request_options: RequestOptionsOrDict | None = None)`
+  - required, positional: `id_`
+- **Params**: `id_` — path `id`
 - **Returns (parsed)**: `CrawlStatusResponseObj`
 - **Returns (raw)**: `ApiResult[CrawlStatusResponseObj, GetCrawlStatusErrorBody]`
 - **Error**: `GetCrawlStatusErrorBody` — **Case A (typed)**

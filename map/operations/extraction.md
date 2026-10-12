@@ -31,9 +31,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /extract/{id}`
 - **Auth**: `bearer_auth`
-- **Signature**: `def get_extract_status(id: UUID, *, request_options: RequestOptionsOrDict | None = None)`
-  - required, positional: `id`
-- **Params**: `id` — path
+- **Signature**: `def get_extract_status(id_: UUID, *, request_options: RequestOptionsOrDict | None = None)`
+  - required, positional: `id_`
+- **Params**: `id_` — path `id`
 - **Returns (parsed)**: `ExtractStatusResponse`
 - **Returns (raw)**: `ApiResult[ExtractStatusResponse, RawError]`
 - **Error**: `RawError` — **Case B**

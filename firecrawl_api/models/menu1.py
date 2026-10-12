@@ -35,7 +35,7 @@ class Menu1(SdkBaseModel):
 class Menu1Dict(TypedDict):
     is_menu: bool
     confidence: NotRequired[float]
-    merchant: NotRequired[Merchant | MerchantDict]
+    merchant: NotRequired[MerchantDict]
     currency: NotRequired[str]
-    sections: list[Section | SectionDict]
+    sections: list[SectionDict]
     source_url: NotRequired[str | None]

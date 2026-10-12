@@ -18,7 +18,7 @@ class ResearchReadPaperResponse(SdkBaseModel):
 
 class ResearchReadPaperResponseDict(TypedDict):
     success: bool
-    paper: ResearchPaperMetadata | ResearchPaperMetadataDict
+    paper: ResearchPaperMetadataDict
     paper_id: str
     query: str
-    passages: list[ResearchPassage | ResearchPassageDict]
+    passages: list[ResearchPassageDict]

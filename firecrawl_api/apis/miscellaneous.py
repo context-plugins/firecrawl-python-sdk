@@ -8,8 +8,10 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     json_decoder,
     raw_error_response,
+    unwrap,
 )
 from ..models.team_queue_status_response import TeamQueueStatusResponse
 from ..server.server import Server
@@ -23,14 +25,15 @@ class Miscellaneous:
         """Send a ``GET`` request.
 
         Args:
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Successful response
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.get_queue_status(request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.get_queue_status(request_options=request_options))
 
     @property
     def with_raw_response(self) -> MiscellaneousWithRawResponse:
@@ -45,14 +48,15 @@ class AsyncMiscellaneous:
         """Send a ``GET`` request.
 
         Args:
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Successful response
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.get_queue_status(request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.get_queue_status(request_options=request_options))
 
     @property
     def with_raw_response(self) -> AsyncMiscellaneousWithRawResponse:
@@ -66,7 +70,8 @@ class MiscellaneousWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSch
         """Send a ``GET`` request.
 
         Args:
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -87,7 +92,8 @@ class AsyncMiscellaneousWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         """Send a ``GET`` request.
 
         Args:
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -95,7 +101,7 @@ class AsyncMiscellaneousWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
             http_method="GET",
             url_template=self._server.default("/team/queue-status"),
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[TeamQueueStatusResponse],
+            decoder=async_json_decoder[TeamQueueStatusResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

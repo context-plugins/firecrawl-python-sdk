@@ -17,4 +17,4 @@ class MonitorCheckDetailResponse(SdkBaseModel):
 class MonitorCheckDetailResponseDict(TypedDict):
     success: NotRequired[bool]
     next: NotRequired[str | None]
-    data: NotRequired[Data | DataDict]
+    data: NotRequired[DataDict]

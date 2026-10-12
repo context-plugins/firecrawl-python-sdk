@@ -6,7 +6,7 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, RFC3339DateTime, SdkBaseModel
-from .enums.model1 import Model1OrStr
+from .enums.model1 import Model1, Model1OrStr
 from .enums.status9 import Status9OrStr
 
 
@@ -16,7 +16,7 @@ class AgentResponse1(SdkBaseModel):
     data: Optional[Any] = UNSET
     """The extracted data (only present when status is completed)"""
 
-    model: Optional[Model1OrStr] = UNSET
+    model: Model1OrStr = Model1.SPARK_1_PRO
     """Model preset used for the agent run"""
 
     error: Optional[str] = UNSET

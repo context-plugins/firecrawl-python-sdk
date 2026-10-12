@@ -13,4 +13,4 @@ class MonitorCheckListResponse(SdkBaseModel):
 
 class MonitorCheckListResponseDict(TypedDict):
     success: NotRequired[bool]
-    data: NotRequired[list[MonitorCheck | MonitorCheckDict]]
+    data: NotRequired[list[MonitorCheckDict]]

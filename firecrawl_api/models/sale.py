@@ -15,4 +15,4 @@ class Sale(SdkBaseModel):
 
 
 class SaleDict(TypedDict):
-    original_price: OriginalPrice | OriginalPriceDict
+    original_price: OriginalPriceDict

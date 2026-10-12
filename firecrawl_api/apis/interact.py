@@ -9,9 +9,11 @@ from ..core import (
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     json_body,
     json_decoder,
     param,
+    unwrap,
 )
 from ..errors.create_browser_session_error import CreateBrowserSessionErrorBody, create_browser_session_error_mapper
 from ..errors.delete_browser_session_error import DeleteBrowserSessionErrorBody, delete_browser_session_error_mapper
@@ -38,14 +40,15 @@ class Interact:
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Interact session created successfully
 
         Raises:
             ApiError: Payment required ``error`` is ``Interact402Error1 | RawError``."""
-        return self._with_raw_response.create_browser_session(body, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.create_browser_session(body, request_options=request_options))
 
     def delete_browser_session(
         self, session_id: str, *, request_options: RequestOptionsOrDict | None = None
@@ -54,14 +57,15 @@ class Interact:
 
         Args:
             session_id: The interact session ID
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Interact session deleted successfully
 
         Raises:
             ApiError: Payment required ``error`` is ``Interact402Error1 | RawError``."""
-        return self._with_raw_response.delete_browser_session(session_id, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.delete_browser_session(session_id, request_options=request_options))
 
     def execute_browser_code(
         self,
@@ -75,14 +79,15 @@ class Interact:
         Args:
             session_id: The interact session ID
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Code executed successfully
 
         Raises:
             ApiError: Payment required ``error`` is ``InteractExecute402Error1 | RawError``."""
-        return self._with_raw_response.execute_browser_code(session_id, body, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.execute_browser_code(session_id, body, request_options=request_options))
 
     def list_browser_sessions(
         self, *, status: Status10OrStr | None = None, request_options: RequestOptionsOrDict | None = None
@@ -91,14 +96,15 @@ class Interact:
 
         Args:
             status: Filter sessions by status
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             List of interact sessions
 
         Raises:
             ApiError: Payment required ``error`` is ``Interact402Error1 | RawError``."""
-        return self._with_raw_response.list_browser_sessions(status=status, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.list_browser_sessions(status=status, request_options=request_options))
 
     @property
     def with_raw_response(self) -> InteractWithRawResponse:
@@ -116,14 +122,15 @@ class AsyncInteract:
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Interact session created successfully
 
         Raises:
             ApiError: Payment required ``error`` is ``Interact402Error1 | RawError``."""
-        return (await self._with_raw_response.create_browser_session(body, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.create_browser_session(body, request_options=request_options))
 
     async def delete_browser_session(
         self, session_id: str, *, request_options: RequestOptionsOrDict | None = None
@@ -132,16 +139,15 @@ class AsyncInteract:
 
         Args:
             session_id: The interact session ID
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Interact session deleted successfully
 
         Raises:
             ApiError: Payment required ``error`` is ``Interact402Error1 | RawError``."""
-        return (
-            await self._with_raw_response.delete_browser_session(session_id, request_options=request_options)
-        ).unwrap()
+        return unwrap(await self._with_raw_response.delete_browser_session(session_id, request_options=request_options))
 
     async def execute_browser_code(
         self,
@@ -155,16 +161,17 @@ class AsyncInteract:
         Args:
             session_id: The interact session ID
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Code executed successfully
 
         Raises:
             ApiError: Payment required ``error`` is ``InteractExecute402Error1 | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.execute_browser_code(session_id, body, request_options=request_options)
-        ).unwrap()
+        )
 
     async def list_browser_sessions(
         self, *, status: Status10OrStr | None = None, request_options: RequestOptionsOrDict | None = None
@@ -173,16 +180,17 @@ class AsyncInteract:
 
         Args:
             status: Filter sessions by status
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             List of interact sessions
 
         Raises:
             ApiError: Payment required ``error`` is ``Interact402Error1 | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_browser_sessions(status=status, request_options=request_options)
-        ).unwrap()
+        )
 
     @property
     def with_raw_response(self) -> AsyncInteractWithRawResponse:
@@ -197,7 +205,8 @@ class InteractWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -219,7 +228,8 @@ class InteractWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
 
         Args:
             session_id: The interact session ID
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -246,7 +256,8 @@ class InteractWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
         Args:
             session_id: The interact session ID
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -269,7 +280,8 @@ class InteractWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
 
         Args:
             status: Filter sessions by status
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -292,7 +304,8 @@ class AsyncInteractWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -302,7 +315,7 @@ class AsyncInteractWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[InteractRequest | InteractRequestDict](body),
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[InteractResponse],
+            decoder=async_json_decoder[InteractResponse],
             error_mapper=create_browser_session_error_mapper,
             request_options=request_options,
         )
@@ -314,7 +327,8 @@ class AsyncInteractWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
 
         Args:
             session_id: The interact session ID
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -324,7 +338,7 @@ class AsyncInteractWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             path_params=[param[str]("sessionId", session_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[InteractResponse2],
+            decoder=async_json_decoder[InteractResponse2],
             error_mapper=delete_browser_session_error_mapper,
             request_options=request_options,
         )
@@ -341,7 +355,8 @@ class AsyncInteractWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         Args:
             session_id: The interact session ID
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -352,7 +367,7 @@ class AsyncInteractWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[InteractExecuteRequest | InteractExecuteRequestDict](body),
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[InteractExecuteResponse],
+            decoder=async_json_decoder[InteractExecuteResponse],
             error_mapper=execute_browser_code_error_mapper,
             request_options=request_options,
         )
@@ -364,7 +379,8 @@ class AsyncInteractWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
 
         Args:
             status: Filter sessions by status
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -373,7 +389,7 @@ class AsyncInteractWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             url_template=self._server.default("/interact"),
             query_params=[param[Status10OrStr | None]("status", status)],
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[InteractResponse1],
+            decoder=async_json_decoder[InteractResponse1],
             error_mapper=list_browser_sessions_error_mapper,
             request_options=request_options,
         )

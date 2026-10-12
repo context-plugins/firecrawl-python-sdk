@@ -11,4 +11,4 @@ class MonitorNotification(SdkBaseModel):
 
 
 class MonitorNotificationDict(TypedDict):
-    email: NotRequired[Email | EmailDict]
+    email: NotRequired[EmailDict]

@@ -5,14 +5,20 @@ from uuid import UUID, uuid4
 from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
+    AsyncFileInput,
     AsyncRawClient,
+    FileInput,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
+    file_part,
     json_body,
     json_decoder,
+    json_part,
     multipart_body,
     param,
+    unwrap,
 )
 from ..errors.cancel_batch_scrape_error import CancelBatchScrapeErrorBody, cancel_batch_scrape_error_mapper
 from ..errors.get_batch_scrape_errors_error import GetBatchScrapeErrorsErrorBody, get_batch_scrape_errors_error_mapper
@@ -54,13 +60,14 @@ class Scraping:
         self._with_raw_response = ScrapingWithRawResponse(client, server, auth)
 
     def cancel_batch_scrape(
-        self, id: UUID, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: UUID, *, request_options: RequestOptionsOrDict | None = None
     ) -> BatchScrapeResponse:
         """Send a ``DELETE`` request.
 
         Args:
-            id: The ID of the batch scrape job
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            id_: The ID of the batch scrape job
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Successful cancellation
@@ -68,16 +75,17 @@ class Scraping:
         Raises:
             ApiError: Batch scrape job not found Server error ``error`` is ``BatchScrape404Error1 | BatchScrape500Error1
                 | RawError``."""
-        return self._with_raw_response.cancel_batch_scrape(id, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.cancel_batch_scrape(id_, request_options=request_options))
 
     def get_batch_scrape_errors(
-        self, id: UUID, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: UUID, *, request_options: RequestOptionsOrDict | None = None
     ) -> CrawlErrorsResponseObj:
         """Send a ``GET`` request.
 
         Args:
-            id: The ID of the batch scrape job
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            id_: The ID of the batch scrape job
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Successful response
@@ -85,16 +93,17 @@ class Scraping:
         Raises:
             ApiError: Payment required Too many requests Server error ``error`` is ``BatchScrapeErrors402Error1 |
                 BatchScrapeErrors429Error1 | BatchScrapeErrors500Error1 | RawError``."""
-        return self._with_raw_response.get_batch_scrape_errors(id, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.get_batch_scrape_errors(id_, request_options=request_options))
 
     def get_batch_scrape_status(
-        self, id: UUID, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: UUID, *, request_options: RequestOptionsOrDict | None = None
     ) -> BatchScrapeStatusResponseObj:
         """Send a ``GET`` request.
 
         Args:
-            id: The ID of the batch scrape job
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            id_: The ID of the batch scrape job
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Successful response
@@ -102,14 +111,15 @@ class Scraping:
         Raises:
             ApiError: Payment required Too many requests Server error ``error`` is ``BatchScrape402Error1 |
                 BatchScrape429Error1 | BatchScrape500Error1 | RawError``."""
-        return self._with_raw_response.get_batch_scrape_status(id, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.get_batch_scrape_status(id_, request_options=request_options))
 
     def get_scrape_status(self, job_id: UUID, *, request_options: RequestOptionsOrDict | None = None) -> ScrapeResponse:
         """Send a ``GET`` request.
 
         Args:
             job_id: The ID of the job
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Scrape job status
@@ -117,7 +127,7 @@ class Scraping:
         Raises:
             ApiError: Payment required Too many requests Server error ``error`` is ``Scrape402Error21 | Scrape429Error21
                 | Scrape500Error21 | RawError``."""
-        return self._with_raw_response.get_scrape_status(job_id, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.get_scrape_status(job_id, request_options=request_options))
 
     def interact_with_scrape_browser_session(
         self,
@@ -131,7 +141,8 @@ class Scraping:
         Args:
             job_id: The scrape job ID
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Code executed successfully
@@ -143,13 +154,13 @@ class Scraping:
                 ``ScrapeInteract400Error1 | ScrapeInteract402Error1 | ScrapeInteract403Error1 | ScrapeInteract404Error1
                 | ScrapeInteract409Error1 | ScrapeInteract410Error1 | ScrapeInteract429Error1 | ScrapeInteract502Error1
                 | RawError``."""
-        return self._with_raw_response.interact_with_scrape_browser_session(
-            job_id, body, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.interact_with_scrape_browser_session(job_id, body, request_options=request_options)
+        )
 
     def parse_file(
         self,
-        file: bytes,
+        file: FileInput,
         *,
         options: ParseOptions | ParseOptionsDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
@@ -160,7 +171,8 @@ class Scraping:
             file: The file bytes to parse. Supported extensions: .html, .htm, .xhtml, .pdf, .docx, .doc, .docm, .odt,
                 .ods, .odp, .rtf, .xlsx, .xls, .xlsm, .xlsb, .pptx, .ppt, .pptm, .epub, .csv.
             options: Optional parse options sent as JSON in the multipart ``options`` field.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Successful response
@@ -168,7 +180,7 @@ class Scraping:
         Raises:
             ApiError: Bad request Payment required Too many requests Server error ``error`` is ``Parse400Error1 |
                 Parse402Error1 | Parse429Error1 | Parse500Error1 | RawError``."""
-        return self._with_raw_response.parse_file(file, options=options, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.parse_file(file, options=options, request_options=request_options))
 
     def scrape_and_extract_from_url(
         self, body: ScrapeRequest | ScrapeRequestDict, *, request_options: RequestOptionsOrDict | None = None
@@ -177,7 +189,8 @@ class Scraping:
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Successful response
@@ -185,7 +198,7 @@ class Scraping:
         Raises:
             ApiError: Payment required Too many requests Server error ``error`` is ``Scrape402Error1 | Scrape429Error1 |
                 Scrape500Error1 | RawError``."""
-        return self._with_raw_response.scrape_and_extract_from_url(body, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.scrape_and_extract_from_url(body, request_options=request_options))
 
     def scrape_and_extract_from_urls(
         self, body: BatchScrapeRequest | BatchScrapeRequestDict, *, request_options: RequestOptionsOrDict | None = None
@@ -194,7 +207,8 @@ class Scraping:
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Successful response
@@ -202,7 +216,7 @@ class Scraping:
         Raises:
             ApiError: Payment required Too many requests Server error ``error`` is ``BatchScrape402Error1 |
                 BatchScrape429Error1 | BatchScrape500Error1 | RawError``."""
-        return self._with_raw_response.scrape_and_extract_from_urls(body, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.scrape_and_extract_from_urls(body, request_options=request_options))
 
     def stop_interactive_scrape_browser_session(
         self, job_id: UUID, *, request_options: RequestOptionsOrDict | None = None
@@ -211,7 +225,8 @@ class Scraping:
 
         Args:
             job_id: The scrape job ID
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Interactive scrape browser session stopped successfully
@@ -219,9 +234,9 @@ class Scraping:
         Raises:
             ApiError: Forbidden Interactive scrape browser session not found ``error`` is ``ScrapeInteract403Error1 |
                 ScrapeInteract404Error1 | RawError``."""
-        return self._with_raw_response.stop_interactive_scrape_browser_session(
-            job_id, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.stop_interactive_scrape_browser_session(job_id, request_options=request_options)
+        )
 
     @property
     def with_raw_response(self) -> ScrapingWithRawResponse:
@@ -233,13 +248,14 @@ class AsyncScraping:
         self._with_raw_response = AsyncScrapingWithRawResponse(client, server, auth)
 
     async def cancel_batch_scrape(
-        self, id: UUID, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: UUID, *, request_options: RequestOptionsOrDict | None = None
     ) -> BatchScrapeResponse:
         """Send a ``DELETE`` request.
 
         Args:
-            id: The ID of the batch scrape job
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            id_: The ID of the batch scrape job
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Successful cancellation
@@ -247,16 +263,17 @@ class AsyncScraping:
         Raises:
             ApiError: Batch scrape job not found Server error ``error`` is ``BatchScrape404Error1 | BatchScrape500Error1
                 | RawError``."""
-        return (await self._with_raw_response.cancel_batch_scrape(id, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.cancel_batch_scrape(id_, request_options=request_options))
 
     async def get_batch_scrape_errors(
-        self, id: UUID, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: UUID, *, request_options: RequestOptionsOrDict | None = None
     ) -> CrawlErrorsResponseObj:
         """Send a ``GET`` request.
 
         Args:
-            id: The ID of the batch scrape job
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            id_: The ID of the batch scrape job
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Successful response
@@ -264,16 +281,17 @@ class AsyncScraping:
         Raises:
             ApiError: Payment required Too many requests Server error ``error`` is ``BatchScrapeErrors402Error1 |
                 BatchScrapeErrors429Error1 | BatchScrapeErrors500Error1 | RawError``."""
-        return (await self._with_raw_response.get_batch_scrape_errors(id, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.get_batch_scrape_errors(id_, request_options=request_options))
 
     async def get_batch_scrape_status(
-        self, id: UUID, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: UUID, *, request_options: RequestOptionsOrDict | None = None
     ) -> BatchScrapeStatusResponseObj:
         """Send a ``GET`` request.
 
         Args:
-            id: The ID of the batch scrape job
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            id_: The ID of the batch scrape job
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Successful response
@@ -281,7 +299,7 @@ class AsyncScraping:
         Raises:
             ApiError: Payment required Too many requests Server error ``error`` is ``BatchScrape402Error1 |
                 BatchScrape429Error1 | BatchScrape500Error1 | RawError``."""
-        return (await self._with_raw_response.get_batch_scrape_status(id, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.get_batch_scrape_status(id_, request_options=request_options))
 
     async def get_scrape_status(
         self, job_id: UUID, *, request_options: RequestOptionsOrDict | None = None
@@ -290,7 +308,8 @@ class AsyncScraping:
 
         Args:
             job_id: The ID of the job
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Scrape job status
@@ -298,7 +317,7 @@ class AsyncScraping:
         Raises:
             ApiError: Payment required Too many requests Server error ``error`` is ``Scrape402Error21 | Scrape429Error21
                 | Scrape500Error21 | RawError``."""
-        return (await self._with_raw_response.get_scrape_status(job_id, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.get_scrape_status(job_id, request_options=request_options))
 
     async def interact_with_scrape_browser_session(
         self,
@@ -312,7 +331,8 @@ class AsyncScraping:
         Args:
             job_id: The scrape job ID
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Code executed successfully
@@ -324,15 +344,15 @@ class AsyncScraping:
                 ``ScrapeInteract400Error1 | ScrapeInteract402Error1 | ScrapeInteract403Error1 | ScrapeInteract404Error1
                 | ScrapeInteract409Error1 | ScrapeInteract410Error1 | ScrapeInteract429Error1 | ScrapeInteract502Error1
                 | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.interact_with_scrape_browser_session(
                 job_id, body, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def parse_file(
         self,
-        file: bytes,
+        file: AsyncFileInput,
         *,
         options: ParseOptions | ParseOptionsDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
@@ -343,7 +363,8 @@ class AsyncScraping:
             file: The file bytes to parse. Supported extensions: .html, .htm, .xhtml, .pdf, .docx, .doc, .docm, .odt,
                 .ods, .odp, .rtf, .xlsx, .xls, .xlsm, .xlsb, .pptx, .ppt, .pptm, .epub, .csv.
             options: Optional parse options sent as JSON in the multipart ``options`` field.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Successful response
@@ -351,9 +372,7 @@ class AsyncScraping:
         Raises:
             ApiError: Bad request Payment required Too many requests Server error ``error`` is ``Parse400Error1 |
                 Parse402Error1 | Parse429Error1 | Parse500Error1 | RawError``."""
-        return (
-            await self._with_raw_response.parse_file(file, options=options, request_options=request_options)
-        ).unwrap()
+        return unwrap(await self._with_raw_response.parse_file(file, options=options, request_options=request_options))
 
     async def scrape_and_extract_from_url(
         self, body: ScrapeRequest | ScrapeRequestDict, *, request_options: RequestOptionsOrDict | None = None
@@ -362,7 +381,8 @@ class AsyncScraping:
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Successful response
@@ -370,9 +390,7 @@ class AsyncScraping:
         Raises:
             ApiError: Payment required Too many requests Server error ``error`` is ``Scrape402Error1 | Scrape429Error1 |
                 Scrape500Error1 | RawError``."""
-        return (
-            await self._with_raw_response.scrape_and_extract_from_url(body, request_options=request_options)
-        ).unwrap()
+        return unwrap(await self._with_raw_response.scrape_and_extract_from_url(body, request_options=request_options))
 
     async def scrape_and_extract_from_urls(
         self, body: BatchScrapeRequest | BatchScrapeRequestDict, *, request_options: RequestOptionsOrDict | None = None
@@ -381,7 +399,8 @@ class AsyncScraping:
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Successful response
@@ -389,9 +408,7 @@ class AsyncScraping:
         Raises:
             ApiError: Payment required Too many requests Server error ``error`` is ``BatchScrape402Error1 |
                 BatchScrape429Error1 | BatchScrape500Error1 | RawError``."""
-        return (
-            await self._with_raw_response.scrape_and_extract_from_urls(body, request_options=request_options)
-        ).unwrap()
+        return unwrap(await self._with_raw_response.scrape_and_extract_from_urls(body, request_options=request_options))
 
     async def stop_interactive_scrape_browser_session(
         self, job_id: UUID, *, request_options: RequestOptionsOrDict | None = None
@@ -400,7 +417,8 @@ class AsyncScraping:
 
         Args:
             job_id: The scrape job ID
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Interactive scrape browser session stopped successfully
@@ -408,11 +426,11 @@ class AsyncScraping:
         Raises:
             ApiError: Forbidden Interactive scrape browser session not found ``error`` is ``ScrapeInteract403Error1 |
                 ScrapeInteract404Error1 | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.stop_interactive_scrape_browser_session(
                 job_id, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncScrapingWithRawResponse:
@@ -421,20 +439,21 @@ class AsyncScraping:
 
 class ScrapingWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def cancel_batch_scrape(
-        self, id: UUID, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: UUID, *, request_options: RequestOptionsOrDict | None = None
     ) -> ApiResult[BatchScrapeResponse, CancelBatchScrapeErrorBody]:
         """Send a ``DELETE`` request.
 
         Args:
-            id: The ID of the batch scrape job
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            id_: The ID of the batch scrape job
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
             url_template=self._server.default("/batch/scrape/{id}"),
-            path_params=[param[UUID]("id", id)],
+            path_params=[param[UUID]("id", id_)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.bearer_auth,
             decoder=json_decoder[BatchScrapeResponse],
@@ -443,20 +462,21 @@ class ScrapingWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
         )
 
     def get_batch_scrape_errors(
-        self, id: UUID, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: UUID, *, request_options: RequestOptionsOrDict | None = None
     ) -> ApiResult[CrawlErrorsResponseObj, GetBatchScrapeErrorsErrorBody]:
         """Send a ``GET`` request.
 
         Args:
-            id: The ID of the batch scrape job
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            id_: The ID of the batch scrape job
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
             url_template=self._server.default("/batch/scrape/{id}/errors"),
-            path_params=[param[UUID]("id", id)],
+            path_params=[param[UUID]("id", id_)],
             auth_scheme=self._auth.bearer_auth,
             decoder=json_decoder[CrawlErrorsResponseObj],
             error_mapper=get_batch_scrape_errors_error_mapper,
@@ -464,20 +484,21 @@ class ScrapingWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
         )
 
     def get_batch_scrape_status(
-        self, id: UUID, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: UUID, *, request_options: RequestOptionsOrDict | None = None
     ) -> ApiResult[BatchScrapeStatusResponseObj, GetBatchScrapeStatusErrorBody]:
         """Send a ``GET`` request.
 
         Args:
-            id: The ID of the batch scrape job
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            id_: The ID of the batch scrape job
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
             url_template=self._server.default("/batch/scrape/{id}"),
-            path_params=[param[UUID]("id", id)],
+            path_params=[param[UUID]("id", id_)],
             auth_scheme=self._auth.bearer_auth,
             decoder=json_decoder[BatchScrapeStatusResponseObj],
             error_mapper=get_batch_scrape_status_error_mapper,
@@ -491,7 +512,8 @@ class ScrapingWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
 
         Args:
             job_id: The ID of the job
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -517,7 +539,8 @@ class ScrapingWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
         Args:
             job_id: The scrape job ID
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -535,7 +558,7 @@ class ScrapingWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
 
     def parse_file(
         self,
-        file: bytes,
+        file: FileInput,
         *,
         options: ParseOptions | ParseOptionsDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
@@ -546,7 +569,8 @@ class ScrapingWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
             file: The file bytes to parse. Supported extensions: .html, .htm, .xhtml, .pdf, .docx, .doc, .docm, .odt,
                 .ods, .odp, .rtf, .xlsx, .xls, .xlsm, .xlsb, .pptx, .ppt, .pptm, .epub, .csv.
             options: Optional parse options sent as JSON in the multipart ``options`` field.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -554,7 +578,10 @@ class ScrapingWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
             http_method="POST",
             url_template=self._server.default("/parse"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=multipart_body([param[ParseOptions | ParseOptionsDict | None]("options", options)], {"file": file}),
+            body=multipart_body(
+                file_part("file", file),
+                json_part[ParseOptions | ParseOptionsDict]("options", options) if options is not None else None,
+            ),
             auth_scheme=self._auth.bearer_auth,
             decoder=json_decoder[ScrapeResponse],
             error_mapper=parse_file_error_mapper,
@@ -568,7 +595,8 @@ class ScrapingWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -590,7 +618,8 @@ class ScrapingWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -612,7 +641,8 @@ class ScrapingWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
 
         Args:
             job_id: The scrape job ID
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -630,65 +660,68 @@ class ScrapingWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
 
 class AsyncScrapingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def cancel_batch_scrape(
-        self, id: UUID, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: UUID, *, request_options: RequestOptionsOrDict | None = None
     ) -> ApiResult[BatchScrapeResponse, CancelBatchScrapeErrorBody]:
         """Send a ``DELETE`` request.
 
         Args:
-            id: The ID of the batch scrape job
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            id_: The ID of the batch scrape job
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
             url_template=self._server.default("/batch/scrape/{id}"),
-            path_params=[param[UUID]("id", id)],
+            path_params=[param[UUID]("id", id_)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[BatchScrapeResponse],
+            decoder=async_json_decoder[BatchScrapeResponse],
             error_mapper=cancel_batch_scrape_error_mapper,
             request_options=request_options,
         )
 
     async def get_batch_scrape_errors(
-        self, id: UUID, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: UUID, *, request_options: RequestOptionsOrDict | None = None
     ) -> ApiResult[CrawlErrorsResponseObj, GetBatchScrapeErrorsErrorBody]:
         """Send a ``GET`` request.
 
         Args:
-            id: The ID of the batch scrape job
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            id_: The ID of the batch scrape job
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
             url_template=self._server.default("/batch/scrape/{id}/errors"),
-            path_params=[param[UUID]("id", id)],
+            path_params=[param[UUID]("id", id_)],
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[CrawlErrorsResponseObj],
+            decoder=async_json_decoder[CrawlErrorsResponseObj],
             error_mapper=get_batch_scrape_errors_error_mapper,
             request_options=request_options,
         )
 
     async def get_batch_scrape_status(
-        self, id: UUID, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: UUID, *, request_options: RequestOptionsOrDict | None = None
     ) -> ApiResult[BatchScrapeStatusResponseObj, GetBatchScrapeStatusErrorBody]:
         """Send a ``GET`` request.
 
         Args:
-            id: The ID of the batch scrape job
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            id_: The ID of the batch scrape job
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
             url_template=self._server.default("/batch/scrape/{id}"),
-            path_params=[param[UUID]("id", id)],
+            path_params=[param[UUID]("id", id_)],
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[BatchScrapeStatusResponseObj],
+            decoder=async_json_decoder[BatchScrapeStatusResponseObj],
             error_mapper=get_batch_scrape_status_error_mapper,
             request_options=request_options,
         )
@@ -700,7 +733,8 @@ class AsyncScrapingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
 
         Args:
             job_id: The ID of the job
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -709,7 +743,7 @@ class AsyncScrapingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             url_template=self._server.default("/scrape/{jobId}"),
             path_params=[param[UUID]("jobId", job_id)],
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[ScrapeResponse],
+            decoder=async_json_decoder[ScrapeResponse],
             error_mapper=get_scrape_status_error_mapper,
             request_options=request_options,
         )
@@ -726,7 +760,8 @@ class AsyncScrapingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         Args:
             job_id: The scrape job ID
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -737,14 +772,14 @@ class AsyncScrapingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[ScrapeInteractRequest | ScrapeInteractRequestDict](body),
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[ScrapeInteractResponse],
+            decoder=async_json_decoder[ScrapeInteractResponse],
             error_mapper=interact_with_scrape_browser_session_error_mapper,
             request_options=request_options,
         )
 
     async def parse_file(
         self,
-        file: bytes,
+        file: AsyncFileInput,
         *,
         options: ParseOptions | ParseOptionsDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
@@ -755,7 +790,8 @@ class AsyncScrapingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             file: The file bytes to parse. Supported extensions: .html, .htm, .xhtml, .pdf, .docx, .doc, .docm, .odt,
                 .ods, .odp, .rtf, .xlsx, .xls, .xlsm, .xlsb, .pptx, .ppt, .pptm, .epub, .csv.
             options: Optional parse options sent as JSON in the multipart ``options`` field.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -763,9 +799,12 @@ class AsyncScrapingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             http_method="POST",
             url_template=self._server.default("/parse"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=multipart_body([param[ParseOptions | ParseOptionsDict | None]("options", options)], {"file": file}),
+            body=multipart_body(
+                file_part("file", file),
+                json_part[ParseOptions | ParseOptionsDict]("options", options) if options is not None else None,
+            ),
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[ScrapeResponse],
+            decoder=async_json_decoder[ScrapeResponse],
             error_mapper=parse_file_error_mapper,
             request_options=request_options,
         )
@@ -777,7 +816,8 @@ class AsyncScrapingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -787,7 +827,7 @@ class AsyncScrapingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[ScrapeRequest | ScrapeRequestDict](body),
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[ScrapeResponse],
+            decoder=async_json_decoder[ScrapeResponse],
             error_mapper=scrape_and_extract_from_url_error_mapper,
             request_options=request_options,
         )
@@ -799,7 +839,8 @@ class AsyncScrapingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -809,7 +850,7 @@ class AsyncScrapingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[BatchScrapeRequest | BatchScrapeRequestDict](body),
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[BatchScrapeResponseObj],
+            decoder=async_json_decoder[BatchScrapeResponseObj],
             error_mapper=scrape_and_extract_from_urls_error_mapper,
             request_options=request_options,
         )
@@ -821,7 +862,8 @@ class AsyncScrapingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
 
         Args:
             job_id: The scrape job ID
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -831,7 +873,7 @@ class AsyncScrapingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             path_params=[param[UUID]("jobId", job_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[SuccessResponse],
+            decoder=async_json_decoder[SuccessResponse],
             error_mapper=stop_interactive_scrape_browser_session_error_mapper,
             request_options=request_options,
         )

@@ -35,4 +35,4 @@ class Product1Dict(TypedDict):
     category: NotRequired[str]
     url: str
     description: NotRequired[str]
-    variants: list[Variant | VariantDict]
+    variants: list[VariantDict]

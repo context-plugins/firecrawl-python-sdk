@@ -16,4 +16,4 @@ class Repo(SdkBaseModel):
 class RepoDict(TypedDict):
     repo: NotRequired[str]
     indexed: NotRequired[bool]
-    types: NotRequired[Types | TypesDict]
+    types: NotRequired[TypesDict]

@@ -13,4 +13,4 @@ class ResearchSearchPapersResponse(SdkBaseModel):
 
 class ResearchSearchPapersResponseDict(TypedDict):
     success: bool
-    results: list[ResearchPaperResult | ResearchPaperResultDict]
+    results: list[ResearchPaperResultDict]

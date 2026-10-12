@@ -52,4 +52,4 @@ class BatchScrapeStatusResponseObjDict(TypedDict):
     completed_at: NotRequired[RFC3339DateTime]
     duration: NotRequired[float]
     next: NotRequired[str | None]
-    data: NotRequired[list[Data2 | Data2Dict]]
+    data: NotRequired[list[Data2Dict]]

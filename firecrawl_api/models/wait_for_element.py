@@ -1,15 +1,14 @@
 from __future__ import annotations
 
-from typing import Literal
-
 from pydantic import Field
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
+from .enums.type19 import Type19OrStr
 
 
 class WaitForElement(SdkBaseModel):
-    type_: Literal["wait"] = Field(default="wait", alias="type")
+    type_: Type19OrStr = Field(alias="type")
     """Wait for a specific element to appear"""
 
     selector: str
@@ -17,5 +16,5 @@ class WaitForElement(SdkBaseModel):
 
 
 class WaitForElementDict(TypedDict):
-    type_: NotRequired[Literal["wait"]]
+    type_: Type19OrStr
     selector: str

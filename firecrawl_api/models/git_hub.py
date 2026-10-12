@@ -1,16 +1,15 @@
 from __future__ import annotations
 
-from typing import Literal
-
 from pydantic import Field
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
+from .enums.type43 import Type43OrStr
 
 
 class GitHub(SdkBaseModel):
-    type_: Literal["github"] = Field(default="github", alias="type")
+    type_: Type43OrStr = Field(alias="type")
 
 
 class GitHubDict(TypedDict):
-    type_: NotRequired[Literal["github"]]
+    type_: Type43OrStr

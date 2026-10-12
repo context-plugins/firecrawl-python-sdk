@@ -62,7 +62,7 @@ except ApiError as e:
 | <code>endpoint</code> | <code>[Endpoint1OrStr](firecrawl_api/models/enums/endpoint1.py) \| None</code> | Filter by endpoint<br>**Default**: <code>None</code> |
 | <code>limit</code> | <code>int \| None</code> | Maximum number of results per page<br>**Default**: <code>50</code> |
 | <code>cursor</code> | <code>str \| None</code> | Cursor for pagination. Use the cursor value from the previous response.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -113,7 +113,7 @@ Send a `DELETE` request.
 
 ```python
 try:
-    response = client.agent.cancel_agent(job_id)
+    response = client.agent.cancel_agent(UUID("00000000-0000-0000-0000-000000000000"))
     # TODO: Handle 'response' of type SuccessResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -123,7 +123,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.agent.cancel_agent(job_id)
+    response = await async_client.agent.cancel_agent(UUID("00000000-0000-0000-0000-000000000000"))
     # TODO: Handle 'response' of type SuccessResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -140,7 +140,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>job_id</code> | <code>UUID</code> | The ID of the agent job |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -187,7 +187,7 @@ Send a `GET` request.
 
 ```python
 try:
-    response = client.agent.get_agent_status(job_id)
+    response = client.agent.get_agent_status(UUID("00000000-0000-0000-0000-000000000000"))
     # TODO: Handle 'response' of type AgentResponse1
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -197,7 +197,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.agent.get_agent_status(job_id)
+    response = await async_client.agent.get_agent_status(UUID("00000000-0000-0000-0000-000000000000"))
     # TODO: Handle 'response' of type AgentResponse1
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -214,7 +214,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>job_id</code> | <code>UUID</code> | The ID of the agent job |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -261,7 +261,7 @@ Send a `POST` request.
 
 ```python
 try:
-    response = client.agent.start_agent(body)
+    response = client.agent.start_agent(AgentRequest(prompt="some example string"))
     # TODO: Handle 'response' of type AgentResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type StartAgentErrorBody
@@ -271,7 +271,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.agent.start_agent(body)
+    response = await async_client.agent.start_agent(AgentRequest(prompt="some example string"))
     # TODO: Handle 'response' of type AgentResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type StartAgentErrorBody
@@ -288,7 +288,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>body</code> | <code>[AgentRequest](firecrawl_api/models/agent_request.py) \| [AgentRequestDict](firecrawl_api/models/agent_request.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -373,7 +373,7 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -455,7 +455,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>by_api_key</code> | <code>bool \| None</code> | Get historical credit usage by API key<br>**Default**: <code>False</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -536,7 +536,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>by_api_key</code> | <code>bool \| None</code> | Get historical token usage by API key<br>**Default**: <code>False</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -616,7 +616,7 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -651,7 +651,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [Crawling](firecrawl_api/apis/crawling.py)
 
 <details>
-<summary><code>def cancel_crawl(id: UUID, *, request_options: RequestOptionsOrDict | None = None) -> CrawlResponse1</code></summary>
+<summary><code>def cancel_crawl(id_: UUID, *, request_options: RequestOptionsOrDict | None = None) -> CrawlResponse1</code></summary>
 
 <dl>
 <dd>
@@ -675,7 +675,7 @@ Send a `DELETE` request.
 
 ```python
 try:
-    response = client.crawling.cancel_crawl(id)
+    response = client.crawling.cancel_crawl(UUID("00000000-0000-0000-0000-000000000000"))
     # TODO: Handle 'response' of type CrawlResponse1
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CancelCrawlErrorBody
@@ -685,7 +685,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.crawling.cancel_crawl(id)
+    response = await async_client.crawling.cancel_crawl(UUID("00000000-0000-0000-0000-000000000000"))
     # TODO: Handle 'response' of type CrawlResponse1
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CancelCrawlErrorBody
@@ -701,8 +701,8 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>id</code> | <code>UUID</code> | The ID of the crawl job |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>id_</code> | <code>UUID</code> | The ID of the crawl job |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -757,7 +757,9 @@ Send a `POST` request.
 
 ```python
 try:
-    response = client.crawling.crawl_params_preview(body)
+    response = client.crawling.crawl_params_preview(
+        CrawlParamsPreviewRequest(url="https://example.com", prompt="some example string")
+    )
     # TODO: Handle 'response' of type CrawlParamsPreviewResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CrawlParamsPreviewErrorBody
@@ -767,7 +769,9 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.crawling.crawl_params_preview(body)
+    response = await async_client.crawling.crawl_params_preview(
+        CrawlParamsPreviewRequest(url="https://example.com", prompt="some example string")
+    )
     # TODO: Handle 'response' of type CrawlParamsPreviewResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CrawlParamsPreviewErrorBody
@@ -784,7 +788,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>body</code> | <code>[CrawlParamsPreviewRequest](firecrawl_api/models/crawl_params_preview_request.py) \| [CrawlParamsPreviewRequestDict](firecrawl_api/models/crawl_params_preview_request.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -840,7 +844,7 @@ Send a `POST` request.
 
 ```python
 try:
-    response = client.crawling.crawl_urls(body)
+    response = client.crawling.crawl_urls(CrawlRequest(url="https://example.com"))
     # TODO: Handle 'response' of type CrawlResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CrawlUrlsErrorBody
@@ -850,7 +854,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.crawling.crawl_urls(body)
+    response = await async_client.crawling.crawl_urls(CrawlRequest(url="https://example.com"))
     # TODO: Handle 'response' of type CrawlResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CrawlUrlsErrorBody
@@ -867,7 +871,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>body</code> | <code>[CrawlRequest](firecrawl_api/models/crawl_request.py) \| [CrawlRequestDict](firecrawl_api/models/crawl_request.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -949,7 +953,7 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -981,7 +985,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_crawl_errors(id: UUID, *, request_options: RequestOptionsOrDict | None = None) -> CrawlErrorsResponseObj</code></summary>
+<summary><code>def get_crawl_errors(id_: UUID, *, request_options: RequestOptionsOrDict | None = None) -> CrawlErrorsResponseObj</code></summary>
 
 <dl>
 <dd>
@@ -1005,7 +1009,7 @@ Send a `GET` request.
 
 ```python
 try:
-    response = client.crawling.get_crawl_errors(id)
+    response = client.crawling.get_crawl_errors(UUID("00000000-0000-0000-0000-000000000000"))
     # TODO: Handle 'response' of type CrawlErrorsResponseObj
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetCrawlErrorsErrorBody
@@ -1015,7 +1019,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.crawling.get_crawl_errors(id)
+    response = await async_client.crawling.get_crawl_errors(UUID("00000000-0000-0000-0000-000000000000"))
     # TODO: Handle 'response' of type CrawlErrorsResponseObj
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetCrawlErrorsErrorBody
@@ -1031,8 +1035,8 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>id</code> | <code>UUID</code> | The ID of the crawl job |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>id_</code> | <code>UUID</code> | The ID of the crawl job |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1064,7 +1068,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_crawl_status(id: UUID, *, request_options: RequestOptionsOrDict | None = None) -> CrawlStatusResponseObj</code></summary>
+<summary><code>def get_crawl_status(id_: UUID, *, request_options: RequestOptionsOrDict | None = None) -> CrawlStatusResponseObj</code></summary>
 
 <dl>
 <dd>
@@ -1088,7 +1092,7 @@ Send a `GET` request.
 
 ```python
 try:
-    response = client.crawling.get_crawl_status(id)
+    response = client.crawling.get_crawl_status(UUID("00000000-0000-0000-0000-000000000000"))
     # TODO: Handle 'response' of type CrawlStatusResponseObj
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetCrawlStatusErrorBody
@@ -1098,7 +1102,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.crawling.get_crawl_status(id)
+    response = await async_client.crawling.get_crawl_status(UUID("00000000-0000-0000-0000-000000000000"))
     # TODO: Handle 'response' of type CrawlStatusResponseObj
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetCrawlStatusErrorBody
@@ -1114,8 +1118,8 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>id</code> | <code>UUID</code> | The ID of the crawl job |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>id_</code> | <code>UUID</code> | The ID of the crawl job |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1151,7 +1155,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [Developer](firecrawl_api/apis/developer.py)
 
 <details>
-<summary><code>def developer_search(query: str, *, k: int | None = 10, types: list[Types1OrStr] | None = None, repos: list[str] | None = None, sources: list[str] | None = None, skills: SkillsOrStr | None = None, passages: int | None = 1, language: str | None = None, topic: str | None = None, license: str | None = None, min_stars: int | None = None, max_stars: int | None = None, archived: bool | None = None, fork: bool | None = None, request_options: RequestOptionsOrDict | None = None) -> DeveloperSearchResponse</code></summary>
+<summary><code>def developer_search(query: str, *, k: int | None = 10, types: list[Types1OrStr] | None = None, repos: list[str] | None = None, sources: list[str] | None = None, skills: SkillsOrStr | None = None, passages: int | None = 1, language: str | None = None, topic: str | None = None, license_: str | None = None, min_stars: int | None = None, max_stars: int | None = None, archived: bool | None = None, fork: bool | None = None, request_options: RequestOptionsOrDict | None = None) -> DeveloperSearchResponse</code></summary>
 
 <dl>
 <dd>
@@ -1175,7 +1179,7 @@ Send a `GET` request.
 
 ```python
 try:
-    response = client.developer.developer_search(query)
+    response = client.developer.developer_search("some example string", language="Rust", topic="async", license_="MIT")
     # TODO: Handle 'response' of type DeveloperSearchResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type DeveloperSearchErrorBody
@@ -1185,7 +1189,9 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.developer.developer_search(query)
+    response = await async_client.developer.developer_search(
+        "some example string", language="Rust", topic="async", license_="MIT"
+    )
     # TODO: Handle 'response' of type DeveloperSearchResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type DeveloperSearchErrorBody
@@ -1210,12 +1216,12 @@ except ApiError as e:
 | <code>passages</code> | <code>int \| None</code> | Matched passages to return per result.<br>**Default**: <code>1</code> |
 | <code>language</code> | <code>str \| None</code> | Repository primary language, such as `Rust`. Applies to repository results only; sending it with no `sources` scope returns no `doc` results. See [how the repository filters scope a search](/api-reference/endpoint/developer-search#how-the-repository-filters-scope-a-search).<br>**Default**: <code>None</code> |
 | <code>topic</code> | <code>str \| None</code> | Repository topic, such as `async`. Applies to repository results only; sending it with no `sources` scope returns no `doc` results.<br>**Default**: <code>None</code> |
-| <code>license</code> | <code>str \| None</code> | Repository license, such as `MIT`. Applies to repository results only; sending it with no `sources` scope returns no `doc` results.<br>**Default**: <code>None</code> |
+| <code>license_</code> | <code>str \| None</code> | Repository license, such as `MIT`. Applies to repository results only; sending it with no `sources` scope returns no `doc` results.<br>**Default**: <code>None</code> |
 | <code>min_stars</code> | <code>int \| None</code> | Lower bound on repository stars. Applies to repository results only; sending it with no `sources` scope returns no `doc` results.<br>**Default**: <code>None</code> |
 | <code>max_stars</code> | <code>int \| None</code> | Upper bound on repository stars. Applies to repository results only; sending it with no `sources` scope returns no `doc` results.<br>**Default**: <code>None</code> |
 | <code>archived</code> | <code>bool \| None</code> | Include or exclude archived repositories. Applies to repository results only; sending it with no `sources` scope returns no `doc` results.<br>**Default**: <code>None</code> |
 | <code>fork</code> | <code>bool \| None</code> | Include or exclude forks. Applies to repository results only; sending it with no `sources` scope returns no `doc` results.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1269,7 +1275,9 @@ Send a `POST` request.
 
 ```python
 try:
-    response = client.developer.developer_search_post(body)
+    response = client.developer.developer_search_post(
+        SearchDeveloperRequest(query="how do I configure retries", k=10, types=[Types1.ISSUE, Types1.PULL_REQUEST])
+    )
     # TODO: Handle 'response' of type DeveloperSearchResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type DeveloperSearchPostErrorBody
@@ -1279,7 +1287,9 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.developer.developer_search_post(body)
+    response = await async_client.developer.developer_search_post(
+        SearchDeveloperRequest(query="how do I configure retries", k=10, types=[Types1.ISSUE, Types1.PULL_REQUEST])
+    )
     # TODO: Handle 'response' of type DeveloperSearchResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type DeveloperSearchPostErrorBody
@@ -1296,7 +1306,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>body</code> | <code>[SearchDeveloperRequest](firecrawl_api/models/search_developer_request.py) \| [SearchDeveloperRequestDict](firecrawl_api/models/search_developer_request.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1354,7 +1364,7 @@ Send a `POST` request.
 
 ```python
 try:
-    response = client.extraction.extract_data(body)
+    response = client.extraction.extract_data(ExtractRequest(urls=["https://example.com"]))
     # TODO: Handle 'response' of type ExtractResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ExtractDataErrorBody
@@ -1364,7 +1374,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.extraction.extract_data(body)
+    response = await async_client.extraction.extract_data(ExtractRequest(urls=["https://example.com"]))
     # TODO: Handle 'response' of type ExtractResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ExtractDataErrorBody
@@ -1381,7 +1391,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>body</code> | <code>[ExtractRequest](firecrawl_api/models/extract_request.py) \| [ExtractRequestDict](firecrawl_api/models/extract_request.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1412,7 +1422,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_extract_status(id: UUID, *, request_options: RequestOptionsOrDict | None = None) -> ExtractStatusResponse</code></summary>
+<summary><code>def get_extract_status(id_: UUID, *, request_options: RequestOptionsOrDict | None = None) -> ExtractStatusResponse</code></summary>
 
 <dl>
 <dd>
@@ -1436,7 +1446,7 @@ Send a `GET` request.
 
 ```python
 try:
-    response = client.extraction.get_extract_status(id)
+    response = client.extraction.get_extract_status(UUID("00000000-0000-0000-0000-000000000000"))
     # TODO: Handle 'response' of type ExtractStatusResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -1446,7 +1456,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.extraction.get_extract_status(id)
+    response = await async_client.extraction.get_extract_status(UUID("00000000-0000-0000-0000-000000000000"))
     # TODO: Handle 'response' of type ExtractStatusResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -1462,8 +1472,8 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>id</code> | <code>UUID</code> | The ID of the extract job |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>id_</code> | <code>UUID</code> | The ID of the extract job |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1514,7 +1524,11 @@ Send a `POST` request.
 
 ```python
 try:
-    response = client.feedback.submit_endpoint_feedback(body)
+    response = client.feedback.submit_endpoint_feedback(
+        EndpointFeedbackRequest(
+            rating=Rating.GOOD, endpoint=Endpoint.SEARCH, job_id=UUID("00000000-0000-0000-0000-000000000000")
+        ),
+    )
     # TODO: Handle 'response' of type FeedbackResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type SubmitEndpointFeedbackErrorBody
@@ -1524,7 +1538,11 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.feedback.submit_endpoint_feedback(body)
+    response = await async_client.feedback.submit_endpoint_feedback(
+        EndpointFeedbackRequest(
+            rating=Rating.GOOD, endpoint=Endpoint.SEARCH, job_id=UUID("00000000-0000-0000-0000-000000000000")
+        ),
+    )
     # TODO: Handle 'response' of type FeedbackResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type SubmitEndpointFeedbackErrorBody
@@ -1541,7 +1559,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>body</code> | <code>[EndpointFeedbackRequest](firecrawl_api/models/endpoint_feedback_request.py) \| [EndpointFeedbackRequestDict](firecrawl_api/models/endpoint_feedback_request.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1595,7 +1613,9 @@ Send a `POST` request.
 
 ```python
 try:
-    response = client.feedback.submit_search_feedback(job_id, body)
+    response = client.feedback.submit_search_feedback(
+        UUID("00000000-0000-0000-0000-000000000000"), SearchFeedbackRequest(rating=Rating.GOOD)
+    )
     # TODO: Handle 'response' of type FeedbackResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type SubmitSearchFeedbackErrorBody
@@ -1605,7 +1625,9 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.feedback.submit_search_feedback(job_id, body)
+    response = await async_client.feedback.submit_search_feedback(
+        UUID("00000000-0000-0000-0000-000000000000"), SearchFeedbackRequest(rating=Rating.GOOD)
+    )
     # TODO: Handle 'response' of type FeedbackResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type SubmitSearchFeedbackErrorBody
@@ -1623,7 +1645,7 @@ except ApiError as e:
 | --- | --- | --- |
 | <code>job_id</code> | <code>UUID</code> | Search job id returned by /search. |
 | <code>body</code> | <code>[SearchFeedbackRequest](firecrawl_api/models/search_feedback_request.py) \| [SearchFeedbackRequestDict](firecrawl_api/models/search_feedback_request.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1681,7 +1703,7 @@ Send a `POST` request.
 
 ```python
 try:
-    response = client.interact.create_browser_session(body)
+    response = client.interact.create_browser_session(InteractRequest())
     # TODO: Handle 'response' of type InteractResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateBrowserSessionErrorBody
@@ -1691,7 +1713,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.interact.create_browser_session(body)
+    response = await async_client.interact.create_browser_session(InteractRequest())
     # TODO: Handle 'response' of type InteractResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateBrowserSessionErrorBody
@@ -1708,7 +1730,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>body</code> | <code>[InteractRequest](firecrawl_api/models/interact_request.py) \| [InteractRequestDict](firecrawl_api/models/interact_request.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1762,7 +1784,7 @@ Send a `DELETE` request.
 
 ```python
 try:
-    response = client.interact.delete_browser_session(session_id)
+    response = client.interact.delete_browser_session("some example string")
     # TODO: Handle 'response' of type InteractResponse2
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type DeleteBrowserSessionErrorBody
@@ -1772,7 +1794,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.interact.delete_browser_session(session_id)
+    response = await async_client.interact.delete_browser_session("some example string")
     # TODO: Handle 'response' of type InteractResponse2
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type DeleteBrowserSessionErrorBody
@@ -1789,7 +1811,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>session_id</code> | <code>str</code> | The interact session ID |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1843,7 +1865,9 @@ Send a `POST` request.
 
 ```python
 try:
-    response = client.interact.execute_browser_code(session_id, body)
+    response = client.interact.execute_browser_code(
+        "some example string", InteractExecuteRequest(code="some example string")
+    )
     # TODO: Handle 'response' of type InteractExecuteResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ExecuteBrowserCodeErrorBody
@@ -1853,7 +1877,9 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.interact.execute_browser_code(session_id, body)
+    response = await async_client.interact.execute_browser_code(
+        "some example string", InteractExecuteRequest(code="some example string")
+    )
     # TODO: Handle 'response' of type InteractExecuteResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ExecuteBrowserCodeErrorBody
@@ -1871,7 +1897,7 @@ except ApiError as e:
 | --- | --- | --- |
 | <code>session_id</code> | <code>str</code> | The interact session ID |
 | <code>body</code> | <code>[InteractExecuteRequest](firecrawl_api/models/interact_execute_request.py) \| [InteractExecuteRequestDict](firecrawl_api/models/interact_execute_request.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1952,7 +1978,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>status</code> | <code>[Status10OrStr](firecrawl_api/models/enums/status10.py) \| None</code> | Filter sessions by status<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -2010,7 +2036,7 @@ Send a `POST` request.
 
 ```python
 try:
-    response = client.mapping_api.map_urls(body)
+    response = client.mapping_api.map_urls(MapRequest(url="https://example.com"))
     # TODO: Handle 'response' of type MapResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type MapUrlsErrorBody
@@ -2020,7 +2046,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.mapping_api.map_urls(body)
+    response = await async_client.mapping_api.map_urls(MapRequest(url="https://example.com"))
     # TODO: Handle 'response' of type MapResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type MapUrlsErrorBody
@@ -2037,7 +2063,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>body</code> | <code>[MapRequest](firecrawl_api/models/map_request.py) \| [MapRequestDict](firecrawl_api/models/map_request.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -2123,7 +2149,7 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -2174,7 +2200,17 @@ Send a `POST` request.
 
 ```python
 try:
-    response = client.monitoring.create_monitor(body)
+    response = client.monitoring.create_monitor(
+        MonitorCreateRequest(
+            name="Blog monitor",
+            schedule=MonitorSchedule(text="every 30 minutes", timezone="UTC"),
+            notification=MonitorNotification(
+                email=Email(enabled=True, recipients=["alerts@example.com"], include_diffs=True)
+            ),
+            targets=[ScrapeTarget(type_=Type.SCRAPE, urls=["https://example.com/blog"])],
+            goal="Notify me when a new blog post is published or the headline changes",
+        ),
+    )
     # TODO: Handle 'response' of type MonitorResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateMonitorErrorBody
@@ -2184,7 +2220,17 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.monitoring.create_monitor(body)
+    response = await async_client.monitoring.create_monitor(
+        MonitorCreateRequest(
+            name="Blog monitor",
+            schedule=MonitorSchedule(text="every 30 minutes", timezone="UTC"),
+            notification=MonitorNotification(
+                email=Email(enabled=True, recipients=["alerts@example.com"], include_diffs=True)
+            ),
+            targets=[ScrapeTarget(type_=Type.SCRAPE, urls=["https://example.com/blog"])],
+            goal="Notify me when a new blog post is published or the headline changes",
+        ),
+    )
     # TODO: Handle 'response' of type MonitorResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateMonitorErrorBody
@@ -2201,7 +2247,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>body</code> | <code>[MonitorCreateRequest](firecrawl_api/models/monitor_create_request.py) \| [MonitorCreateRequestDict](firecrawl_api/models/monitor_create_request.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -2255,7 +2301,7 @@ Send a `DELETE` request.
 
 ```python
 try:
-    response = client.monitoring.delete_monitor(monitor_id)
+    response = client.monitoring.delete_monitor(UUID("00000000-0000-0000-0000-000000000000"))
     # TODO: Handle 'response' of type SuccessResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type DeleteMonitorErrorBody
@@ -2265,7 +2311,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.monitoring.delete_monitor(monitor_id)
+    response = await async_client.monitoring.delete_monitor(UUID("00000000-0000-0000-0000-000000000000"))
     # TODO: Handle 'response' of type SuccessResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type DeleteMonitorErrorBody
@@ -2282,7 +2328,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>monitor_id</code> | <code>UUID</code> | The monitor ID |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -2336,7 +2382,7 @@ Send a `GET` request.
 
 ```python
 try:
-    response = client.monitoring.get_monitor(monitor_id)
+    response = client.monitoring.get_monitor(UUID("00000000-0000-0000-0000-000000000000"))
     # TODO: Handle 'response' of type MonitorResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetMonitorErrorBody
@@ -2346,7 +2392,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.monitoring.get_monitor(monitor_id)
+    response = await async_client.monitoring.get_monitor(UUID("00000000-0000-0000-0000-000000000000"))
     # TODO: Handle 'response' of type MonitorResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetMonitorErrorBody
@@ -2363,7 +2409,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>monitor_id</code> | <code>UUID</code> | The monitor ID |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -2417,7 +2463,9 @@ Send a `GET` request.
 
 ```python
 try:
-    response = client.monitoring.get_monitor_check(monitor_id, check_id)
+    response = client.monitoring.get_monitor_check(
+        UUID("00000000-0000-0000-0000-000000000000"), UUID("00000000-0000-0000-0000-000000000000")
+    )
     # TODO: Handle 'response' of type MonitorCheckDetailResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetMonitorCheckErrorBody
@@ -2427,7 +2475,9 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.monitoring.get_monitor_check(monitor_id, check_id)
+    response = await async_client.monitoring.get_monitor_check(
+        UUID("00000000-0000-0000-0000-000000000000"), UUID("00000000-0000-0000-0000-000000000000")
+    )
     # TODO: Handle 'response' of type MonitorCheckDetailResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetMonitorCheckErrorBody
@@ -2448,7 +2498,7 @@ except ApiError as e:
 | <code>limit</code> | <code>int \| None</code> | Value sent with the request.<br>**Default**: <code>25</code> |
 | <code>skip</code> | <code>int \| None</code> | Number of page results to skip. Use the `next` URL from the previous response for pagination.<br>**Default**: <code>0</code> |
 | <code>status</code> | <code>[Status3OrStr](firecrawl_api/models/enums/status3.py) \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -2502,7 +2552,7 @@ Send a `GET` request.
 
 ```python
 try:
-    response = client.monitoring.list_monitor_checks(monitor_id)
+    response = client.monitoring.list_monitor_checks(UUID("00000000-0000-0000-0000-000000000000"))
     # TODO: Handle 'response' of type MonitorCheckListResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -2512,7 +2562,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.monitoring.list_monitor_checks(monitor_id)
+    response = await async_client.monitoring.list_monitor_checks(UUID("00000000-0000-0000-0000-000000000000"))
     # TODO: Handle 'response' of type MonitorCheckListResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -2532,7 +2582,7 @@ except ApiError as e:
 | <code>limit</code> | <code>int \| None</code> | Value sent with the request.<br>**Default**: <code>25</code> |
 | <code>offset</code> | <code>int \| None</code> | Value sent with the request.<br>**Default**: <code>0</code> |
 | <code>status</code> | <code>[Status2OrStr](firecrawl_api/models/enums/status2.py) \| None</code> | Filter checks by status.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -2607,7 +2657,7 @@ except ApiError as e:
 | --- | --- | --- |
 | <code>limit</code> | <code>int \| None</code> | Value sent with the request.<br>**Default**: <code>25</code> |
 | <code>offset</code> | <code>int \| None</code> | Value sent with the request.<br>**Default**: <code>0</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -2654,7 +2704,7 @@ Send a `POST` request.
 
 ```python
 try:
-    response = client.monitoring.run_monitor(monitor_id)
+    response = client.monitoring.run_monitor(UUID("00000000-0000-0000-0000-000000000000"))
     # TODO: Handle 'response' of type MonitorRunResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RunMonitorErrorBody
@@ -2664,7 +2714,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.monitoring.run_monitor(monitor_id)
+    response = await async_client.monitoring.run_monitor(UUID("00000000-0000-0000-0000-000000000000"))
     # TODO: Handle 'response' of type MonitorRunResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RunMonitorErrorBody
@@ -2681,7 +2731,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>monitor_id</code> | <code>UUID</code> | The monitor ID |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -2735,7 +2785,10 @@ Send a `PATCH` request.
 
 ```python
 try:
-    response = client.monitoring.update_monitor(monitor_id, body)
+    response = client.monitoring.update_monitor(
+        UUID("00000000-0000-0000-0000-000000000000"),
+        MonitorUpdateRequest(schedule=MonitorSchedule(text="every 15 minutes starting at :07"), status=Status.ACTIVE),
+    )
     # TODO: Handle 'response' of type MonitorResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateMonitorErrorBody
@@ -2745,7 +2798,10 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.monitoring.update_monitor(monitor_id, body)
+    response = await async_client.monitoring.update_monitor(
+        UUID("00000000-0000-0000-0000-000000000000"),
+        MonitorUpdateRequest(schedule=MonitorSchedule(text="every 15 minutes starting at :07"), status=Status.ACTIVE),
+    )
     # TODO: Handle 'response' of type MonitorResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateMonitorErrorBody
@@ -2763,7 +2819,7 @@ except ApiError as e:
 | --- | --- | --- |
 | <code>monitor_id</code> | <code>UUID</code> | The monitor ID |
 | <code>body</code> | <code>[MonitorUpdateRequest](firecrawl_api/models/monitor_update_request.py) \| [MonitorUpdateRequestDict](firecrawl_api/models/monitor_update_request.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -2797,7 +2853,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [ResearchApi](firecrawl_api/apis/research_api.py)
 
 <details>
-<summary><code>def research_get_paper(id: str, *, query: str | None = None, k: int | None = 4, request_options: RequestOptionsOrDict | None = None) -> SearchResearchPapersResponse</code></summary>
+<summary><code>def research_get_paper(id_: str, *, query: str | None = None, k: int | None = 4, request_options: RequestOptionsOrDict | None = None) -> SearchResearchPapersResponse</code></summary>
 
 <dl>
 <dd>
@@ -2821,7 +2877,7 @@ Send a `GET` request.
 
 ```python
 try:
-    response = client.research_api.research_get_paper(id)
+    response = client.research_api.research_get_paper("2014215642691656232")
     # TODO: Handle 'response' of type SearchResearchPapersResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ResearchGetPaperErrorBody
@@ -2831,7 +2887,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.research_api.research_get_paper(id)
+    response = await async_client.research_api.research_get_paper("2014215642691656232")
     # TODO: Handle 'response' of type SearchResearchPapersResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ResearchGetPaperErrorBody
@@ -2847,10 +2903,10 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>id</code> | <code>str</code> | Paper reference: a canonical paperId or source-specific primaryId. |
+| <code>id_</code> | <code>str</code> | Paper reference: a canonical paperId or source-specific primaryId. |
 | <code>query</code> | <code>str \| None</code> | When present, returns the top matching full-text passages for this question. Omit it to inspect metadata only.<br>**Default**: <code>None</code> |
 | <code>k</code> | <code>int \| None</code> | Passage count for read mode. Only valid when query is present.<br>**Default**: <code>4</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -2880,7 +2936,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def research_related_papers(id: str, intent: str, *, mode: Mode5OrStr | None = None, k: int | None = 40, rerank: bool | None = None, anchor: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ResearchSimilarPapersResponse</code></summary>
+<summary><code>def research_related_papers(id_: str, intent: str, *, mode: Mode5OrStr | None = Mode5.SIMILAR, k: int | None = 40, rerank: bool | None = None, anchor: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ResearchSimilarPapersResponse</code></summary>
 
 <dl>
 <dd>
@@ -2904,7 +2960,7 @@ Send a `GET` request.
 
 ```python
 try:
-    response = client.research_api.research_related_papers(id, intent)
+    response = client.research_api.research_related_papers("2014215642691656232", "some example string")
     # TODO: Handle 'response' of type ResearchSimilarPapersResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ResearchRelatedPapersErrorBody
@@ -2914,7 +2970,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.research_api.research_related_papers(id, intent)
+    response = await async_client.research_api.research_related_papers("2014215642691656232", "some example string")
     # TODO: Handle 'response' of type ResearchSimilarPapersResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ResearchRelatedPapersErrorBody
@@ -2930,13 +2986,13 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>id</code> | <code>str</code> | Primary seed paper reference. |
+| <code>id_</code> | <code>str</code> | Primary seed paper reference. |
 | <code>intent</code> | <code>str</code> | Natural-language ranking/filtering intent used for semantic ranking. |
-| <code>mode</code> | <code>[Mode5OrStr](firecrawl_api/models/enums/mode5.py) \| None</code> | Structural expansion mode.<br>**Default**: <code>None</code> |
+| <code>mode</code> | <code>[Mode5OrStr](firecrawl_api/models/enums/mode5.py) \| None</code> | Structural expansion mode.<br>**Default**: <code>Mode5.SIMILAR</code> |
 | <code>k</code> | <code>int \| None</code> | Maximum number of related papers to return.<br>**Default**: <code>40</code> |
 | <code>rerank</code> | <code>bool \| None</code> | Apply an additional rerank over fused candidates.<br>**Default**: <code>None</code> |
 | <code>anchor</code> | <code>str \| None</code> | Additional seed paper reference. Repeat this parameter for multiple anchors.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -2990,7 +3046,7 @@ Send a `GET` request.
 
 ```python
 try:
-    response = client.research_api.research_search_papers(query)
+    response = client.research_api.research_search_papers("some example string")
     # TODO: Handle 'response' of type ResearchSearchPapersResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ResearchSearchPapersErrorBody
@@ -3000,7 +3056,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.research_api.research_search_papers(query)
+    response = await async_client.research_api.research_search_papers("some example string")
     # TODO: Handle 'response' of type ResearchSearchPapersResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ResearchSearchPapersErrorBody
@@ -3022,7 +3078,7 @@ except ApiError as e:
 | <code>categories</code> | <code>str \| None</code> | Paper category filter. Repeat or pass a comma-separated value; all filters must match.<br>**Default**: <code>None</code> |
 | <code>from_</code> | <code>Date \| None</code> | Inclusive lower bound on created/updated date.<br>**Default**: <code>None</code> |
 | <code>to</code> | <code>Date \| None</code> | Inclusive upper bound on created/updated date.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -3056,7 +3112,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [Scraping](firecrawl_api/apis/scraping.py)
 
 <details>
-<summary><code>def cancel_batch_scrape(id: UUID, *, request_options: RequestOptionsOrDict | None = None) -> BatchScrapeResponse</code></summary>
+<summary><code>def cancel_batch_scrape(id_: UUID, *, request_options: RequestOptionsOrDict | None = None) -> BatchScrapeResponse</code></summary>
 
 <dl>
 <dd>
@@ -3080,7 +3136,7 @@ Send a `DELETE` request.
 
 ```python
 try:
-    response = client.scraping.cancel_batch_scrape(id)
+    response = client.scraping.cancel_batch_scrape(UUID("00000000-0000-0000-0000-000000000000"))
     # TODO: Handle 'response' of type BatchScrapeResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CancelBatchScrapeErrorBody
@@ -3090,7 +3146,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.scraping.cancel_batch_scrape(id)
+    response = await async_client.scraping.cancel_batch_scrape(UUID("00000000-0000-0000-0000-000000000000"))
     # TODO: Handle 'response' of type BatchScrapeResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CancelBatchScrapeErrorBody
@@ -3106,8 +3162,8 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>id</code> | <code>UUID</code> | The ID of the batch scrape job |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>id_</code> | <code>UUID</code> | The ID of the batch scrape job |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -3138,7 +3194,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_batch_scrape_errors(id: UUID, *, request_options: RequestOptionsOrDict | None = None) -> CrawlErrorsResponseObj</code></summary>
+<summary><code>def get_batch_scrape_errors(id_: UUID, *, request_options: RequestOptionsOrDict | None = None) -> CrawlErrorsResponseObj</code></summary>
 
 <dl>
 <dd>
@@ -3162,7 +3218,7 @@ Send a `GET` request.
 
 ```python
 try:
-    response = client.scraping.get_batch_scrape_errors(id)
+    response = client.scraping.get_batch_scrape_errors(UUID("00000000-0000-0000-0000-000000000000"))
     # TODO: Handle 'response' of type CrawlErrorsResponseObj
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetBatchScrapeErrorsErrorBody
@@ -3172,7 +3228,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.scraping.get_batch_scrape_errors(id)
+    response = await async_client.scraping.get_batch_scrape_errors(UUID("00000000-0000-0000-0000-000000000000"))
     # TODO: Handle 'response' of type CrawlErrorsResponseObj
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetBatchScrapeErrorsErrorBody
@@ -3188,8 +3244,8 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>id</code> | <code>UUID</code> | The ID of the batch scrape job |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>id_</code> | <code>UUID</code> | The ID of the batch scrape job |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -3221,7 +3277,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_batch_scrape_status(id: UUID, *, request_options: RequestOptionsOrDict | None = None) -> BatchScrapeStatusResponseObj</code></summary>
+<summary><code>def get_batch_scrape_status(id_: UUID, *, request_options: RequestOptionsOrDict | None = None) -> BatchScrapeStatusResponseObj</code></summary>
 
 <dl>
 <dd>
@@ -3245,7 +3301,7 @@ Send a `GET` request.
 
 ```python
 try:
-    response = client.scraping.get_batch_scrape_status(id)
+    response = client.scraping.get_batch_scrape_status(UUID("00000000-0000-0000-0000-000000000000"))
     # TODO: Handle 'response' of type BatchScrapeStatusResponseObj
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetBatchScrapeStatusErrorBody
@@ -3255,7 +3311,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.scraping.get_batch_scrape_status(id)
+    response = await async_client.scraping.get_batch_scrape_status(UUID("00000000-0000-0000-0000-000000000000"))
     # TODO: Handle 'response' of type BatchScrapeStatusResponseObj
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetBatchScrapeStatusErrorBody
@@ -3271,8 +3327,8 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>id</code> | <code>UUID</code> | The ID of the batch scrape job |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>id_</code> | <code>UUID</code> | The ID of the batch scrape job |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -3328,7 +3384,7 @@ Send a `GET` request.
 
 ```python
 try:
-    response = client.scraping.get_scrape_status(job_id)
+    response = client.scraping.get_scrape_status(UUID("00000000-0000-0000-0000-000000000000"))
     # TODO: Handle 'response' of type ScrapeResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetScrapeStatusErrorBody
@@ -3338,7 +3394,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.scraping.get_scrape_status(job_id)
+    response = await async_client.scraping.get_scrape_status(UUID("00000000-0000-0000-0000-000000000000"))
     # TODO: Handle 'response' of type ScrapeResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetScrapeStatusErrorBody
@@ -3355,7 +3411,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>job_id</code> | <code>UUID</code> | The ID of the job |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -3411,7 +3467,9 @@ Send a `POST` request.
 
 ```python
 try:
-    response = client.scraping.interact_with_scrape_browser_session(job_id, body)
+    response = client.scraping.interact_with_scrape_browser_session(
+        UUID("00000000-0000-0000-0000-000000000000"), ScrapeInteractRequest(code="some example string")
+    )
     # TODO: Handle 'response' of type ScrapeInteractResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type InteractWithScrapeBrowserSessionErrorBody
@@ -3421,7 +3479,9 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.scraping.interact_with_scrape_browser_session(job_id, body)
+    response = await async_client.scraping.interact_with_scrape_browser_session(
+        UUID("00000000-0000-0000-0000-000000000000"), ScrapeInteractRequest(code="some example string")
+    )
     # TODO: Handle 'response' of type ScrapeInteractResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type InteractWithScrapeBrowserSessionErrorBody
@@ -3439,7 +3499,7 @@ except ApiError as e:
 | --- | --- | --- |
 | <code>job_id</code> | <code>UUID</code> | The scrape job ID |
 | <code>body</code> | <code>[ScrapeInteractRequest](firecrawl_api/models/scrape_interact_request.py) \| [ScrapeInteractRequestDict](firecrawl_api/models/scrape_interact_request.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -3476,7 +3536,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def parse_file(file: bytes, *, options: ParseOptions | ParseOptionsDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ScrapeResponse</code></summary>
+<summary><code>def parse_file(file: FileInput, *, options: ParseOptions | ParseOptionsDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ScrapeResponse</code></summary>
 
 <dl>
 <dd>
@@ -3500,7 +3560,7 @@ Send a `POST` request.
 
 ```python
 try:
-    response = client.scraping.parse_file(file)
+    response = client.scraping.parse_file(Path("path/to/file.bin"))
     # TODO: Handle 'response' of type ScrapeResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ParseFileErrorBody
@@ -3510,7 +3570,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.scraping.parse_file(file)
+    response = await async_client.scraping.parse_file(Path("path/to/file.bin"))
     # TODO: Handle 'response' of type ScrapeResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ParseFileErrorBody
@@ -3526,9 +3586,9 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>file</code> | <code>bytes</code> | The file bytes to parse. Supported extensions: .html, .htm, .xhtml, .pdf, .docx, .doc, .docm, .odt, .ods, .odp, .rtf, .xlsx, .xls, .xlsm, .xlsb, .pptx, .ppt, .pptm, .epub, .csv. |
+| <code>file</code> | <code>FileInput</code> | The file bytes to parse. Supported extensions: .html, .htm, .xhtml, .pdf, .docx, .doc, .docm, .odt, .ods, .odp, .rtf, .xlsx, .xls, .xlsm, .xlsb, .pptx, .ppt, .pptm, .epub, .csv. |
 | <code>options</code> | <code>[ParseOptions](firecrawl_api/models/parse_options.py) \| [ParseOptionsDict](firecrawl_api/models/parse_options.py) \| None</code> | Optional parse options sent as JSON in the multipart `options` field.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -3585,7 +3645,7 @@ Send a `POST` request.
 
 ```python
 try:
-    response = client.scraping.scrape_and_extract_from_url(body)
+    response = client.scraping.scrape_and_extract_from_url(ScrapeRequest(url="https://example.com"))
     # TODO: Handle 'response' of type ScrapeResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ScrapeAndExtractFromUrlErrorBody
@@ -3595,7 +3655,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.scraping.scrape_and_extract_from_url(body)
+    response = await async_client.scraping.scrape_and_extract_from_url(ScrapeRequest(url="https://example.com"))
     # TODO: Handle 'response' of type ScrapeResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ScrapeAndExtractFromUrlErrorBody
@@ -3612,7 +3672,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>body</code> | <code>[ScrapeRequest](firecrawl_api/models/scrape_request.py) \| [ScrapeRequestDict](firecrawl_api/models/scrape_request.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -3668,7 +3728,7 @@ Send a `POST` request.
 
 ```python
 try:
-    response = client.scraping.scrape_and_extract_from_urls(body)
+    response = client.scraping.scrape_and_extract_from_urls(BatchScrapeRequest(urls=["https://example.com"]))
     # TODO: Handle 'response' of type BatchScrapeResponseObj
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ScrapeAndExtractFromUrlsErrorBody
@@ -3678,7 +3738,9 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.scraping.scrape_and_extract_from_urls(body)
+    response = await async_client.scraping.scrape_and_extract_from_urls(
+        BatchScrapeRequest(urls=["https://example.com"])
+    )
     # TODO: Handle 'response' of type BatchScrapeResponseObj
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ScrapeAndExtractFromUrlsErrorBody
@@ -3695,7 +3757,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>body</code> | <code>[BatchScrapeRequest](firecrawl_api/models/batch_scrape_request.py) \| [BatchScrapeRequestDict](firecrawl_api/models/batch_scrape_request.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -3751,7 +3813,7 @@ Send a `DELETE` request.
 
 ```python
 try:
-    response = client.scraping.stop_interactive_scrape_browser_session(job_id)
+    response = client.scraping.stop_interactive_scrape_browser_session(UUID("00000000-0000-0000-0000-000000000000"))
     # TODO: Handle 'response' of type SuccessResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type StopInteractiveScrapeBrowserSessionErrorBody
@@ -3761,7 +3823,9 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.scraping.stop_interactive_scrape_browser_session(job_id)
+    response = await async_client.scraping.stop_interactive_scrape_browser_session(
+        UUID("00000000-0000-0000-0000-000000000000")
+    )
     # TODO: Handle 'response' of type SuccessResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type StopInteractiveScrapeBrowserSessionErrorBody
@@ -3778,7 +3842,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>job_id</code> | <code>UUID</code> | The scrape job ID |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -3837,7 +3901,7 @@ Send a `POST` request.
 
 ```python
 try:
-    response = client.search.search_and_scrape(body)
+    response = client.search.search_and_scrape(SearchRequest(query="some example string"))
     # TODO: Handle 'response' of type SearchResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type SearchAndScrapeErrorBody
@@ -3847,7 +3911,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.search.search_and_scrape(body)
+    response = await async_client.search.search_and_scrape(SearchRequest(query="some example string"))
     # TODO: Handle 'response' of type SearchResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type SearchAndScrapeErrorBody
@@ -3864,7 +3928,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>body</code> | <code>[SearchRequest](firecrawl_api/models/search_request.py) \| [SearchRequestDict](firecrawl_api/models/search_request.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -3919,7 +3983,9 @@ Send a `POST` request.
 
 ```python
 try:
-    response = client.search.submit_search_feedback(job_id, body)
+    response = client.search.submit_search_feedback(
+        UUID("00000000-0000-0000-0000-000000000000"), SearchFeedbackRequest(rating=Rating.GOOD)
+    )
     # TODO: Handle 'response' of type FeedbackResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type SubmitSearchFeedbackErrorBody
@@ -3929,7 +3995,9 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.search.submit_search_feedback(job_id, body)
+    response = await async_client.search.submit_search_feedback(
+        UUID("00000000-0000-0000-0000-000000000000"), SearchFeedbackRequest(rating=Rating.GOOD)
+    )
     # TODO: Handle 'response' of type FeedbackResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type SubmitSearchFeedbackErrorBody
@@ -3947,7 +4015,7 @@ except ApiError as e:
 | --- | --- | --- |
 | <code>job_id</code> | <code>UUID</code> | Search job id returned by /search. |
 | <code>body</code> | <code>[SearchFeedbackRequest](firecrawl_api/models/search_feedback_request.py) \| [SearchFeedbackRequestDict](firecrawl_api/models/search_feedback_request.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -4005,7 +4073,7 @@ Diagnose Firecrawl job, account, and API usage issues with an AI support agent.
 
 ```python
 try:
-    response = client.support.ask_support_agent(body)
+    response = client.support.ask_support_agent(SupportAskRequest(question="some example string"))
     # TODO: Handle 'response' of type SupportAskResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type AskSupportAgentErrorBody
@@ -4015,7 +4083,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.support.ask_support_agent(body)
+    response = await async_client.support.ask_support_agent(SupportAskRequest(question="some example string"))
     # TODO: Handle 'response' of type SupportAskResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type AskSupportAgentErrorBody
@@ -4032,7 +4100,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>body</code> | <code>[SupportAskRequest](firecrawl_api/models/support_ask_request.py) \| [SupportAskRequestDict](firecrawl_api/models/support_ask_request.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -4086,7 +4154,7 @@ Answer Firecrawl documentation questions using the public docs corpus.
 
 ```python
 try:
-    response = client.support.search_support_docs(body)
+    response = client.support.search_support_docs(SupportDocsSearchRequest(question="some example string"))
     # TODO: Handle 'response' of type SupportDocsSearchResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type SearchSupportDocsErrorBody
@@ -4096,7 +4164,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.support.search_support_docs(body)
+    response = await async_client.support.search_support_docs(SupportDocsSearchRequest(question="some example string"))
     # TODO: Handle 'response' of type SupportDocsSearchResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type SearchSupportDocsErrorBody
@@ -4113,7 +4181,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>body</code> | <code>[SupportDocsSearchRequest](firecrawl_api/models/support_docs_search_request.py) \| [SupportDocsSearchRequestDict](firecrawl_api/models/support_docs_search_request.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -4197,7 +4265,7 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -4251,7 +4319,7 @@ Full-document update. Unspecified fields reset to defaults. Enterprise feature, 
 
 ```python
 try:
-    response = client.threat_protection.update_threat_protection(body)
+    response = client.threat_protection.update_threat_protection(TeamThreatProtectionRequest(mode=Mode6.OFF))
     # TODO: Handle 'response' of type TeamThreatProtectionResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateThreatProtectionErrorBody
@@ -4261,7 +4329,9 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.threat_protection.update_threat_protection(body)
+    response = await async_client.threat_protection.update_threat_protection(
+        TeamThreatProtectionRequest(mode=Mode6.OFF)
+    )
     # TODO: Handle 'response' of type TeamThreatProtectionResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateThreatProtectionErrorBody
@@ -4278,7 +4348,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>body</code> | <code>[TeamThreatProtectionRequest](firecrawl_api/models/team_threat_protection_request.py) \| [TeamThreatProtectionRequestDict](firecrawl_api/models/team_threat_protection_request.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout or extra headers. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>

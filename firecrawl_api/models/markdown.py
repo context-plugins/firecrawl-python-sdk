@@ -1,16 +1,15 @@
 from __future__ import annotations
 
-from typing import Literal
-
 from pydantic import Field
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
+from .enums.type1 import Type1OrStr
 
 
 class Markdown(SdkBaseModel):
-    type_: Literal["markdown"] = Field(default="markdown", alias="type")
+    type_: Type1OrStr = Field(alias="type")
 
 
 class MarkdownDict(TypedDict):
-    type_: NotRequired[Literal["markdown"]]
+    type_: Type1OrStr

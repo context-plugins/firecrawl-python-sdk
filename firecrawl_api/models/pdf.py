@@ -1,16 +1,15 @@
 from __future__ import annotations
 
-from typing import Literal
-
 from pydantic import Field
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
+from .enums.type17 import Type17OrStr
 
 
 class Pdf(SdkBaseModel):
-    type_: Literal["pdf"] = Field(default="pdf", alias="type")
+    type_: Type17OrStr = Field(alias="type")
 
 
 class PdfDict(TypedDict):
-    type_: NotRequired[Literal["pdf"]]
+    type_: Type17OrStr

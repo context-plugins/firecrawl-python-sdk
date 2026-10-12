@@ -24,6 +24,6 @@ class Components(SdkBaseModel):
 
 
 class ComponentsDict(TypedDict):
-    button_primary: NotRequired[ButtonPrimary | ButtonPrimaryDict]
-    button_secondary: NotRequired[ButtonSecondary | ButtonSecondaryDict]
+    button_primary: NotRequired[ButtonPrimaryDict]
+    button_secondary: NotRequired[ButtonSecondaryDict]
     input: NotRequired[Any]

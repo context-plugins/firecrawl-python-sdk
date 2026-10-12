@@ -19,20 +19,20 @@ class ExtractRequest(SdkBaseModel):
     """Schema to define the structure of the extracted data. Must conform to `JSON Schema
     <https://json-schema.org/>`__."""
 
-    enable_web_search: Optional[bool] = Field(default=UNSET, alias="enableWebSearch")
+    enable_web_search: bool = Field(default=False, alias="enableWebSearch")
     """When true, the extraction will use web search to find additional data"""
 
-    ignore_sitemap: Optional[bool] = Field(default=UNSET, alias="ignoreSitemap")
+    ignore_sitemap: bool = Field(default=False, alias="ignoreSitemap")
     """When true, sitemap.xml files will be ignored during website scanning"""
 
-    include_subdomains: Optional[bool] = Field(default=UNSET, alias="includeSubdomains")
+    include_subdomains: bool = Field(default=True, alias="includeSubdomains")
     """When true, subdomains of the provided URLs will also be scanned"""
 
-    show_sources: Optional[bool] = Field(default=UNSET, alias="showSources")
+    show_sources: bool = Field(default=False, alias="showSources")
     """When true, the sources used to extract the data will be included in the response as ``sources`` key"""
 
     scrape_options: Optional[ScrapeOptions] = Field(default=UNSET, alias="scrapeOptions")
-    ignore_invalid_urls: Optional[bool] = Field(default=UNSET, alias="ignoreInvalidURLs")
+    ignore_invalid_urls: bool = Field(default=True, alias="ignoreInvalidURLs")
     """If invalid URLs are specified in the urls array, they will be ignored. Instead of them failing the entire
     request, an extract using the remaining valid URLs will be performed, and the invalid URLs will be returned in the
     invalidURLs field of the response."""
@@ -54,6 +54,6 @@ class ExtractRequestDict(TypedDict):
     ignore_sitemap: NotRequired[bool]
     include_subdomains: NotRequired[bool]
     show_sources: NotRequired[bool]
-    scrape_options: NotRequired[ScrapeOptions | ScrapeOptionsDict]
+    scrape_options: NotRequired[ScrapeOptionsDict]
     ignore_invalid_urls: NotRequired[bool]
-    threat_protection: NotRequired[ThreatProtectionOverride | ThreatProtectionOverrideDict]
+    threat_protection: NotRequired[ThreatProtectionOverrideDict]

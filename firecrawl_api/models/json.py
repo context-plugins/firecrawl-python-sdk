@@ -1,15 +1,16 @@
 from __future__ import annotations
 
-from typing import Any, Literal
+from typing import Any
 
 from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
+from .enums.type8 import Type8OrStr
 
 
 class Json(SdkBaseModel):
-    type_: Literal["json"] = Field(default="json", alias="type")
+    type_: Type8OrStr = Field(alias="type")
     schema_value: Optional[Any] = Field(default=UNSET, alias="schema")
     """The schema to use for the JSON output. Must conform to `JSON Schema <https://json-schema.org/>`__."""
 
@@ -18,6 +19,6 @@ class Json(SdkBaseModel):
 
 
 class JsonDict(TypedDict):
-    type_: NotRequired[Literal["json"]]
+    type_: Type8OrStr
     schema_value: NotRequired[Any]
     prompt: NotRequired[str]

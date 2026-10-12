@@ -17,4 +17,4 @@ class MonitorRunResponse(SdkBaseModel):
 class MonitorRunResponseDict(TypedDict):
     success: NotRequired[bool]
     id: NotRequired[UUID]
-    data: NotRequired[MonitorCheck | MonitorCheckDict]
+    data: NotRequired[MonitorCheckDict]
