@@ -4,18 +4,18 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
-from .enums.type30 import Type30OrStr
+from .enums.type_meaningful_change import TypeMeaningfulChangeOrStr
 
 
 class MeaningfulChange(SdkBaseModel):
-    type_: Optional[Type30OrStr] = Field(default=UNSET, alias="type")
+    type_: Optional[TypeMeaningfulChangeOrStr] = Field(default=UNSET, alias="type")
     before: OptionalNullable[str] = UNSET
     after: OptionalNullable[str] = UNSET
     reason: Optional[str] = UNSET
 
 
 class MeaningfulChangeDict(TypedDict):
-    type_: NotRequired[Type30OrStr]
+    type_: NotRequired[TypeMeaningfulChangeOrStr]
     before: NotRequired[str | None]
     after: NotRequired[str | None]
     reason: NotRequired[str]

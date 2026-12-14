@@ -4,7 +4,7 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .profile1 import Profile1, Profile1Dict
+from .profile_interact_request import ProfileInteractRequest, ProfileInteractRequestDict
 
 
 class InteractRequest(SdkBaseModel):
@@ -17,7 +17,7 @@ class InteractRequest(SdkBaseModel):
     stream_web_view: bool = Field(default=True, alias="streamWebView")
     """Whether to stream a live view of the browser"""
 
-    profile: Optional[Profile1] = UNSET
+    profile: Optional[ProfileInteractRequest] = UNSET
     """Enable persistent storage across interact sessions. Data saved in one session can be loaded in a later session
     using the same name."""
 
@@ -26,4 +26,4 @@ class InteractRequestDict(TypedDict):
     ttl: NotRequired[int]
     activity_ttl: NotRequired[int]
     stream_web_view: NotRequired[bool]
-    profile: NotRequired[Profile1Dict]
+    profile: NotRequired[ProfileInteractRequestDict]

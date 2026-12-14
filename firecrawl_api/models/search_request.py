@@ -8,7 +8,7 @@ from .enums.enterprise import EnterpriseOrStr
 from .scrape_options import ScrapeOptions, ScrapeOptionsDict
 from .threat_protection_override import ThreatProtectionOverride, ThreatProtectionOverrideDict
 from .unions.category import Category, CategoryDict
-from .unions.source1 import Source1, Source1Dict
+from .unions.source_search_request import SourceSearchRequest, SourceSearchRequestDict
 
 
 class SearchRequest(SdkBaseModel):
@@ -18,7 +18,7 @@ class SearchRequest(SdkBaseModel):
     limit: int = 10
     """Maximum number of results to return (per source type when using multiple sources)"""
 
-    sources: Optional[list[Source1]] = UNSET
+    sources: Optional[list[SourceSearchRequest]] = UNSET
     """Sources to search. Will determine the arrays available in the response. Defaults to ['web']."""
 
     categories: Optional[list[Category]] = UNSET
@@ -79,7 +79,7 @@ class SearchRequest(SdkBaseModel):
 class SearchRequestDict(TypedDict):
     query: str
     limit: NotRequired[int]
-    sources: NotRequired[list[Source1Dict]]
+    sources: NotRequired[list[SourceSearchRequestDict]]
     categories: NotRequired[list[CategoryDict]]
     include_domains: NotRequired[list[str]]
     exclude_domains: NotRequired[list[str]]

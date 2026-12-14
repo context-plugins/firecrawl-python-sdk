@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -19,13 +20,13 @@ from ..errors.create_browser_session_error import CreateBrowserSessionErrorBody,
 from ..errors.delete_browser_session_error import DeleteBrowserSessionErrorBody, delete_browser_session_error_mapper
 from ..errors.execute_browser_code_error import ExecuteBrowserCodeErrorBody, execute_browser_code_error_mapper
 from ..errors.list_browser_sessions_error import ListBrowserSessionsErrorBody, list_browser_sessions_error_mapper
-from ..models.enums.status10 import Status10OrStr
+from ..models.enums.status_destroyed import StatusDestroyedOrStr
 from ..models.interact_execute_request import InteractExecuteRequest, InteractExecuteRequestDict
 from ..models.interact_execute_response import InteractExecuteResponse
 from ..models.interact_request import InteractRequest, InteractRequestDict
 from ..models.interact_response import InteractResponse
-from ..models.interact_response1 import InteractResponse1
-from ..models.interact_response2 import InteractResponse2
+from ..models.interact_response_delete_browser_session import InteractResponseDeleteBrowserSession
+from ..models.interact_response_list_browser_sessions import InteractResponseListBrowserSessions
 from ..server.server import Server
 
 
@@ -47,12 +48,12 @@ class Interact:
             Interact session created successfully
 
         Raises:
-            ApiError: Payment required ``error`` is ``Interact402Error1 | RawError``."""
+            ApiError: Payment required ``error`` is ``Interact402ErrorModel | RawError``."""
         return unwrap(self._with_raw_response.create_browser_session(body, request_options=request_options))
 
     def delete_browser_session(
         self, session_id: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> InteractResponse2:
+    ) -> InteractResponseDeleteBrowserSession:
         """Send a ``DELETE`` request.
 
         Args:
@@ -64,7 +65,7 @@ class Interact:
             Interact session deleted successfully
 
         Raises:
-            ApiError: Payment required ``error`` is ``Interact402Error1 | RawError``."""
+            ApiError: Payment required ``error`` is ``Interact402ErrorModel | RawError``."""
         return unwrap(self._with_raw_response.delete_browser_session(session_id, request_options=request_options))
 
     def execute_browser_code(
@@ -86,12 +87,12 @@ class Interact:
             Code executed successfully
 
         Raises:
-            ApiError: Payment required ``error`` is ``InteractExecute402Error1 | RawError``."""
+            ApiError: Payment required ``error`` is ``InteractExecute402ErrorExecuteBrowserCode | RawError``."""
         return unwrap(self._with_raw_response.execute_browser_code(session_id, body, request_options=request_options))
 
     def list_browser_sessions(
-        self, *, status: Status10OrStr | None = None, request_options: RequestOptionsOrDict | None = None
-    ) -> InteractResponse1:
+        self, *, status: StatusDestroyedOrStr | None = None, request_options: RequestOptionsOrDict | None = None
+    ) -> InteractResponseListBrowserSessions:
         """Send a ``GET`` request.
 
         Args:
@@ -103,7 +104,7 @@ class Interact:
             List of interact sessions
 
         Raises:
-            ApiError: Payment required ``error`` is ``Interact402Error1 | RawError``."""
+            ApiError: Payment required ``error`` is ``Interact402ErrorModel | RawError``."""
         return unwrap(self._with_raw_response.list_browser_sessions(status=status, request_options=request_options))
 
     @property
@@ -116,7 +117,7 @@ class AsyncInteract:
         self._with_raw_response = AsyncInteractWithRawResponse(client, server, auth)
 
     async def create_browser_session(
-        self, body: InteractRequest | InteractRequestDict, *, request_options: RequestOptionsOrDict | None = None
+        self, body: InteractRequest | InteractRequestDict, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> InteractResponse:
         """Send a ``POST`` request.
 
@@ -129,12 +130,12 @@ class AsyncInteract:
             Interact session created successfully
 
         Raises:
-            ApiError: Payment required ``error`` is ``Interact402Error1 | RawError``."""
+            ApiError: Payment required ``error`` is ``Interact402ErrorModel | RawError``."""
         return unwrap(await self._with_raw_response.create_browser_session(body, request_options=request_options))
 
     async def delete_browser_session(
-        self, session_id: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> InteractResponse2:
+        self, session_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> InteractResponseDeleteBrowserSession:
         """Send a ``DELETE`` request.
 
         Args:
@@ -146,7 +147,7 @@ class AsyncInteract:
             Interact session deleted successfully
 
         Raises:
-            ApiError: Payment required ``error`` is ``Interact402Error1 | RawError``."""
+            ApiError: Payment required ``error`` is ``Interact402ErrorModel | RawError``."""
         return unwrap(await self._with_raw_response.delete_browser_session(session_id, request_options=request_options))
 
     async def execute_browser_code(
@@ -154,7 +155,7 @@ class AsyncInteract:
         session_id: str,
         body: InteractExecuteRequest | InteractExecuteRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> InteractExecuteResponse:
         """Send a ``POST`` request.
 
@@ -168,14 +169,14 @@ class AsyncInteract:
             Code executed successfully
 
         Raises:
-            ApiError: Payment required ``error`` is ``InteractExecute402Error1 | RawError``."""
+            ApiError: Payment required ``error`` is ``InteractExecute402ErrorExecuteBrowserCode | RawError``."""
         return unwrap(
             await self._with_raw_response.execute_browser_code(session_id, body, request_options=request_options)
         )
 
     async def list_browser_sessions(
-        self, *, status: Status10OrStr | None = None, request_options: RequestOptionsOrDict | None = None
-    ) -> InteractResponse1:
+        self, *, status: StatusDestroyedOrStr | None = None, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> InteractResponseListBrowserSessions:
         """Send a ``GET`` request.
 
         Args:
@@ -187,7 +188,7 @@ class AsyncInteract:
             List of interact sessions
 
         Raises:
-            ApiError: Payment required ``error`` is ``Interact402Error1 | RawError``."""
+            ApiError: Payment required ``error`` is ``Interact402ErrorModel | RawError``."""
         return unwrap(
             await self._with_raw_response.list_browser_sessions(status=status, request_options=request_options)
         )
@@ -223,7 +224,7 @@ class InteractWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
 
     def delete_browser_session(
         self, session_id: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[InteractResponse2, DeleteBrowserSessionErrorBody]:
+    ) -> ApiResult[InteractResponseDeleteBrowserSession, DeleteBrowserSessionErrorBody]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -239,7 +240,7 @@ class InteractWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
             path_params=[param[str]("sessionId", session_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[InteractResponse2],
+            decoder=json_decoder[InteractResponseDeleteBrowserSession],
             error_mapper=delete_browser_session_error_mapper,
             request_options=request_options,
         )
@@ -274,8 +275,8 @@ class InteractWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
         )
 
     def list_browser_sessions(
-        self, *, status: Status10OrStr | None = None, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[InteractResponse1, ListBrowserSessionsErrorBody]:
+        self, *, status: StatusDestroyedOrStr | None = None, request_options: RequestOptionsOrDict | None = None
+    ) -> ApiResult[InteractResponseListBrowserSessions, ListBrowserSessionsErrorBody]:
         """Send a ``GET`` request.
 
         Args:
@@ -288,9 +289,9 @@ class InteractWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
         return self._client.execute(
             http_method="GET",
             url_template=self._server.default("/interact"),
-            query_params=[param[Status10OrStr | None]("status", status)],
+            query_params=[param[StatusDestroyedOrStr | None]("status", status)],
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[InteractResponse1],
+            decoder=json_decoder[InteractResponseListBrowserSessions],
             error_mapper=list_browser_sessions_error_mapper,
             request_options=request_options,
         )
@@ -298,7 +299,7 @@ class InteractWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
 
 class AsyncInteractWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def create_browser_session(
-        self, body: InteractRequest | InteractRequestDict, *, request_options: RequestOptionsOrDict | None = None
+        self, body: InteractRequest | InteractRequestDict, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[InteractResponse, CreateBrowserSessionErrorBody]:
         """Send a ``POST`` request.
 
@@ -321,8 +322,8 @@ class AsyncInteractWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def delete_browser_session(
-        self, session_id: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[InteractResponse2, DeleteBrowserSessionErrorBody]:
+        self, session_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[InteractResponseDeleteBrowserSession, DeleteBrowserSessionErrorBody]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -338,7 +339,7 @@ class AsyncInteractWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             path_params=[param[str]("sessionId", session_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.bearer_auth,
-            decoder=async_json_decoder[InteractResponse2],
+            decoder=async_json_decoder[InteractResponseDeleteBrowserSession],
             error_mapper=delete_browser_session_error_mapper,
             request_options=request_options,
         )
@@ -348,7 +349,7 @@ class AsyncInteractWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         session_id: str,
         body: InteractExecuteRequest | InteractExecuteRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[InteractExecuteResponse, ExecuteBrowserCodeErrorBody]:
         """Send a ``POST`` request.
 
@@ -373,8 +374,8 @@ class AsyncInteractWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def list_browser_sessions(
-        self, *, status: Status10OrStr | None = None, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[InteractResponse1, ListBrowserSessionsErrorBody]:
+        self, *, status: StatusDestroyedOrStr | None = None, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[InteractResponseListBrowserSessions, ListBrowserSessionsErrorBody]:
         """Send a ``GET`` request.
 
         Args:
@@ -387,9 +388,9 @@ class AsyncInteractWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         return await self._client.execute(
             http_method="GET",
             url_template=self._server.default("/interact"),
-            query_params=[param[Status10OrStr | None]("status", status)],
+            query_params=[param[StatusDestroyedOrStr | None]("status", status)],
             auth_scheme=self._auth.bearer_auth,
-            decoder=async_json_decoder[InteractResponse1],
+            decoder=async_json_decoder[InteractResponseListBrowserSessions],
             error_mapper=list_browser_sessions_error_mapper,
             request_options=request_options,
         )

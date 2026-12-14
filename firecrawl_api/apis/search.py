@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -42,7 +43,8 @@ class Search:
             Successful response
 
         Raises:
-            ApiError: Request timeout Server error ``error`` is ``Search408Error1 | Search500Error1 | RawError``."""
+            ApiError: Request timeout Server error ``error`` is ``Search408ErrorSearchAndScrape |
+                Search500ErrorSearchAndScrape | RawError``."""
         return unwrap(self._with_raw_response.search_and_scrape(body, request_options=request_options))
 
     def submit_search_feedback(
@@ -79,7 +81,7 @@ class AsyncSearch:
         self._with_raw_response = AsyncSearchWithRawResponse(client, server, auth)
 
     async def search_and_scrape(
-        self, body: SearchRequest | SearchRequestDict, *, request_options: RequestOptionsOrDict | None = None
+        self, body: SearchRequest | SearchRequestDict, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> SearchResponse:
         """Send a ``POST`` request.
 
@@ -92,7 +94,8 @@ class AsyncSearch:
             Successful response
 
         Raises:
-            ApiError: Request timeout Server error ``error`` is ``Search408Error1 | Search500Error1 | RawError``."""
+            ApiError: Request timeout Server error ``error`` is ``Search408ErrorSearchAndScrape |
+                Search500ErrorSearchAndScrape | RawError``."""
         return unwrap(await self._with_raw_response.search_and_scrape(body, request_options=request_options))
 
     async def submit_search_feedback(
@@ -100,7 +103,7 @@ class AsyncSearch:
         job_id: UUID,
         body: SearchFeedbackRequest | SearchFeedbackRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> FeedbackResponse:
         """Send a ``POST`` request.
 
@@ -182,7 +185,7 @@ class SearchWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
 
 class AsyncSearchWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def search_and_scrape(
-        self, body: SearchRequest | SearchRequestDict, *, request_options: RequestOptionsOrDict | None = None
+        self, body: SearchRequest | SearchRequestDict, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[SearchResponse, SearchAndScrapeErrorBody]:
         """Send a ``POST`` request.
 
@@ -209,7 +212,7 @@ class AsyncSearchWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         job_id: UUID,
         body: SearchFeedbackRequest | SearchFeedbackRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[FeedbackResponse, SubmitSearchFeedbackErrorBody]:
         """Send a ``POST`` request.
 

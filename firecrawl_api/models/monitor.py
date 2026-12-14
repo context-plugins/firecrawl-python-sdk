@@ -6,7 +6,7 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
-from .enums.status1 import Status1OrStr
+from .enums.status_monitor import StatusMonitorOrStr
 from .monitor_notification import MonitorNotification, MonitorNotificationDict
 from .monitor_summary import MonitorSummary, MonitorSummaryDict
 from .monitor_webhook import MonitorWebhook, MonitorWebhookDict
@@ -17,7 +17,7 @@ from .unions.monitor_target import MonitorTarget, MonitorTargetDict
 class Monitor(SdkBaseModel):
     id: Optional[UUID] = UNSET
     name: Optional[str] = UNSET
-    status: Optional[Status1OrStr] = UNSET
+    status: Optional[StatusMonitorOrStr] = UNSET
     schedule: Optional[Schedule] = UNSET
     next_run_at: OptionalNullable[RFC3339DateTime] = Field(default=UNSET, alias="nextRunAt")
     last_run_at: OptionalNullable[RFC3339DateTime] = Field(default=UNSET, alias="lastRunAt")
@@ -42,7 +42,7 @@ class Monitor(SdkBaseModel):
 class MonitorDict(TypedDict):
     id: NotRequired[UUID]
     name: NotRequired[str]
-    status: NotRequired[Status1OrStr]
+    status: NotRequired[StatusMonitorOrStr]
     schedule: NotRequired[ScheduleDict]
     next_run_at: NotRequired[RFC3339DateTime | None]
     last_run_at: NotRequired[RFC3339DateTime | None]

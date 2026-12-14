@@ -6,10 +6,10 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
-from .availability1 import Availability1, Availability1Dict
+from .availability_item import AvailabilityItem, AvailabilityItemDict
 from .identifiers import Identifiers, IdentifiersDict
-from .images4 import Images4, Images4Dict
-from .price1 import Price1, Price1Dict
+from .images_item import ImagesItem, ImagesItemDict
+from .price_item import PriceItem, PriceItemDict
 
 
 class Item(SdkBaseModel):
@@ -22,13 +22,13 @@ class Item(SdkBaseModel):
     description: OptionalNullable[str] = UNSET
     """The item description."""
 
-    images: Optional[list[Images4]] = UNSET
+    images: Optional[list[ImagesItem]] = UNSET
     """Item images."""
 
-    price: Optional[Price1] = UNSET
+    price: Optional[PriceItem] = UNSET
     """The price of the item."""
 
-    availability: Optional[Availability1] = UNSET
+    availability: Optional[AvailabilityItem] = UNSET
     """The availability of the item."""
 
     dietary: Optional[list[str]] = UNSET
@@ -37,7 +37,7 @@ class Item(SdkBaseModel):
     calories: OptionalNullable[float] = UNSET
     """The item's calorie count."""
 
-    option_groups: Optional[list[Any]] = Field(default=UNSET, alias="optionGroups")
+    option_groups: Optional[list[dict[str, Any]]] = Field(default=UNSET, alias="optionGroups")
     """Option/modifier groups for the item."""
 
     identifiers: Optional[Identifiers] = UNSET
@@ -54,12 +54,12 @@ class ItemDict(TypedDict):
     id: NotRequired[str]
     name: str
     description: NotRequired[str | None]
-    images: NotRequired[list[Images4Dict]]
-    price: NotRequired[Price1Dict]
-    availability: NotRequired[Availability1Dict]
+    images: NotRequired[list[ImagesItemDict]]
+    price: NotRequired[PriceItemDict]
+    availability: NotRequired[AvailabilityItemDict]
     dietary: NotRequired[list[str]]
     calories: NotRequired[float | None]
-    option_groups: NotRequired[list[Any]]
+    option_groups: NotRequired[list[dict[str, Any]]]
     identifiers: NotRequired[IdentifiersDict]
     url: NotRequired[str | None]
     source_url: NotRequired[str | None]

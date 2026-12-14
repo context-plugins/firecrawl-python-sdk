@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -44,8 +45,8 @@ class Billing:
             Successful response
 
         Raises:
-            ApiError: Credit usage information not found Server error ``error`` is ``TeamCreditUsage404Error1 |
-                TeamCreditUsage500Error1 | RawError``."""
+            ApiError: Credit usage information not found Server error ``error`` is
+                ``TeamCreditUsage404ErrorGetCreditUsage | TeamCreditUsage500ErrorGetCreditUsage | RawError``."""
         return unwrap(self._with_raw_response.get_credit_usage(request_options=request_options))
 
     def get_historical_credit_usage(
@@ -62,7 +63,8 @@ class Billing:
             Successful response
 
         Raises:
-            ApiError: Server error ``error`` is ``TeamCreditUsageHistorical500Error1 | RawError``."""
+            ApiError: Server error ``error`` is ``TeamCreditUsageHistorical500ErrorGetHistoricalCreditUsage |
+                RawError``."""
         return unwrap(
             self._with_raw_response.get_historical_credit_usage(by_api_key=by_api_key, request_options=request_options)
         )
@@ -81,7 +83,8 @@ class Billing:
             Successful response
 
         Raises:
-            ApiError: Server error ``error`` is ``TeamTokenUsageHistorical500Error1 | RawError``."""
+            ApiError: Server error ``error`` is ``TeamTokenUsageHistorical500ErrorGetHistoricalTokenUsage |
+                RawError``."""
         return unwrap(
             self._with_raw_response.get_historical_token_usage(by_api_key=by_api_key, request_options=request_options)
         )
@@ -97,8 +100,8 @@ class Billing:
             Successful response
 
         Raises:
-            ApiError: Token usage information not found Server error ``error`` is ``TeamTokenUsage404Error1 |
-                TeamTokenUsage500Error1 | RawError``."""
+            ApiError: Token usage information not found Server error ``error`` is ``TeamTokenUsage404ErrorGetTokenUsage
+                | TeamTokenUsage500ErrorGetTokenUsage | RawError``."""
         return unwrap(self._with_raw_response.get_token_usage(request_options=request_options))
 
     @property
@@ -110,7 +113,9 @@ class AsyncBilling:
     def __init__(self, client: AsyncRawClient, server: Server, auth: AsyncAuthSchemes) -> None:
         self._with_raw_response = AsyncBillingWithRawResponse(client, server, auth)
 
-    async def get_credit_usage(self, *, request_options: RequestOptionsOrDict | None = None) -> TeamCreditUsageResponse:
+    async def get_credit_usage(
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> TeamCreditUsageResponse:
         """Send a ``GET`` request.
 
         Args:
@@ -121,12 +126,12 @@ class AsyncBilling:
             Successful response
 
         Raises:
-            ApiError: Credit usage information not found Server error ``error`` is ``TeamCreditUsage404Error1 |
-                TeamCreditUsage500Error1 | RawError``."""
+            ApiError: Credit usage information not found Server error ``error`` is
+                ``TeamCreditUsage404ErrorGetCreditUsage | TeamCreditUsage500ErrorGetCreditUsage | RawError``."""
         return unwrap(await self._with_raw_response.get_credit_usage(request_options=request_options))
 
     async def get_historical_credit_usage(
-        self, *, by_api_key: bool | None = False, request_options: RequestOptionsOrDict | None = None
+        self, *, by_api_key: bool | None = False, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> TeamCreditUsageHistoricalResponse:
         """Send a ``GET`` request.
 
@@ -139,7 +144,8 @@ class AsyncBilling:
             Successful response
 
         Raises:
-            ApiError: Server error ``error`` is ``TeamCreditUsageHistorical500Error1 | RawError``."""
+            ApiError: Server error ``error`` is ``TeamCreditUsageHistorical500ErrorGetHistoricalCreditUsage |
+                RawError``."""
         return unwrap(
             await self._with_raw_response.get_historical_credit_usage(
                 by_api_key=by_api_key, request_options=request_options
@@ -147,7 +153,7 @@ class AsyncBilling:
         )
 
     async def get_historical_token_usage(
-        self, *, by_api_key: bool | None = False, request_options: RequestOptionsOrDict | None = None
+        self, *, by_api_key: bool | None = False, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> TeamTokenUsageHistoricalResponse:
         """Send a ``GET`` request.
 
@@ -160,14 +166,17 @@ class AsyncBilling:
             Successful response
 
         Raises:
-            ApiError: Server error ``error`` is ``TeamTokenUsageHistorical500Error1 | RawError``."""
+            ApiError: Server error ``error`` is ``TeamTokenUsageHistorical500ErrorGetHistoricalTokenUsage |
+                RawError``."""
         return unwrap(
             await self._with_raw_response.get_historical_token_usage(
                 by_api_key=by_api_key, request_options=request_options
             ),
         )
 
-    async def get_token_usage(self, *, request_options: RequestOptionsOrDict | None = None) -> TeamTokenUsageResponse:
+    async def get_token_usage(
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> TeamTokenUsageResponse:
         """Send a ``GET`` request.
 
         Args:
@@ -178,8 +187,8 @@ class AsyncBilling:
             Successful response
 
         Raises:
-            ApiError: Token usage information not found Server error ``error`` is ``TeamTokenUsage404Error1 |
-                TeamTokenUsage500Error1 | RawError``."""
+            ApiError: Token usage information not found Server error ``error`` is ``TeamTokenUsage404ErrorGetTokenUsage
+                | TeamTokenUsage500ErrorGetTokenUsage | RawError``."""
         return unwrap(await self._with_raw_response.get_token_usage(request_options=request_options))
 
     @property
@@ -275,7 +284,7 @@ class BillingWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
 
 class AsyncBillingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def get_credit_usage(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[TeamCreditUsageResponse, GetCreditUsageErrorBody]:
         """Send a ``GET`` request.
 
@@ -295,7 +304,7 @@ class AsyncBillingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         )
 
     async def get_historical_credit_usage(
-        self, *, by_api_key: bool | None = False, request_options: RequestOptionsOrDict | None = None
+        self, *, by_api_key: bool | None = False, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[TeamCreditUsageHistoricalResponse, GetHistoricalCreditUsageErrorBody]:
         """Send a ``GET`` request.
 
@@ -317,7 +326,7 @@ class AsyncBillingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         )
 
     async def get_historical_token_usage(
-        self, *, by_api_key: bool | None = False, request_options: RequestOptionsOrDict | None = None
+        self, *, by_api_key: bool | None = False, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[TeamTokenUsageHistoricalResponse, GetHistoricalTokenUsageErrorBody]:
         """Send a ``GET`` request.
 
@@ -339,7 +348,7 @@ class AsyncBillingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         )
 
     async def get_token_usage(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[TeamTokenUsageResponse, GetTokenUsageErrorBody]:
         """Send a ``GET`` request.
 

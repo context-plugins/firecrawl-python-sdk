@@ -5,7 +5,7 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
 from .enums.failure_policy import FailurePolicyOrStr
-from .enums.mode3 import Mode3OrStr
+from .enums.mode_threat_protection_override import ModeThreatProtectionOverrideOrStr
 
 
 class ThreatProtectionOverride(SdkBaseModel):
@@ -16,7 +16,7 @@ class ThreatProtectionOverride(SdkBaseModel):
     includes this object is rejected with a 403. If Threat Protection is enforced for your team, ``mode`` may not be set
     to ``off``."""
 
-    mode: Optional[Mode3OrStr] = UNSET
+    mode: Optional[ModeThreatProtectionOverrideOrStr] = UNSET
     """URL scanning mode for this request. ``normal`` checks URLs against Google Web Risk (+2 credits per URL
     scanned)."""
 
@@ -38,7 +38,7 @@ class ThreatProtectionOverride(SdkBaseModel):
 
 
 class ThreatProtectionOverrideDict(TypedDict):
-    mode: NotRequired[Mode3OrStr]
+    mode: NotRequired[ModeThreatProtectionOverrideOrStr]
     risk_score_threshold: NotRequired[int]
     blacklist: NotRequired[list[str]]
     whitelist: NotRequired[list[str]]

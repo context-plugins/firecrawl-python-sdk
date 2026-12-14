@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import os
+from collections.abc import Callable, Sequence
 from functools import cached_property
 from types import TracebackType
 
@@ -29,9 +31,12 @@ from .core import (
     BearerAuthScheme,
     HttpClient,
     Httpx2Client,
+    LoggingOptionsOrDict,
     RawClient,
     RetryOptionsOrDict,
-    no_auth,
+    SdkHook,
+    SdkHooksDict,
+    UnconfiguredAuthScheme,
     param,
 )
 
@@ -43,13 +48,19 @@ class FirecrawlApiClient(BaseFirecrawlApiClient[RawClient]):
         base_url: str | None = None,
         timeout: float = DEFAULT_TIMEOUT,
         retry_options: int | RetryOptionsOrDict | None = None,
+        logging_options: LoggingOptionsOrDict | None = None,
+        hooks: Sequence[SdkHook] | SdkHooksDict | None = None,
         custom_http_client: HttpClient | None = None,
-        bearer_auth: str | None = None,
+        bearer_auth: str | Callable[[], str] | None = None,
     ) -> None:
-        super().__init__(base_url=base_url, timeout=timeout, retry_options=retry_options)
+        super().__init__(
+            base_url=base_url, timeout=timeout, retry_options=retry_options, logging_options=logging_options
+        )
         self._raw_client = RawClient(
             http_client=custom_http_client if custom_http_client is not None else Httpx2Client(timeout=timeout),
             retry_options=self._retry_options,
+            logging_options=self._logging_options,
+            hooks=hooks if hooks is not None else [],
             global_headers=[
                 param[str]("User-Agent", "FirecrawlApiClient/v2 Python"),
                 param[str]("X-APIMatic-Lang", "Python"),
@@ -59,7 +70,13 @@ class FirecrawlApiClient(BaseFirecrawlApiClient[RawClient]):
                 param[str]("X-APIMatic-Runtime", PYTHON_RUNTIME),
             ],
         )
-        self._auth = AuthSchemes(bearer_auth=BearerAuthScheme(bearer_auth) if bearer_auth is not None else no_auth)
+        if bearer_auth is None:
+            bearer_auth = os.environ.get("FIRECRAWL_API_BEARER_AUTH", "").strip() or None
+        self._auth = AuthSchemes(
+            bearer_auth=(
+                BearerAuthScheme(bearer_auth) if bearer_auth is not None else UnconfiguredAuthScheme("bearer_auth")
+            ),
+        )
 
     @cached_property
     def account(self) -> Account:

@@ -4,11 +4,11 @@ from pydantic import Field
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .enums.type26 import Type26OrStr
+from .enums.type_execute_java_script import TypeExecuteJavaScriptOrStr
 
 
 class ExecuteJavaScript(SdkBaseModel):
-    type_: Type26OrStr = Field(alias="type")
+    type_: TypeExecuteJavaScriptOrStr = Field(alias="type")
     """Execute JavaScript code on the page"""
 
     script: str
@@ -16,5 +16,5 @@ class ExecuteJavaScript(SdkBaseModel):
 
 
 class ExecuteJavaScriptDict(TypedDict):
-    type_: Type26OrStr
+    type_: TypeExecuteJavaScriptOrStr
     script: str

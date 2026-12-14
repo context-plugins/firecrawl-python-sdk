@@ -19,11 +19,11 @@ class Components(SdkBaseModel):
     button_secondary: Optional[ButtonSecondary] = Field(default=UNSET, alias="buttonSecondary")
     """Secondary button styles."""
 
-    input: Optional[Any] = UNSET
+    input: Optional[dict[str, Any]] = UNSET
     """Input field styles."""
 
 
 class ComponentsDict(TypedDict):
     button_primary: NotRequired[ButtonPrimaryDict]
     button_secondary: NotRequired[ButtonSecondaryDict]
-    input: NotRequired[Any]
+    input: NotRequired[dict[str, Any]]

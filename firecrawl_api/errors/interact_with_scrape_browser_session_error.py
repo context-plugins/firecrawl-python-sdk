@@ -4,24 +4,36 @@ from dataclasses import dataclass
 from typing import Final, TypeAlias
 
 from ..core import ErrorMapper, RawError, decode_json
-from ..models.scrape_interact400_error1 import ScrapeInteract400Error1
-from ..models.scrape_interact402_error1 import ScrapeInteract402Error1
-from ..models.scrape_interact403_error1 import ScrapeInteract403Error1
-from ..models.scrape_interact404_error1 import ScrapeInteract404Error1
-from ..models.scrape_interact409_error1 import ScrapeInteract409Error1
-from ..models.scrape_interact410_error1 import ScrapeInteract410Error1
-from ..models.scrape_interact429_error1 import ScrapeInteract429Error1
-from ..models.scrape_interact502_error1 import ScrapeInteract502Error1
+from ..models.scrape_interact400_error_interact_with_scrape_browser_session import (
+    ScrapeInteract400ErrorInteractWithScrapeBrowserSession,
+)
+from ..models.scrape_interact402_error_interact_with_scrape_browser_session import (
+    ScrapeInteract402ErrorInteractWithScrapeBrowserSession,
+)
+from ..models.scrape_interact403_error_model import ScrapeInteract403ErrorModel
+from ..models.scrape_interact404_error_model import ScrapeInteract404ErrorModel
+from ..models.scrape_interact409_error_interact_with_scrape_browser_session import (
+    ScrapeInteract409ErrorInteractWithScrapeBrowserSession,
+)
+from ..models.scrape_interact410_error_interact_with_scrape_browser_session import (
+    ScrapeInteract410ErrorInteractWithScrapeBrowserSession,
+)
+from ..models.scrape_interact429_error_interact_with_scrape_browser_session import (
+    ScrapeInteract429ErrorInteractWithScrapeBrowserSession,
+)
+from ..models.scrape_interact502_error_interact_with_scrape_browser_session import (
+    ScrapeInteract502ErrorInteractWithScrapeBrowserSession,
+)
 
 InteractWithScrapeBrowserSessionErrorBody: TypeAlias = (
-    ScrapeInteract400Error1
-    | ScrapeInteract402Error1
-    | ScrapeInteract403Error1
-    | ScrapeInteract404Error1
-    | ScrapeInteract409Error1
-    | ScrapeInteract410Error1
-    | ScrapeInteract429Error1
-    | ScrapeInteract502Error1
+    ScrapeInteract400ErrorInteractWithScrapeBrowserSession
+    | ScrapeInteract402ErrorInteractWithScrapeBrowserSession
+    | ScrapeInteract403ErrorModel
+    | ScrapeInteract404ErrorModel
+    | ScrapeInteract409ErrorInteractWithScrapeBrowserSession
+    | ScrapeInteract410ErrorInteractWithScrapeBrowserSession
+    | ScrapeInteract429ErrorInteractWithScrapeBrowserSession
+    | ScrapeInteract502ErrorInteractWithScrapeBrowserSession
     | RawError
 )
 
@@ -31,21 +43,21 @@ class _InteractWithScrapeBrowserSessionError:
     def map(self, status_code: int, content: bytes) -> InteractWithScrapeBrowserSessionErrorBody:
         match status_code:
             case 400:
-                return decode_json[ScrapeInteract400Error1](content)
+                return decode_json[ScrapeInteract400ErrorInteractWithScrapeBrowserSession](content)
             case 402:
-                return decode_json[ScrapeInteract402Error1](content)
+                return decode_json[ScrapeInteract402ErrorInteractWithScrapeBrowserSession](content)
             case 403:
-                return decode_json[ScrapeInteract403Error1](content)
+                return decode_json[ScrapeInteract403ErrorModel](content)
             case 404:
-                return decode_json[ScrapeInteract404Error1](content)
+                return decode_json[ScrapeInteract404ErrorModel](content)
             case 409:
-                return decode_json[ScrapeInteract409Error1](content)
+                return decode_json[ScrapeInteract409ErrorInteractWithScrapeBrowserSession](content)
             case 410:
-                return decode_json[ScrapeInteract410Error1](content)
+                return decode_json[ScrapeInteract410ErrorInteractWithScrapeBrowserSession](content)
             case 429:
-                return decode_json[ScrapeInteract429Error1](content)
+                return decode_json[ScrapeInteract429ErrorInteractWithScrapeBrowserSession](content)
             case 502:
-                return decode_json[ScrapeInteract502Error1](content)
+                return decode_json[ScrapeInteract502ErrorInteractWithScrapeBrowserSession](content)
             case _:
                 return RawError(status_code, content)
 

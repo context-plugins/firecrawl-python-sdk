@@ -4,11 +4,11 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .enums.type40 import Type40OrStr
+from .enums.type_web import TypeWebOrStr
 
 
 class Web(SdkBaseModel):
-    type_: Type40OrStr = Field(alias="type")
+    type_: TypeWebOrStr = Field(alias="type")
     tbs: Optional[str] = UNSET
     """Time-based search parameter. Supports predefined time ranges (``qdr:h``, ``qdr:d``, ``qdr:w``, ``qdr:m``,
     ``qdr:y``), custom date ranges (``cdr:1,cd_min:MM/DD/YYYY,cd_max:MM/DD/YYYY``), and sort by date (``sbd:1``). Values
@@ -19,6 +19,6 @@ class Web(SdkBaseModel):
 
 
 class WebDict(TypedDict):
-    type_: Type40OrStr
+    type_: TypeWebOrStr
     tbs: NotRequired[str]
     location: NotRequired[str]

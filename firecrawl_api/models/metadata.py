@@ -7,7 +7,7 @@ from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
 from .unions.any_other_metadata import AnyOtherMetadata, AnyOtherMetadataDict
 from .unions.description import Description, DescriptionDict
 from .unions.keywords import Keywords, KeywordsDict
-from .unions.language1 import Language1, Language1Dict
+from .unions.language_metadata import LanguageMetadata, LanguageMetadataDict
 from .unions.title import Title, TitleDict
 
 
@@ -18,7 +18,7 @@ class Metadata(SdkBaseModel):
     description: Optional[Description] = UNSET
     """Description extracted from the page, can be a string or array of strings"""
 
-    language: OptionalNullable[Language1] = UNSET
+    language: OptionalNullable[LanguageMetadata] = UNSET
     """Language extracted from the page, can be a string or array of strings"""
 
     source_url: Optional[str] = Field(default=UNSET, alias="sourceURL")
@@ -63,7 +63,7 @@ class Metadata(SdkBaseModel):
 class MetadataDict(TypedDict):
     title: NotRequired[TitleDict]
     description: NotRequired[DescriptionDict]
-    language: NotRequired[Language1Dict | None]
+    language: NotRequired[LanguageMetadataDict | None]
     source_url: NotRequired[str]
     url: NotRequired[str]
     keywords: NotRequired[KeywordsDict]

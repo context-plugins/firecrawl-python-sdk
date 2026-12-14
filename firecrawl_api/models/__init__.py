@@ -1,89 +1,128 @@
 from . import enums, unions
 from .actions import Actions, ActionsDict
 from .agent402_error import Agent402Error, Agent402ErrorDict
-from .agent402_error1 import Agent402Error1, Agent402Error1Dict
+from .agent402_error_start_agent import Agent402ErrorStartAgent, Agent402ErrorStartAgentDict
 from .agent429_error import Agent429Error, Agent429ErrorDict
-from .agent429_error1 import Agent429Error1, Agent429Error1Dict
+from .agent429_error_start_agent import Agent429ErrorStartAgent, Agent429ErrorStartAgentDict
 from .agent_request import AgentRequest, AgentRequestDict
 from .agent_response import AgentResponse, AgentResponseDict
-from .agent_response1 import AgentResponse1, AgentResponse1Dict
+from .agent_response_get_agent_status import AgentResponseGetAgentStatus, AgentResponseGetAgentStatusDict
 from .audio import Audio, AudioDict
 from .audit_metadata import AuditMetadata, AuditMetadataDict
 from .availability import Availability, AvailabilityDict
-from .availability1 import Availability1, Availability1Dict
+from .availability_item import AvailabilityItem, AvailabilityItemDict
 from .batch_scrape402_error import BatchScrape402Error, BatchScrape402ErrorDict
-from .batch_scrape402_error1 import BatchScrape402Error1, BatchScrape402Error1Dict
+from .batch_scrape402_error_model import BatchScrape402ErrorModel, BatchScrape402ErrorModelDict
 from .batch_scrape404_error import BatchScrape404Error, BatchScrape404ErrorDict
-from .batch_scrape404_error1 import BatchScrape404Error1, BatchScrape404Error1Dict
+from .batch_scrape404_error_cancel_batch_scrape import (
+    BatchScrape404ErrorCancelBatchScrape,
+    BatchScrape404ErrorCancelBatchScrapeDict,
+)
 from .batch_scrape429_error import BatchScrape429Error, BatchScrape429ErrorDict
-from .batch_scrape429_error1 import BatchScrape429Error1, BatchScrape429Error1Dict
+from .batch_scrape429_error_model import BatchScrape429ErrorModel, BatchScrape429ErrorModelDict
 from .batch_scrape500_error import BatchScrape500Error, BatchScrape500ErrorDict
-from .batch_scrape500_error1 import BatchScrape500Error1, BatchScrape500Error1Dict
+from .batch_scrape500_error_model import BatchScrape500ErrorModel, BatchScrape500ErrorModelDict
 from .batch_scrape_errors402_error import BatchScrapeErrors402Error, BatchScrapeErrors402ErrorDict
-from .batch_scrape_errors402_error1 import BatchScrapeErrors402Error1, BatchScrapeErrors402Error1Dict
+from .batch_scrape_errors402_error_get_batch_scrape_errors import (
+    BatchScrapeErrors402ErrorGetBatchScrapeErrors,
+    BatchScrapeErrors402ErrorGetBatchScrapeErrorsDict,
+)
 from .batch_scrape_errors429_error import BatchScrapeErrors429Error, BatchScrapeErrors429ErrorDict
-from .batch_scrape_errors429_error1 import BatchScrapeErrors429Error1, BatchScrapeErrors429Error1Dict
+from .batch_scrape_errors429_error_get_batch_scrape_errors import (
+    BatchScrapeErrors429ErrorGetBatchScrapeErrors,
+    BatchScrapeErrors429ErrorGetBatchScrapeErrorsDict,
+)
 from .batch_scrape_errors500_error import BatchScrapeErrors500Error, BatchScrapeErrors500ErrorDict
-from .batch_scrape_errors500_error1 import BatchScrapeErrors500Error1, BatchScrapeErrors500Error1Dict
+from .batch_scrape_errors500_error_get_batch_scrape_errors import (
+    BatchScrapeErrors500ErrorGetBatchScrapeErrors,
+    BatchScrapeErrors500ErrorGetBatchScrapeErrorsDict,
+)
 from .batch_scrape_request import BatchScrapeRequest, BatchScrapeRequestDict
 from .batch_scrape_response import BatchScrapeResponse, BatchScrapeResponseDict
 from .batch_scrape_response_obj import BatchScrapeResponseObj, BatchScrapeResponseObjDict
 from .batch_scrape_status_response_obj import BatchScrapeStatusResponseObj, BatchScrapeStatusResponseObjDict
 from .branding import Branding, BrandingDict
-from .branding1 import Branding1, Branding1Dict
+from .branding_data import BrandingData, BrandingDataDict
 from .button_primary import ButtonPrimary, ButtonPrimaryDict
 from .button_secondary import ButtonSecondary, ButtonSecondaryDict
 from .change_tracking import ChangeTracking, ChangeTrackingDict
-from .change_tracking1 import ChangeTracking1, ChangeTracking1Dict
+from .change_tracking_data import ChangeTrackingData, ChangeTrackingDataDict
 from .click import Click, ClickDict
 from .colors import Colors, ColorsDict
 from .components import Components, ComponentsDict
 from .coverage import Coverage, CoverageDict
 from .crawl import Crawl, CrawlDict
 from .crawl402_error import Crawl402Error, Crawl402ErrorDict
-from .crawl402_error1 import Crawl402Error1, Crawl402Error1Dict
+from .crawl402_error_model import Crawl402ErrorModel, Crawl402ErrorModelDict
 from .crawl404_error import Crawl404Error, Crawl404ErrorDict
-from .crawl404_error1 import Crawl404Error1, Crawl404Error1Dict
+from .crawl404_error_cancel_crawl import Crawl404ErrorCancelCrawl, Crawl404ErrorCancelCrawlDict
 from .crawl429_error import Crawl429Error, Crawl429ErrorDict
-from .crawl429_error1 import Crawl429Error1, Crawl429Error1Dict
+from .crawl429_error_model import Crawl429ErrorModel, Crawl429ErrorModelDict
 from .crawl500_error import Crawl500Error, Crawl500ErrorDict
-from .crawl500_error1 import Crawl500Error1, Crawl500Error1Dict
+from .crawl500_error_model import Crawl500ErrorModel, Crawl500ErrorModelDict
 from .crawl_active402_error import CrawlActive402Error, CrawlActive402ErrorDict
-from .crawl_active402_error1 import CrawlActive402Error1, CrawlActive402Error1Dict
+from .crawl_active402_error_get_active_crawls import (
+    CrawlActive402ErrorGetActiveCrawls,
+    CrawlActive402ErrorGetActiveCrawlsDict,
+)
 from .crawl_active429_error import CrawlActive429Error, CrawlActive429ErrorDict
-from .crawl_active429_error1 import CrawlActive429Error1, CrawlActive429Error1Dict
+from .crawl_active429_error_get_active_crawls import (
+    CrawlActive429ErrorGetActiveCrawls,
+    CrawlActive429ErrorGetActiveCrawlsDict,
+)
 from .crawl_active500_error import CrawlActive500Error, CrawlActive500ErrorDict
-from .crawl_active500_error1 import CrawlActive500Error1, CrawlActive500Error1Dict
+from .crawl_active500_error_get_active_crawls import (
+    CrawlActive500ErrorGetActiveCrawls,
+    CrawlActive500ErrorGetActiveCrawlsDict,
+)
 from .crawl_active_response import CrawlActiveResponse, CrawlActiveResponseDict
 from .crawl_errors402_error import CrawlErrors402Error, CrawlErrors402ErrorDict
-from .crawl_errors402_error1 import CrawlErrors402Error1, CrawlErrors402Error1Dict
+from .crawl_errors402_error_get_crawl_errors import (
+    CrawlErrors402ErrorGetCrawlErrors,
+    CrawlErrors402ErrorGetCrawlErrorsDict,
+)
 from .crawl_errors429_error import CrawlErrors429Error, CrawlErrors429ErrorDict
-from .crawl_errors429_error1 import CrawlErrors429Error1, CrawlErrors429Error1Dict
+from .crawl_errors429_error_get_crawl_errors import (
+    CrawlErrors429ErrorGetCrawlErrors,
+    CrawlErrors429ErrorGetCrawlErrorsDict,
+)
 from .crawl_errors500_error import CrawlErrors500Error, CrawlErrors500ErrorDict
-from .crawl_errors500_error1 import CrawlErrors500Error1, CrawlErrors500Error1Dict
+from .crawl_errors500_error_get_crawl_errors import (
+    CrawlErrors500ErrorGetCrawlErrors,
+    CrawlErrors500ErrorGetCrawlErrorsDict,
+)
 from .crawl_errors_response_obj import CrawlErrorsResponseObj, CrawlErrorsResponseObjDict
 from .crawl_params_preview400_error import CrawlParamsPreview400Error, CrawlParamsPreview400ErrorDict
-from .crawl_params_preview400_error1 import CrawlParamsPreview400Error1, CrawlParamsPreview400Error1Dict
+from .crawl_params_preview400_error_crawl_params_preview import (
+    CrawlParamsPreview400ErrorCrawlParamsPreview,
+    CrawlParamsPreview400ErrorCrawlParamsPreviewDict,
+)
 from .crawl_params_preview401_error import CrawlParamsPreview401Error, CrawlParamsPreview401ErrorDict
-from .crawl_params_preview401_error1 import CrawlParamsPreview401Error1, CrawlParamsPreview401Error1Dict
+from .crawl_params_preview401_error_crawl_params_preview import (
+    CrawlParamsPreview401ErrorCrawlParamsPreview,
+    CrawlParamsPreview401ErrorCrawlParamsPreviewDict,
+)
 from .crawl_params_preview500_error import CrawlParamsPreview500Error, CrawlParamsPreview500ErrorDict
-from .crawl_params_preview500_error1 import CrawlParamsPreview500Error1, CrawlParamsPreview500Error1Dict
+from .crawl_params_preview500_error_crawl_params_preview import (
+    CrawlParamsPreview500ErrorCrawlParamsPreview,
+    CrawlParamsPreview500ErrorCrawlParamsPreviewDict,
+)
 from .crawl_params_preview_request import CrawlParamsPreviewRequest, CrawlParamsPreviewRequestDict
 from .crawl_params_preview_response import CrawlParamsPreviewResponse, CrawlParamsPreviewResponseDict
 from .crawl_request import CrawlRequest, CrawlRequestDict
 from .crawl_response import CrawlResponse, CrawlResponseDict
-from .crawl_response1 import CrawlResponse1, CrawlResponse1Dict
+from .crawl_response_cancel_crawl import CrawlResponseCancelCrawl, CrawlResponseCancelCrawlDict
 from .crawl_status_response_obj import CrawlStatusResponseObj, CrawlStatusResponseObjDict
 from .crawl_target import CrawlTarget, CrawlTargetDict
 from .data import Data, DataDict
-from .data1 import Data1, Data1Dict
-from .data2 import Data2, Data2Dict
-from .data4 import Data4, Data4Dict
-from .data5 import Data5, Data5Dict
-from .data6 import Data6, Data6Dict
-from .data7 import Data7, Data7Dict
-from .data8 import Data8, Data8Dict
-from .data9 import Data9, Data9Dict
+from .data_crawl_params_preview_response import DataCrawlParamsPreviewResponse, DataCrawlParamsPreviewResponseDict
+from .data_scrape_response import DataScrapeResponse, DataScrapeResponseDict
+from .data_search_response import DataSearchResponse, DataSearchResponseDict
+from .data_team_activity_response import DataTeamActivityResponse, DataTeamActivityResponseDict
+from .data_team_credit_usage_response import DataTeamCreditUsageResponse, DataTeamCreditUsageResponseDict
+from .data_team_threat_protection_response import DataTeamThreatProtectionResponse, DataTeamThreatProtectionResponseDict
+from .data_team_token_usage_response import DataTeamTokenUsageResponse, DataTeamTokenUsageResponseDict
+from .data_with_markdown import DataWithMarkdown, DataWithMarkdownDict
 from .developer_search_response import DeveloperSearchResponse, DeveloperSearchResponseDict
 from .developer_search_result import DeveloperSearchResult, DeveloperSearchResultDict
 from .diff import Diff, DiffDict
@@ -93,9 +132,9 @@ from .error import Error, ErrorDict
 from .evidence import Evidence, EvidenceDict
 from .execute_java_script import ExecuteJavaScript, ExecuteJavaScriptDict
 from .extract400_error import Extract400Error, Extract400ErrorDict
-from .extract400_error1 import Extract400Error1, Extract400Error1Dict
+from .extract400_error_extract_data import Extract400ErrorExtractData, Extract400ErrorExtractDataDict
 from .extract500_error import Extract500Error, Extract500ErrorDict
-from .extract500_error1 import Extract500Error1, Extract500Error1Dict
+from .extract500_error_extract_data import Extract500ErrorExtractData, Extract500ErrorExtractDataDict
 from .extract_request import ExtractRequest, ExtractRequestDict
 from .extract_response import ExtractResponse, ExtractResponseDict
 from .extract_status_response import ExtractStatusResponse, ExtractStatusResponseDict
@@ -112,43 +151,52 @@ from .highlights import Highlights, HighlightsDict
 from .html import Html, HtmlDict
 from .identifiers import Identifiers, IdentifiersDict
 from .images import Images, ImagesDict
-from .images2 import Images2, Images2Dict
-from .images3 import Images3, Images3Dict
-from .images4 import Images4, Images4Dict
-from .images6 import Images6, Images6Dict
+from .images_branding import ImagesBranding, ImagesBrandingDict
+from .images_data import ImagesData, ImagesDataDict
+from .images_item import ImagesItem, ImagesItemDict
+from .images_variant import ImagesVariant, ImagesVariantDict
 from .interact402_error import Interact402Error, Interact402ErrorDict
-from .interact402_error1 import Interact402Error1, Interact402Error1Dict
+from .interact402_error_model import Interact402ErrorModel, Interact402ErrorModelDict
 from .interact_execute402_error import InteractExecute402Error, InteractExecute402ErrorDict
-from .interact_execute402_error1 import InteractExecute402Error1, InteractExecute402Error1Dict
+from .interact_execute402_error_execute_browser_code import (
+    InteractExecute402ErrorExecuteBrowserCode,
+    InteractExecute402ErrorExecuteBrowserCodeDict,
+)
 from .interact_execute_request import InteractExecuteRequest, InteractExecuteRequestDict
 from .interact_execute_response import InteractExecuteResponse, InteractExecuteResponseDict
 from .interact_request import InteractRequest, InteractRequestDict
 from .interact_response import InteractResponse, InteractResponseDict
-from .interact_response1 import InteractResponse1, InteractResponse1Dict
-from .interact_response2 import InteractResponse2, InteractResponse2Dict
+from .interact_response_delete_browser_session import (
+    InteractResponseDeleteBrowserSession,
+    InteractResponseDeleteBrowserSessionDict,
+)
+from .interact_response_list_browser_sessions import (
+    InteractResponseListBrowserSessions,
+    InteractResponseListBrowserSessionsDict,
+)
 from .item import Item, ItemDict
 from .javascript_return import JavascriptReturn, JavascriptReturnDict
 from .json import Json, JsonDict
 from .line_heights import LineHeights, LineHeightsDict
 from .links import Links, LinksDict
-from .links2 import Links2, Links2Dict
+from .links_map_response import LinksMapResponse, LinksMapResponseDict
 from .location import Location, LocationDict
 from .map402_error import Map402Error, Map402ErrorDict
-from .map402_error1 import Map402Error1, Map402Error1Dict
+from .map402_error_map_urls import Map402ErrorMapUrls, Map402ErrorMapUrlsDict
 from .map429_error import Map429Error, Map429ErrorDict
-from .map429_error1 import Map429Error1, Map429Error1Dict
+from .map429_error_map_urls import Map429ErrorMapUrls, Map429ErrorMapUrlsDict
 from .map500_error import Map500Error, Map500ErrorDict
-from .map500_error1 import Map500Error1, Map500Error1Dict
+from .map500_error_map_urls import Map500ErrorMapUrls, Map500ErrorMapUrlsDict
 from .map_request import MapRequest, MapRequestDict
 from .map_response import MapResponse, MapResponseDict
 from .markdown import Markdown, MarkdownDict
 from .meaningful_change import MeaningfulChange, MeaningfulChangeDict
 from .menu import Menu, MenuDict
-from .menu1 import Menu1, Menu1Dict
+from .menu_data import MenuData, MenuDataDict
 from .merchant import Merchant, MerchantDict
 from .metadata import Metadata, MetadataDict
-from .metadata1 import Metadata1, Metadata1Dict
-from .metadata3 import Metadata3, Metadata3Dict
+from .metadata_data import MetadataData, MetadataDataDict
+from .metadata_without_language import MetadataWithoutLanguage, MetadataWithoutLanguageDict
 from .missing_content import MissingContent, MissingContentDict
 from .monitor import Monitor, MonitorDict
 from .monitor_check import MonitorCheck, MonitorCheckDict
@@ -166,34 +214,37 @@ from .monitor_summary import MonitorSummary, MonitorSummaryDict
 from .monitor_update_request import MonitorUpdateRequest, MonitorUpdateRequestDict
 from .monitor_webhook import MonitorWebhook, MonitorWebhookDict
 from .news import News, NewsDict
-from .news1 import News1, News1Dict
+from .news_data import NewsData, NewsDataDict
 from .options import Options, OptionsDict
 from .original_price import OriginalPrice, OriginalPriceDict
 from .parse400_error import Parse400Error, Parse400ErrorDict
-from .parse400_error1 import Parse400Error1, Parse400Error1Dict
+from .parse400_error_parse_file import Parse400ErrorParseFile, Parse400ErrorParseFileDict
 from .parse402_error import Parse402Error, Parse402ErrorDict
-from .parse402_error1 import Parse402Error1, Parse402Error1Dict
+from .parse402_error_parse_file import Parse402ErrorParseFile, Parse402ErrorParseFileDict
 from .parse429_error import Parse429Error, Parse429ErrorDict
-from .parse429_error1 import Parse429Error1, Parse429Error1Dict
+from .parse429_error_parse_file import Parse429ErrorParseFile, Parse429ErrorParseFileDict
 from .parse500_error import Parse500Error, Parse500ErrorDict
-from .parse500_error1 import Parse500Error1, Parse500Error1Dict
+from .parse500_error_parse_file import Parse500ErrorParseFile, Parse500ErrorParseFileDict
 from .parse_options import ParseOptions, ParseOptionsDict
 from .parser import Parser, ParserDict
-from .parser1 import Parser1, Parser1Dict
+from .parser_parse_options import ParserParseOptions, ParserParseOptionsDict
 from .passage import Passage, PassageDict
 from .pdf import Pdf, PdfDict
 from .period import Period, PeriodDict
-from .period1 import Period1, Period1Dict
+from .period_team_token_usage_historical_response import (
+    PeriodTeamTokenUsageHistoricalResponse,
+    PeriodTeamTokenUsageHistoricalResponseDict,
+)
 from .press_a_key import PressAKey, PressAKeyDict
 from .price import Price, PriceDict
-from .price1 import Price1, Price1Dict
+from .price_item import PriceItem, PriceItemDict
 from .product import Product, ProductDict
-from .product1 import Product1, Product1Dict
+from .product_data import ProductData, ProductDataDict
 from .profile import Profile, ProfileDict
-from .profile1 import Profile1, Profile1Dict
+from .profile_interact_request import ProfileInteractRequest, ProfileInteractRequestDict
 from .question import Question, QuestionDict
 from .raw_html import RawHtml, RawHtmlDict
-from .redact_piioptions import RedactPiioptions, RedactPiioptionsDict
+from .redact_pii_options import RedactPiiOptions, RedactPiiOptionsDict
 from .repo import Repo, RepoDict
 from .research import Research, ResearchDict
 from .research_paper_metadata import ResearchPaperMetadata, ResearchPaperMetadataDict
@@ -207,35 +258,71 @@ from .research_similar_papers_response import ResearchSimilarPapersResponse, Res
 from .sale import Sale, SaleDict
 from .schedule import Schedule, ScheduleDict
 from .scrape import Scrape, ScrapeDict
-from .scrape1 import Scrape1, Scrape1Dict
 from .scrape402_error import Scrape402Error, Scrape402ErrorDict
-from .scrape402_error1 import Scrape402Error1, Scrape402Error1Dict
-from .scrape402_error2 import Scrape402Error2, Scrape402Error2Dict
-from .scrape402_error21 import Scrape402Error21, Scrape402Error21Dict
+from .scrape402_error_get_scrape_status import Scrape402ErrorGetScrapeStatus, Scrape402ErrorGetScrapeStatusDict
+from .scrape402_error_get_scrape_status_model import (
+    Scrape402ErrorGetScrapeStatusModel,
+    Scrape402ErrorGetScrapeStatusModelDict,
+)
+from .scrape402_error_scrape_and_extract_from_url import (
+    Scrape402ErrorScrapeAndExtractFromUrl,
+    Scrape402ErrorScrapeAndExtractFromUrlDict,
+)
 from .scrape429_error import Scrape429Error, Scrape429ErrorDict
-from .scrape429_error1 import Scrape429Error1, Scrape429Error1Dict
-from .scrape429_error2 import Scrape429Error2, Scrape429Error2Dict
-from .scrape429_error21 import Scrape429Error21, Scrape429Error21Dict
+from .scrape429_error_get_scrape_status import Scrape429ErrorGetScrapeStatus, Scrape429ErrorGetScrapeStatusDict
+from .scrape429_error_get_scrape_status_model import (
+    Scrape429ErrorGetScrapeStatusModel,
+    Scrape429ErrorGetScrapeStatusModelDict,
+)
+from .scrape429_error_scrape_and_extract_from_url import (
+    Scrape429ErrorScrapeAndExtractFromUrl,
+    Scrape429ErrorScrapeAndExtractFromUrlDict,
+)
 from .scrape500_error import Scrape500Error, Scrape500ErrorDict
-from .scrape500_error1 import Scrape500Error1, Scrape500Error1Dict
-from .scrape500_error2 import Scrape500Error2, Scrape500Error2Dict
-from .scrape500_error21 import Scrape500Error21, Scrape500Error21Dict
+from .scrape500_error_get_scrape_status import Scrape500ErrorGetScrapeStatus, Scrape500ErrorGetScrapeStatusDict
+from .scrape500_error_get_scrape_status_model import (
+    Scrape500ErrorGetScrapeStatusModel,
+    Scrape500ErrorGetScrapeStatusModelDict,
+)
+from .scrape500_error_scrape_and_extract_from_url import (
+    Scrape500ErrorScrapeAndExtractFromUrl,
+    Scrape500ErrorScrapeAndExtractFromUrlDict,
+)
+from .scrape_actions import ScrapeActions, ScrapeActionsDict
 from .scrape_interact400_error import ScrapeInteract400Error, ScrapeInteract400ErrorDict
-from .scrape_interact400_error1 import ScrapeInteract400Error1, ScrapeInteract400Error1Dict
+from .scrape_interact400_error_interact_with_scrape_browser_session import (
+    ScrapeInteract400ErrorInteractWithScrapeBrowserSession,
+    ScrapeInteract400ErrorInteractWithScrapeBrowserSessionDict,
+)
 from .scrape_interact402_error import ScrapeInteract402Error, ScrapeInteract402ErrorDict
-from .scrape_interact402_error1 import ScrapeInteract402Error1, ScrapeInteract402Error1Dict
+from .scrape_interact402_error_interact_with_scrape_browser_session import (
+    ScrapeInteract402ErrorInteractWithScrapeBrowserSession,
+    ScrapeInteract402ErrorInteractWithScrapeBrowserSessionDict,
+)
 from .scrape_interact403_error import ScrapeInteract403Error, ScrapeInteract403ErrorDict
-from .scrape_interact403_error1 import ScrapeInteract403Error1, ScrapeInteract403Error1Dict
+from .scrape_interact403_error_model import ScrapeInteract403ErrorModel, ScrapeInteract403ErrorModelDict
 from .scrape_interact404_error import ScrapeInteract404Error, ScrapeInteract404ErrorDict
-from .scrape_interact404_error1 import ScrapeInteract404Error1, ScrapeInteract404Error1Dict
+from .scrape_interact404_error_model import ScrapeInteract404ErrorModel, ScrapeInteract404ErrorModelDict
 from .scrape_interact409_error import ScrapeInteract409Error, ScrapeInteract409ErrorDict
-from .scrape_interact409_error1 import ScrapeInteract409Error1, ScrapeInteract409Error1Dict
+from .scrape_interact409_error_interact_with_scrape_browser_session import (
+    ScrapeInteract409ErrorInteractWithScrapeBrowserSession,
+    ScrapeInteract409ErrorInteractWithScrapeBrowserSessionDict,
+)
 from .scrape_interact410_error import ScrapeInteract410Error, ScrapeInteract410ErrorDict
-from .scrape_interact410_error1 import ScrapeInteract410Error1, ScrapeInteract410Error1Dict
+from .scrape_interact410_error_interact_with_scrape_browser_session import (
+    ScrapeInteract410ErrorInteractWithScrapeBrowserSession,
+    ScrapeInteract410ErrorInteractWithScrapeBrowserSessionDict,
+)
 from .scrape_interact429_error import ScrapeInteract429Error, ScrapeInteract429ErrorDict
-from .scrape_interact429_error1 import ScrapeInteract429Error1, ScrapeInteract429Error1Dict
+from .scrape_interact429_error_interact_with_scrape_browser_session import (
+    ScrapeInteract429ErrorInteractWithScrapeBrowserSession,
+    ScrapeInteract429ErrorInteractWithScrapeBrowserSessionDict,
+)
 from .scrape_interact502_error import ScrapeInteract502Error, ScrapeInteract502ErrorDict
-from .scrape_interact502_error1 import ScrapeInteract502Error1, ScrapeInteract502Error1Dict
+from .scrape_interact502_error_interact_with_scrape_browser_session import (
+    ScrapeInteract502ErrorInteractWithScrapeBrowserSession,
+    ScrapeInteract502ErrorInteractWithScrapeBrowserSessionDict,
+)
 from .scrape_interact_request import ScrapeInteractRequest, ScrapeInteractRequestDict
 from .scrape_interact_response import ScrapeInteractResponse, ScrapeInteractResponseDict
 from .scrape_options import ScrapeOptions, ScrapeOptionsDict
@@ -243,12 +330,12 @@ from .scrape_request import ScrapeRequest, ScrapeRequestDict
 from .scrape_response import ScrapeResponse, ScrapeResponseDict
 from .scrape_target import ScrapeTarget, ScrapeTargetDict
 from .screenshot import Screenshot, ScreenshotDict
-from .screenshot1 import Screenshot1, Screenshot1Dict
+from .screenshot_scrape_options import ScreenshotScrapeOptions, ScreenshotScrapeOptionsDict
 from .scroll import Scroll, ScrollDict
 from .search408_error import Search408Error, Search408ErrorDict
-from .search408_error1 import Search408Error1, Search408Error1Dict
+from .search408_error_search_and_scrape import Search408ErrorSearchAndScrape, Search408ErrorSearchAndScrapeDict
 from .search500_error import Search500Error, Search500ErrorDict
-from .search500_error1 import Search500Error1, Search500Error1Dict
+from .search500_error_search_and_scrape import Search500ErrorSearchAndScrape, Search500ErrorSearchAndScrapeDict
 from .search_developer_request import SearchDeveloperRequest, SearchDeveloperRequestDict
 from .search_feedback_request import SearchFeedbackRequest, SearchFeedbackRequestDict
 from .search_request import SearchRequest, SearchRequestDict
@@ -269,16 +356,22 @@ from .support_proxy_error_response import SupportProxyErrorResponse, SupportProx
 from .support_proxy_error_response_error import SupportProxyErrorResponseError, SupportProxyErrorResponseErrorDict
 from .team_activity_response import TeamActivityResponse, TeamActivityResponseDict
 from .team_credit_usage404_error import TeamCreditUsage404Error, TeamCreditUsage404ErrorDict
-from .team_credit_usage404_error1 import TeamCreditUsage404Error1, TeamCreditUsage404Error1Dict
+from .team_credit_usage404_error_get_credit_usage import (
+    TeamCreditUsage404ErrorGetCreditUsage,
+    TeamCreditUsage404ErrorGetCreditUsageDict,
+)
 from .team_credit_usage500_error import TeamCreditUsage500Error, TeamCreditUsage500ErrorDict
-from .team_credit_usage500_error1 import TeamCreditUsage500Error1, TeamCreditUsage500Error1Dict
+from .team_credit_usage500_error_get_credit_usage import (
+    TeamCreditUsage500ErrorGetCreditUsage,
+    TeamCreditUsage500ErrorGetCreditUsageDict,
+)
 from .team_credit_usage_historical500_error import (
     TeamCreditUsageHistorical500Error,
     TeamCreditUsageHistorical500ErrorDict,
 )
-from .team_credit_usage_historical500_error1 import (
-    TeamCreditUsageHistorical500Error1,
-    TeamCreditUsageHistorical500Error1Dict,
+from .team_credit_usage_historical500_error_get_historical_credit_usage import (
+    TeamCreditUsageHistorical500ErrorGetHistoricalCreditUsage,
+    TeamCreditUsageHistorical500ErrorGetHistoricalCreditUsageDict,
 )
 from .team_credit_usage_historical_response import (
     TeamCreditUsageHistoricalResponse,
@@ -289,13 +382,19 @@ from .team_queue_status_response import TeamQueueStatusResponse, TeamQueueStatus
 from .team_threat_protection_request import TeamThreatProtectionRequest, TeamThreatProtectionRequestDict
 from .team_threat_protection_response import TeamThreatProtectionResponse, TeamThreatProtectionResponseDict
 from .team_token_usage404_error import TeamTokenUsage404Error, TeamTokenUsage404ErrorDict
-from .team_token_usage404_error1 import TeamTokenUsage404Error1, TeamTokenUsage404Error1Dict
+from .team_token_usage404_error_get_token_usage import (
+    TeamTokenUsage404ErrorGetTokenUsage,
+    TeamTokenUsage404ErrorGetTokenUsageDict,
+)
 from .team_token_usage500_error import TeamTokenUsage500Error, TeamTokenUsage500ErrorDict
-from .team_token_usage500_error1 import TeamTokenUsage500Error1, TeamTokenUsage500Error1Dict
+from .team_token_usage500_error_get_token_usage import (
+    TeamTokenUsage500ErrorGetTokenUsage,
+    TeamTokenUsage500ErrorGetTokenUsageDict,
+)
 from .team_token_usage_historical500_error import TeamTokenUsageHistorical500Error, TeamTokenUsageHistorical500ErrorDict
-from .team_token_usage_historical500_error1 import (
-    TeamTokenUsageHistorical500Error1,
-    TeamTokenUsageHistorical500Error1Dict,
+from .team_token_usage_historical500_error_get_historical_token_usage import (
+    TeamTokenUsageHistorical500ErrorGetHistoricalTokenUsage,
+    TeamTokenUsageHistorical500ErrorGetHistoricalTokenUsageDict,
 )
 from .team_token_usage_historical_response import TeamTokenUsageHistoricalResponse, TeamTokenUsageHistoricalResponseDict
 from .team_token_usage_response import TeamTokenUsageResponse, TeamTokenUsageResponseDict
@@ -311,26 +410,22 @@ from .unions import (
     CategoryDict,
     Description,
     DescriptionDict,
-    Format1,
-    Format1Dict,
-    Formats,
-    FormatsDict,
+    FormatScrapeOptions,
+    FormatScrapeOptionsDict,
     Keywords,
     KeywordsDict,
-    Language1,
-    Language1Dict,
+    LanguageMetadata,
+    LanguageMetadataDict,
     MonitorTarget,
     MonitorTargetDict,
     ParseFormat,
     ParseFormatDict,
-    ParseFormats,
-    ParseFormatsDict,
     RedactPii,
     RedactPiiDict,
     SearchResearchPapersResponse,
     SearchResearchPapersResponseDict,
-    Source1,
-    Source1Dict,
+    SourceSearchRequest,
+    SourceSearchRequestDict,
     Title,
     TitleDict,
     Wait,
@@ -344,9 +439,9 @@ from .viewport import Viewport, ViewportDict
 from .wait_by_duration import WaitByDuration, WaitByDurationDict
 from .wait_for_element import WaitForElement, WaitForElementDict
 from .web import Web, WebDict
-from .web1 import Web1, Web1Dict
+from .web_data import WebData, WebDataDict
 from .webhook import Webhook, WebhookDict
-from .webhook1 import Webhook1, Webhook1Dict
+from .webhook_crawl_request import WebhookCrawlRequest, WebhookCrawlRequestDict
 from .write_text import WriteText, WriteTextDict
 
 __all__ = [
@@ -357,19 +452,19 @@ __all__ = [
     "Actions",
     "ActionsDict",
     "Agent402Error",
-    "Agent402Error1",
-    "Agent402Error1Dict",
     "Agent402ErrorDict",
+    "Agent402ErrorStartAgent",
+    "Agent402ErrorStartAgentDict",
     "Agent429Error",
-    "Agent429Error1",
-    "Agent429Error1Dict",
     "Agent429ErrorDict",
+    "Agent429ErrorStartAgent",
+    "Agent429ErrorStartAgentDict",
     "AgentRequest",
     "AgentRequestDict",
     "AgentResponse",
-    "AgentResponse1",
-    "AgentResponse1Dict",
     "AgentResponseDict",
+    "AgentResponseGetAgentStatus",
+    "AgentResponseGetAgentStatusDict",
     "AnyOtherMetadata",
     "AnyOtherMetadataDict",
     "Audio",
@@ -377,37 +472,37 @@ __all__ = [
     "AuditMetadata",
     "AuditMetadataDict",
     "Availability",
-    "Availability1",
-    "Availability1Dict",
     "AvailabilityDict",
+    "AvailabilityItem",
+    "AvailabilityItemDict",
     "BatchScrape402Error",
-    "BatchScrape402Error1",
-    "BatchScrape402Error1Dict",
     "BatchScrape402ErrorDict",
+    "BatchScrape402ErrorModel",
+    "BatchScrape402ErrorModelDict",
     "BatchScrape404Error",
-    "BatchScrape404Error1",
-    "BatchScrape404Error1Dict",
+    "BatchScrape404ErrorCancelBatchScrape",
+    "BatchScrape404ErrorCancelBatchScrapeDict",
     "BatchScrape404ErrorDict",
     "BatchScrape429Error",
-    "BatchScrape429Error1",
-    "BatchScrape429Error1Dict",
     "BatchScrape429ErrorDict",
+    "BatchScrape429ErrorModel",
+    "BatchScrape429ErrorModelDict",
     "BatchScrape500Error",
-    "BatchScrape500Error1",
-    "BatchScrape500Error1Dict",
     "BatchScrape500ErrorDict",
+    "BatchScrape500ErrorModel",
+    "BatchScrape500ErrorModelDict",
     "BatchScrapeErrors402Error",
-    "BatchScrapeErrors402Error1",
-    "BatchScrapeErrors402Error1Dict",
     "BatchScrapeErrors402ErrorDict",
+    "BatchScrapeErrors402ErrorGetBatchScrapeErrors",
+    "BatchScrapeErrors402ErrorGetBatchScrapeErrorsDict",
     "BatchScrapeErrors429Error",
-    "BatchScrapeErrors429Error1",
-    "BatchScrapeErrors429Error1Dict",
     "BatchScrapeErrors429ErrorDict",
+    "BatchScrapeErrors429ErrorGetBatchScrapeErrors",
+    "BatchScrapeErrors429ErrorGetBatchScrapeErrorsDict",
     "BatchScrapeErrors500Error",
-    "BatchScrapeErrors500Error1",
-    "BatchScrapeErrors500Error1Dict",
     "BatchScrapeErrors500ErrorDict",
+    "BatchScrapeErrors500ErrorGetBatchScrapeErrors",
+    "BatchScrapeErrors500ErrorGetBatchScrapeErrorsDict",
     "BatchScrapeRequest",
     "BatchScrapeRequestDict",
     "BatchScrapeResponse",
@@ -417,8 +512,8 @@ __all__ = [
     "BatchScrapeStatusResponseObj",
     "BatchScrapeStatusResponseObjDict",
     "Branding",
-    "Branding1",
-    "Branding1Dict",
+    "BrandingData",
+    "BrandingDataDict",
     "BrandingDict",
     "ButtonPrimary",
     "ButtonPrimaryDict",
@@ -427,8 +522,8 @@ __all__ = [
     "Category",
     "CategoryDict",
     "ChangeTracking",
-    "ChangeTracking1",
-    "ChangeTracking1Dict",
+    "ChangeTrackingData",
+    "ChangeTrackingDataDict",
     "ChangeTrackingDict",
     "Click",
     "ClickDict",
@@ -440,61 +535,61 @@ __all__ = [
     "CoverageDict",
     "Crawl",
     "Crawl402Error",
-    "Crawl402Error1",
-    "Crawl402Error1Dict",
     "Crawl402ErrorDict",
+    "Crawl402ErrorModel",
+    "Crawl402ErrorModelDict",
     "Crawl404Error",
-    "Crawl404Error1",
-    "Crawl404Error1Dict",
+    "Crawl404ErrorCancelCrawl",
+    "Crawl404ErrorCancelCrawlDict",
     "Crawl404ErrorDict",
     "Crawl429Error",
-    "Crawl429Error1",
-    "Crawl429Error1Dict",
     "Crawl429ErrorDict",
+    "Crawl429ErrorModel",
+    "Crawl429ErrorModelDict",
     "Crawl500Error",
-    "Crawl500Error1",
-    "Crawl500Error1Dict",
     "Crawl500ErrorDict",
+    "Crawl500ErrorModel",
+    "Crawl500ErrorModelDict",
     "CrawlActive402Error",
-    "CrawlActive402Error1",
-    "CrawlActive402Error1Dict",
     "CrawlActive402ErrorDict",
+    "CrawlActive402ErrorGetActiveCrawls",
+    "CrawlActive402ErrorGetActiveCrawlsDict",
     "CrawlActive429Error",
-    "CrawlActive429Error1",
-    "CrawlActive429Error1Dict",
     "CrawlActive429ErrorDict",
+    "CrawlActive429ErrorGetActiveCrawls",
+    "CrawlActive429ErrorGetActiveCrawlsDict",
     "CrawlActive500Error",
-    "CrawlActive500Error1",
-    "CrawlActive500Error1Dict",
     "CrawlActive500ErrorDict",
+    "CrawlActive500ErrorGetActiveCrawls",
+    "CrawlActive500ErrorGetActiveCrawlsDict",
     "CrawlActiveResponse",
     "CrawlActiveResponseDict",
     "CrawlDict",
     "CrawlErrors402Error",
-    "CrawlErrors402Error1",
-    "CrawlErrors402Error1Dict",
     "CrawlErrors402ErrorDict",
+    "CrawlErrors402ErrorGetCrawlErrors",
+    "CrawlErrors402ErrorGetCrawlErrorsDict",
     "CrawlErrors429Error",
-    "CrawlErrors429Error1",
-    "CrawlErrors429Error1Dict",
     "CrawlErrors429ErrorDict",
+    "CrawlErrors429ErrorGetCrawlErrors",
+    "CrawlErrors429ErrorGetCrawlErrorsDict",
     "CrawlErrors500Error",
-    "CrawlErrors500Error1",
-    "CrawlErrors500Error1Dict",
     "CrawlErrors500ErrorDict",
+    "CrawlErrors500ErrorGetCrawlErrors",
+    "CrawlErrors500ErrorGetCrawlErrorsDict",
     "CrawlErrorsResponseObj",
     "CrawlErrorsResponseObjDict",
     "CrawlParamsPreview400Error",
-    "CrawlParamsPreview400Error1",
-    "CrawlParamsPreview400Error1Dict",
+    "CrawlParamsPreview400ErrorCrawlParamsPreview",
+    "CrawlParamsPreview400ErrorCrawlParamsPreviewDict",
     "CrawlParamsPreview400ErrorDict",
     "CrawlParamsPreview401Error",
-    "CrawlParamsPreview401Error1",
-    "CrawlParamsPreview401Error1Dict",
+    "CrawlParamsPreview401ErrorCrawlParamsPreview",
+    "CrawlParamsPreview401ErrorCrawlParamsPreviewDict",
     "CrawlParamsPreview401ErrorDict",
     "CrawlParamsPreview500Error",
-    "CrawlParamsPreview500Error1",
-    "CrawlParamsPreview500Error1Dict",
+    "CrawlParamsPreview500ErrorCrawlParamsPreview",
+    "CrawlParamsPreview500ErrorCrawlParamsPreviewDict",
     "CrawlParamsPreview500ErrorDict",
     "CrawlParamsPreviewRequest",
     "CrawlParamsPreviewRequestDict",
@@ -503,31 +598,31 @@ __all__ = [
     "CrawlRequest",
     "CrawlRequestDict",
     "CrawlResponse",
-    "CrawlResponse1",
-    "CrawlResponse1Dict",
+    "CrawlResponseCancelCrawl",
+    "CrawlResponseCancelCrawlDict",
     "CrawlResponseDict",
     "CrawlStatusResponseObj",
     "CrawlStatusResponseObjDict",
     "CrawlTarget",
     "CrawlTargetDict",
     "Data",
-    "Data1",
-    "Data1Dict",
-    "Data2",
-    "Data2Dict",
-    "Data4",
-    "Data4Dict",
-    "Data5",
-    "Data5Dict",
-    "Data6",
-    "Data6Dict",
-    "Data7",
-    "Data7Dict",
-    "Data8",
-    "Data8Dict",
-    "Data9",
-    "Data9Dict",
+    "DataCrawlParamsPreviewResponse",
+    "DataCrawlParamsPreviewResponseDict",
     "DataDict",
+    "DataScrapeResponse",
+    "DataScrapeResponseDict",
+    "DataSearchResponse",
+    "DataSearchResponseDict",
+    "DataTeamActivityResponse",
+    "DataTeamActivityResponseDict",
+    "DataTeamCreditUsageResponse",
+    "DataTeamCreditUsageResponseDict",
+    "DataTeamThreatProtectionResponse",
+    "DataTeamThreatProtectionResponseDict",
+    "DataTeamTokenUsageResponse",
+    "DataTeamTokenUsageResponseDict",
+    "DataWithMarkdown",
+    "DataWithMarkdownDict",
     "Description",
     "DescriptionDict",
     "DeveloperSearchResponse",
@@ -547,13 +642,13 @@ __all__ = [
     "ExecuteJavaScript",
     "ExecuteJavaScriptDict",
     "Extract400Error",
-    "Extract400Error1",
-    "Extract400Error1Dict",
     "Extract400ErrorDict",
+    "Extract400ErrorExtractData",
+    "Extract400ErrorExtractDataDict",
     "Extract500Error",
-    "Extract500Error1",
-    "Extract500Error1Dict",
     "Extract500ErrorDict",
+    "Extract500ErrorExtractData",
+    "Extract500ErrorExtractDataDict",
     "ExtractRequest",
     "ExtractRequestDict",
     "ExtractResponse",
@@ -574,10 +669,8 @@ __all__ = [
     "FontSizesDict",
     "FontWeights",
     "FontWeightsDict",
-    "Format1",
-    "Format1Dict",
-    "Formats",
-    "FormatsDict",
+    "FormatScrapeOptions",
+    "FormatScrapeOptionsDict",
     "GeneratePdf",
     "GeneratePdfDict",
     "GitHub",
@@ -589,23 +682,23 @@ __all__ = [
     "Identifiers",
     "IdentifiersDict",
     "Images",
-    "Images2",
-    "Images2Dict",
-    "Images3",
-    "Images3Dict",
-    "Images4",
-    "Images4Dict",
-    "Images6",
-    "Images6Dict",
+    "ImagesBranding",
+    "ImagesBrandingDict",
+    "ImagesData",
+    "ImagesDataDict",
     "ImagesDict",
+    "ImagesItem",
+    "ImagesItemDict",
+    "ImagesVariant",
+    "ImagesVariantDict",
     "Interact402Error",
-    "Interact402Error1",
-    "Interact402Error1Dict",
     "Interact402ErrorDict",
+    "Interact402ErrorModel",
+    "Interact402ErrorModelDict",
     "InteractExecute402Error",
-    "InteractExecute402Error1",
-    "InteractExecute402Error1Dict",
     "InteractExecute402ErrorDict",
+    "InteractExecute402ErrorExecuteBrowserCode",
+    "InteractExecute402ErrorExecuteBrowserCodeDict",
     "InteractExecuteRequest",
     "InteractExecuteRequestDict",
     "InteractExecuteResponse",
@@ -613,11 +706,11 @@ __all__ = [
     "InteractRequest",
     "InteractRequestDict",
     "InteractResponse",
-    "InteractResponse1",
-    "InteractResponse1Dict",
-    "InteractResponse2",
-    "InteractResponse2Dict",
+    "InteractResponseDeleteBrowserSession",
+    "InteractResponseDeleteBrowserSessionDict",
     "InteractResponseDict",
+    "InteractResponseListBrowserSessions",
+    "InteractResponseListBrowserSessionsDict",
     "Item",
     "ItemDict",
     "JavascriptReturn",
@@ -626,28 +719,28 @@ __all__ = [
     "JsonDict",
     "Keywords",
     "KeywordsDict",
-    "Language1",
-    "Language1Dict",
+    "LanguageMetadata",
+    "LanguageMetadataDict",
     "LineHeights",
     "LineHeightsDict",
     "Links",
-    "Links2",
-    "Links2Dict",
     "LinksDict",
+    "LinksMapResponse",
+    "LinksMapResponseDict",
     "Location",
     "LocationDict",
     "Map402Error",
-    "Map402Error1",
-    "Map402Error1Dict",
     "Map402ErrorDict",
+    "Map402ErrorMapUrls",
+    "Map402ErrorMapUrlsDict",
     "Map429Error",
-    "Map429Error1",
-    "Map429Error1Dict",
     "Map429ErrorDict",
+    "Map429ErrorMapUrls",
+    "Map429ErrorMapUrlsDict",
     "Map500Error",
-    "Map500Error1",
-    "Map500Error1Dict",
     "Map500ErrorDict",
+    "Map500ErrorMapUrls",
+    "Map500ErrorMapUrlsDict",
     "MapRequest",
     "MapRequestDict",
     "MapResponse",
@@ -657,17 +750,17 @@ __all__ = [
     "MeaningfulChange",
     "MeaningfulChangeDict",
     "Menu",
-    "Menu1",
-    "Menu1Dict",
+    "MenuData",
+    "MenuDataDict",
     "MenuDict",
     "Merchant",
     "MerchantDict",
     "Metadata",
-    "Metadata1",
-    "Metadata1Dict",
-    "Metadata3",
-    "Metadata3Dict",
+    "MetadataData",
+    "MetadataDataDict",
     "MetadataDict",
+    "MetadataWithoutLanguage",
+    "MetadataWithoutLanguageDict",
     "MissingContent",
     "MissingContentDict",
     "Monitor",
@@ -703,69 +796,67 @@ __all__ = [
     "MonitorWebhook",
     "MonitorWebhookDict",
     "News",
-    "News1",
-    "News1Dict",
+    "NewsData",
+    "NewsDataDict",
     "NewsDict",
     "Options",
     "OptionsDict",
     "OriginalPrice",
     "OriginalPriceDict",
     "Parse400Error",
-    "Parse400Error1",
-    "Parse400Error1Dict",
     "Parse400ErrorDict",
+    "Parse400ErrorParseFile",
+    "Parse400ErrorParseFileDict",
     "Parse402Error",
-    "Parse402Error1",
-    "Parse402Error1Dict",
     "Parse402ErrorDict",
+    "Parse402ErrorParseFile",
+    "Parse402ErrorParseFileDict",
     "Parse429Error",
-    "Parse429Error1",
-    "Parse429Error1Dict",
     "Parse429ErrorDict",
+    "Parse429ErrorParseFile",
+    "Parse429ErrorParseFileDict",
     "Parse500Error",
-    "Parse500Error1",
-    "Parse500Error1Dict",
     "Parse500ErrorDict",
+    "Parse500ErrorParseFile",
+    "Parse500ErrorParseFileDict",
     "ParseFormat",
     "ParseFormatDict",
-    "ParseFormats",
-    "ParseFormatsDict",
     "ParseOptions",
     "ParseOptionsDict",
     "Parser",
-    "Parser1",
-    "Parser1Dict",
     "ParserDict",
+    "ParserParseOptions",
+    "ParserParseOptionsDict",
     "Passage",
     "PassageDict",
     "Pdf",
     "PdfDict",
     "Period",
-    "Period1",
-    "Period1Dict",
     "PeriodDict",
+    "PeriodTeamTokenUsageHistoricalResponse",
+    "PeriodTeamTokenUsageHistoricalResponseDict",
     "PressAKey",
     "PressAKeyDict",
     "Price",
-    "Price1",
-    "Price1Dict",
     "PriceDict",
+    "PriceItem",
+    "PriceItemDict",
     "Product",
-    "Product1",
-    "Product1Dict",
+    "ProductData",
+    "ProductDataDict",
     "ProductDict",
     "Profile",
-    "Profile1",
-    "Profile1Dict",
     "ProfileDict",
+    "ProfileInteractRequest",
+    "ProfileInteractRequestDict",
     "Question",
     "QuestionDict",
     "RawHtml",
     "RawHtmlDict",
     "RedactPii",
     "RedactPiiDict",
-    "RedactPiioptions",
-    "RedactPiioptionsDict",
+    "RedactPiiOptions",
+    "RedactPiiOptionsDict",
     "Repo",
     "RepoDict",
     "Research",
@@ -791,65 +882,65 @@ __all__ = [
     "Schedule",
     "ScheduleDict",
     "Scrape",
-    "Scrape1",
-    "Scrape1Dict",
     "Scrape402Error",
-    "Scrape402Error1",
-    "Scrape402Error1Dict",
-    "Scrape402Error2",
-    "Scrape402Error21",
-    "Scrape402Error21Dict",
-    "Scrape402Error2Dict",
     "Scrape402ErrorDict",
+    "Scrape402ErrorGetScrapeStatus",
+    "Scrape402ErrorGetScrapeStatusDict",
+    "Scrape402ErrorGetScrapeStatusModel",
+    "Scrape402ErrorGetScrapeStatusModelDict",
+    "Scrape402ErrorScrapeAndExtractFromUrl",
+    "Scrape402ErrorScrapeAndExtractFromUrlDict",
     "Scrape429Error",
-    "Scrape429Error1",
-    "Scrape429Error1Dict",
-    "Scrape429Error2",
-    "Scrape429Error21",
-    "Scrape429Error21Dict",
-    "Scrape429Error2Dict",
     "Scrape429ErrorDict",
+    "Scrape429ErrorGetScrapeStatus",
+    "Scrape429ErrorGetScrapeStatusDict",
+    "Scrape429ErrorGetScrapeStatusModel",
+    "Scrape429ErrorGetScrapeStatusModelDict",
+    "Scrape429ErrorScrapeAndExtractFromUrl",
+    "Scrape429ErrorScrapeAndExtractFromUrlDict",
     "Scrape500Error",
-    "Scrape500Error1",
-    "Scrape500Error1Dict",
-    "Scrape500Error2",
-    "Scrape500Error21",
-    "Scrape500Error21Dict",
-    "Scrape500Error2Dict",
     "Scrape500ErrorDict",
+    "Scrape500ErrorGetScrapeStatus",
+    "Scrape500ErrorGetScrapeStatusDict",
+    "Scrape500ErrorGetScrapeStatusModel",
+    "Scrape500ErrorGetScrapeStatusModelDict",
+    "Scrape500ErrorScrapeAndExtractFromUrl",
+    "Scrape500ErrorScrapeAndExtractFromUrlDict",
+    "ScrapeActions",
+    "ScrapeActionsDict",
     "ScrapeDict",
     "ScrapeInteract400Error",
-    "ScrapeInteract400Error1",
-    "ScrapeInteract400Error1Dict",
     "ScrapeInteract400ErrorDict",
+    "ScrapeInteract400ErrorInteractWithScrapeBrowserSession",
+    "ScrapeInteract400ErrorInteractWithScrapeBrowserSessionDict",
     "ScrapeInteract402Error",
-    "ScrapeInteract402Error1",
-    "ScrapeInteract402Error1Dict",
     "ScrapeInteract402ErrorDict",
+    "ScrapeInteract402ErrorInteractWithScrapeBrowserSession",
+    "ScrapeInteract402ErrorInteractWithScrapeBrowserSessionDict",
     "ScrapeInteract403Error",
-    "ScrapeInteract403Error1",
-    "ScrapeInteract403Error1Dict",
     "ScrapeInteract403ErrorDict",
+    "ScrapeInteract403ErrorModel",
+    "ScrapeInteract403ErrorModelDict",
     "ScrapeInteract404Error",
-    "ScrapeInteract404Error1",
-    "ScrapeInteract404Error1Dict",
     "ScrapeInteract404ErrorDict",
+    "ScrapeInteract404ErrorModel",
+    "ScrapeInteract404ErrorModelDict",
     "ScrapeInteract409Error",
-    "ScrapeInteract409Error1",
-    "ScrapeInteract409Error1Dict",
     "ScrapeInteract409ErrorDict",
+    "ScrapeInteract409ErrorInteractWithScrapeBrowserSession",
+    "ScrapeInteract409ErrorInteractWithScrapeBrowserSessionDict",
     "ScrapeInteract410Error",
-    "ScrapeInteract410Error1",
-    "ScrapeInteract410Error1Dict",
     "ScrapeInteract410ErrorDict",
+    "ScrapeInteract410ErrorInteractWithScrapeBrowserSession",
+    "ScrapeInteract410ErrorInteractWithScrapeBrowserSessionDict",
     "ScrapeInteract429Error",
-    "ScrapeInteract429Error1",
-    "ScrapeInteract429Error1Dict",
     "ScrapeInteract429ErrorDict",
+    "ScrapeInteract429ErrorInteractWithScrapeBrowserSession",
+    "ScrapeInteract429ErrorInteractWithScrapeBrowserSessionDict",
     "ScrapeInteract502Error",
-    "ScrapeInteract502Error1",
-    "ScrapeInteract502Error1Dict",
     "ScrapeInteract502ErrorDict",
+    "ScrapeInteract502ErrorInteractWithScrapeBrowserSession",
+    "ScrapeInteract502ErrorInteractWithScrapeBrowserSessionDict",
     "ScrapeInteractRequest",
     "ScrapeInteractRequestDict",
     "ScrapeInteractResponse",
@@ -863,19 +954,19 @@ __all__ = [
     "ScrapeTarget",
     "ScrapeTargetDict",
     "Screenshot",
-    "Screenshot1",
-    "Screenshot1Dict",
     "ScreenshotDict",
+    "ScreenshotScrapeOptions",
+    "ScreenshotScrapeOptionsDict",
     "Scroll",
     "ScrollDict",
     "Search408Error",
-    "Search408Error1",
-    "Search408Error1Dict",
     "Search408ErrorDict",
+    "Search408ErrorSearchAndScrape",
+    "Search408ErrorSearchAndScrapeDict",
     "Search500Error",
-    "Search500Error1",
-    "Search500Error1Dict",
     "Search500ErrorDict",
+    "Search500ErrorSearchAndScrape",
+    "Search500ErrorSearchAndScrapeDict",
     "SearchDeveloperRequest",
     "SearchDeveloperRequestDict",
     "SearchFeedbackRequest",
@@ -895,9 +986,9 @@ __all__ = [
     "Snapshot",
     "SnapshotDict",
     "Source",
-    "Source1",
-    "Source1Dict",
     "SourceDict",
+    "SourceSearchRequest",
+    "SourceSearchRequestDict",
     "Spacing",
     "SpacingDict",
     "SuccessResponse",
@@ -919,17 +1010,17 @@ __all__ = [
     "TeamActivityResponse",
     "TeamActivityResponseDict",
     "TeamCreditUsage404Error",
-    "TeamCreditUsage404Error1",
-    "TeamCreditUsage404Error1Dict",
     "TeamCreditUsage404ErrorDict",
+    "TeamCreditUsage404ErrorGetCreditUsage",
+    "TeamCreditUsage404ErrorGetCreditUsageDict",
     "TeamCreditUsage500Error",
-    "TeamCreditUsage500Error1",
-    "TeamCreditUsage500Error1Dict",
     "TeamCreditUsage500ErrorDict",
+    "TeamCreditUsage500ErrorGetCreditUsage",
+    "TeamCreditUsage500ErrorGetCreditUsageDict",
     "TeamCreditUsageHistorical500Error",
-    "TeamCreditUsageHistorical500Error1",
-    "TeamCreditUsageHistorical500Error1Dict",
     "TeamCreditUsageHistorical500ErrorDict",
+    "TeamCreditUsageHistorical500ErrorGetHistoricalCreditUsage",
+    "TeamCreditUsageHistorical500ErrorGetHistoricalCreditUsageDict",
     "TeamCreditUsageHistoricalResponse",
     "TeamCreditUsageHistoricalResponseDict",
     "TeamCreditUsageResponse",
@@ -941,17 +1032,17 @@ __all__ = [
     "TeamThreatProtectionResponse",
     "TeamThreatProtectionResponseDict",
     "TeamTokenUsage404Error",
-    "TeamTokenUsage404Error1",
-    "TeamTokenUsage404Error1Dict",
     "TeamTokenUsage404ErrorDict",
+    "TeamTokenUsage404ErrorGetTokenUsage",
+    "TeamTokenUsage404ErrorGetTokenUsageDict",
     "TeamTokenUsage500Error",
-    "TeamTokenUsage500Error1",
-    "TeamTokenUsage500Error1Dict",
     "TeamTokenUsage500ErrorDict",
+    "TeamTokenUsage500ErrorGetTokenUsage",
+    "TeamTokenUsage500ErrorGetTokenUsageDict",
     "TeamTokenUsageHistorical500Error",
-    "TeamTokenUsageHistorical500Error1",
-    "TeamTokenUsageHistorical500Error1Dict",
     "TeamTokenUsageHistorical500ErrorDict",
+    "TeamTokenUsageHistorical500ErrorGetHistoricalTokenUsage",
+    "TeamTokenUsageHistorical500ErrorGetHistoricalTokenUsageDict",
     "TeamTokenUsageHistoricalResponse",
     "TeamTokenUsageHistoricalResponseDict",
     "TeamTokenUsageResponse",
@@ -981,12 +1072,12 @@ __all__ = [
     "WaitForElement",
     "WaitForElementDict",
     "Web",
-    "Web1",
-    "Web1Dict",
+    "WebData",
+    "WebDataDict",
     "WebDict",
     "Webhook",
-    "Webhook1",
-    "Webhook1Dict",
+    "WebhookCrawlRequest",
+    "WebhookCrawlRequestDict",
     "WebhookDict",
     "WriteText",
     "WriteTextDict",

@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -77,7 +78,7 @@ class AsyncThreatProtection:
         self._with_raw_response = AsyncThreatProtectionWithRawResponse(client, server, auth)
 
     async def get_threat_protection(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> TeamThreatProtectionResponse:
         """Send a ``GET`` request.
 
@@ -97,7 +98,7 @@ class AsyncThreatProtection:
         self,
         body: TeamThreatProtectionRequest | TeamThreatProtectionRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> TeamThreatProtectionResponse:
         """Full-document update. Unspecified fields reset to defaults. Enterprise feature, team admins only.
 
@@ -169,7 +170,7 @@ class ThreatProtectionWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
 
 class AsyncThreatProtectionWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def get_threat_protection(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[TeamThreatProtectionResponse, GetThreatProtectionErrorBody]:
         """Send a ``GET`` request.
 
@@ -192,7 +193,7 @@ class AsyncThreatProtectionWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         self,
         body: TeamThreatProtectionRequest | TeamThreatProtectionRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[TeamThreatProtectionResponse, UpdateThreatProtectionErrorBody]:
         """Full-document update. Unspecified fields reset to defaults. Enterprise feature, team admins only.
 

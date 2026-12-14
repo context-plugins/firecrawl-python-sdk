@@ -3,14 +3,14 @@ from __future__ import annotations
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .data9 import Data9, Data9Dict
+from .data_team_threat_protection_response import DataTeamThreatProtectionResponse, DataTeamThreatProtectionResponseDict
 
 
 class TeamThreatProtectionResponse(SdkBaseModel):
     success: Optional[bool] = UNSET
-    data: Optional[Data9] = UNSET
+    data: Optional[DataTeamThreatProtectionResponse] = UNSET
 
 
 class TeamThreatProtectionResponseDict(TypedDict):
     success: NotRequired[bool]
-    data: NotRequired[Data9Dict]
+    data: NotRequired[DataTeamThreatProtectionResponseDict]

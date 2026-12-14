@@ -4,7 +4,7 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
 from .availability import Availability, AvailabilityDict
-from .images3 import Images3, Images3Dict
+from .images_variant import ImagesVariant, ImagesVariantDict
 from .price import Price, PriceDict
 from .sale import Sale, SaleDict
 
@@ -31,7 +31,7 @@ class Variant(SdkBaseModel):
     availability: Availability
     """The availability of the variant. Always present on a variant."""
 
-    images: Optional[list[Images3]] = UNSET
+    images: Optional[list[ImagesVariant]] = UNSET
     """Variant images."""
 
 
@@ -43,4 +43,4 @@ class VariantDict(TypedDict):
     price: NotRequired[PriceDict]
     sale: NotRequired[SaleDict]
     availability: AvailabilityDict
-    images: NotRequired[list[Images3Dict]]
+    images: NotRequired[list[ImagesVariantDict]]

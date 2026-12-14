@@ -4,11 +4,11 @@ from pydantic import Field
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .enums.type18 import Type18OrStr
+from .enums.type_wait_by_duration import TypeWaitByDurationOrStr
 
 
 class WaitByDuration(SdkBaseModel):
-    type_: Type18OrStr = Field(alias="type")
+    type_: TypeWaitByDurationOrStr = Field(alias="type")
     """Wait for a specified amount of milliseconds"""
 
     milliseconds: int
@@ -16,5 +16,5 @@ class WaitByDuration(SdkBaseModel):
 
 
 class WaitByDurationDict(TypedDict):
-    type_: Type18OrStr
+    type_: TypeWaitByDurationOrStr
     milliseconds: int

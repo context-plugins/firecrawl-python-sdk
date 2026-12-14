@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -77,7 +78,10 @@ class AsyncSupport:
         self._with_raw_response = AsyncSupportWithRawResponse(client, server, auth)
 
     async def ask_support_agent(
-        self, body: SupportAskRequest | SupportAskRequestDict, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        body: SupportAskRequest | SupportAskRequestDict,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SupportAskResponse:
         """Diagnose Firecrawl job, account, and API usage issues with an AI support agent.
 
@@ -98,7 +102,7 @@ class AsyncSupport:
         self,
         body: SupportDocsSearchRequest | SupportDocsSearchRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SupportDocsSearchResponse:
         """Answer Firecrawl documentation questions using the public docs corpus.
 
@@ -173,7 +177,10 @@ class SupportWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
 
 class AsyncSupportWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def ask_support_agent(
-        self, body: SupportAskRequest | SupportAskRequestDict, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        body: SupportAskRequest | SupportAskRequestDict,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SupportAskResponse, AskSupportAgentErrorBody]:
         """Diagnose Firecrawl job, account, and API usage issues with an AI support agent.
 
@@ -199,7 +206,7 @@ class AsyncSupportWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         self,
         body: SupportDocsSearchRequest | SupportDocsSearchRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SupportDocsSearchResponse, SearchSupportDocsErrorBody]:
         """Answer Firecrawl documentation questions using the public docs corpus.
 

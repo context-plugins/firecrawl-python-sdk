@@ -4,12 +4,12 @@ from pydantic import Field
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .enums.type11 import Type11OrStr
+from .enums.type_product import TypeProductOrStr
 
 
 class Product(SdkBaseModel):
-    type_: Type11OrStr = Field(alias="type")
+    type_: TypeProductOrStr = Field(alias="type")
 
 
 class ProductDict(TypedDict):
-    type_: Type11OrStr
+    type_: TypeProductOrStr

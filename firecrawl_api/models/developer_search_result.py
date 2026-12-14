@@ -4,7 +4,7 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .enums.type39 import Type39OrStr
+from .enums.type_developer_search_result import TypeDeveloperSearchResultOrStr
 from .passage import Passage, PassageDict
 
 
@@ -12,7 +12,7 @@ class DeveloperSearchResult(SdkBaseModel):
     id: Optional[str] = UNSET
     """Stable result id, such as ``issue:owner/repo#123``."""
 
-    type_: Optional[Type39OrStr] = Field(default=UNSET, alias="type")
+    type_: Optional[TypeDeveloperSearchResultOrStr] = Field(default=UNSET, alias="type")
     """Result kind."""
 
     url: Optional[str] = UNSET
@@ -25,7 +25,7 @@ class DeveloperSearchResult(SdkBaseModel):
 
 class DeveloperSearchResultDict(TypedDict):
     id: NotRequired[str]
-    type_: NotRequired[Type39OrStr]
+    type_: NotRequired[TypeDeveloperSearchResultOrStr]
     url: NotRequired[str]
     title: NotRequired[str]
     passages: NotRequired[list[PassageDict]]

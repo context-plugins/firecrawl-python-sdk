@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -88,7 +89,7 @@ class AsyncFeedback:
         self,
         body: EndpointFeedbackRequest | EndpointFeedbackRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> FeedbackResponse:
         """Send a ``POST`` request.
 
@@ -110,7 +111,7 @@ class AsyncFeedback:
         job_id: UUID,
         body: SearchFeedbackRequest | SearchFeedbackRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> FeedbackResponse:
         """Send a ``POST`` request.
 
@@ -198,7 +199,7 @@ class AsyncFeedbackWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         self,
         body: EndpointFeedbackRequest | EndpointFeedbackRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[FeedbackResponse, SubmitEndpointFeedbackErrorBody]:
         """Send a ``POST`` request.
 
@@ -225,7 +226,7 @@ class AsyncFeedbackWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         job_id: UUID,
         body: SearchFeedbackRequest | SearchFeedbackRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[FeedbackResponse, SubmitSearchFeedbackErrorBody]:
         """Send a ``POST`` request.
 

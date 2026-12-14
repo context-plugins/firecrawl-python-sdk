@@ -6,7 +6,7 @@ from typing_extensions import NotRequired, TypedDict
 from ..core import UNSET, Optional, SdkBaseModel
 from .enums.sitemap import Sitemap, SitemapOrStr
 from .scrape_options import ScrapeOptions, ScrapeOptionsDict
-from .webhook1 import Webhook1, Webhook1Dict
+from .webhook_crawl_request import WebhookCrawlRequest, WebhookCrawlRequestDict
 
 
 class CrawlRequest(SdkBaseModel):
@@ -84,7 +84,7 @@ class CrawlRequest(SdkBaseModel):
     """Maximum number of concurrent scrapes. This parameter allows you to set a concurrency limit for this crawl. If not
     specified, the crawl adheres to your team's concurrency limit."""
 
-    webhook: Optional[Webhook1] = UNSET
+    webhook: Optional[WebhookCrawlRequest] = UNSET
     """A webhook specification object."""
 
     scrape_options: Optional[ScrapeOptions] = Field(default=UNSET, alias="scrapeOptions")
@@ -110,6 +110,6 @@ class CrawlRequestDict(TypedDict):
     robots_user_agent: NotRequired[str]
     delay: NotRequired[float]
     max_concurrency: NotRequired[int]
-    webhook: NotRequired[Webhook1Dict]
+    webhook: NotRequired[WebhookCrawlRequestDict]
     scrape_options: NotRequired[ScrapeOptionsDict]
     zero_data_retention: NotRequired[bool]

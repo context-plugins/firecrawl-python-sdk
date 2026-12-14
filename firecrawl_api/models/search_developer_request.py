@@ -3,14 +3,14 @@ from __future__ import annotations
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .enums.skills1 import Skills1OrStr
-from .enums.types1 import Types1OrStr
+from .enums.skills_search_developer_request import SkillsSearchDeveloperRequestOrStr
+from .enums.types_doc import TypesDocOrStr
 
 
 class SearchDeveloperRequest(SdkBaseModel):
     query: str
     k: int = 10
-    types: Optional[list[Types1OrStr]] = UNSET
+    types: Optional[list[TypesDocOrStr]] = UNSET
     repos: Optional[list[str]] = UNSET
     """Repository slugs to scope the repository half of the index to. Applies to the ``issue``, ``pull_request``, and
     ``readme`` types only. Sent together with ``sources``, the two halves are combined rather than intersected. Returns
@@ -22,7 +22,7 @@ class SearchDeveloperRequest(SdkBaseModel):
     fixed enum: ids reflect the documentation sites in the index and the set grows over time. Returns 400 with ``sources
     cannot match any requested type; add doc or drop sources`` when ``doc`` is not in ``types``."""
 
-    skills: Optional[Skills1OrStr] = UNSET
+    skills: Optional[SkillsSearchDeveloperRequestOrStr] = UNSET
     """Set to ``only`` to limit the search to indexed agent-skill files."""
 
     passages: int = 1
@@ -59,10 +59,10 @@ class SearchDeveloperRequest(SdkBaseModel):
 class SearchDeveloperRequestDict(TypedDict):
     query: str
     k: NotRequired[int]
-    types: NotRequired[list[Types1OrStr]]
+    types: NotRequired[list[TypesDocOrStr]]
     repos: NotRequired[list[str]]
     sources: NotRequired[list[str]]
-    skills: NotRequired[Skills1OrStr]
+    skills: NotRequired[SkillsSearchDeveloperRequestOrStr]
     passages: NotRequired[int]
     language: NotRequired[str]
     topic: NotRequired[str]

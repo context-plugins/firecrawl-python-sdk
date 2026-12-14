@@ -18,7 +18,7 @@ class AgentRequest(SdkBaseModel):
     prompt: str
     """The prompt describing what data to extract"""
 
-    schema_value: Optional[Any] = Field(default=UNSET, alias="schema")
+    schema_value: Optional[dict[str, Any]] = Field(default=UNSET, alias="schema")
     """Optional JSON schema to structure the extracted data"""
 
     max_credits: Optional[float] = Field(default=UNSET, alias="maxCredits")
@@ -47,7 +47,7 @@ class AgentRequest(SdkBaseModel):
 class AgentRequestDict(TypedDict):
     urls: NotRequired[list[str]]
     prompt: str
-    schema_value: NotRequired[Any]
+    schema_value: NotRequired[dict[str, Any]]
     max_credits: NotRequired[float]
     strict_constrain_to_urls: NotRequired[bool]
     model: NotRequired[ModelOrStr]

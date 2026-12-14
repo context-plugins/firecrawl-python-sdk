@@ -4,12 +4,15 @@ from dataclasses import dataclass
 from typing import Final, TypeAlias
 
 from ..core import ErrorMapper, RawError, decode_json
-from ..models.crawl_params_preview400_error1 import CrawlParamsPreview400Error1
-from ..models.crawl_params_preview401_error1 import CrawlParamsPreview401Error1
-from ..models.crawl_params_preview500_error1 import CrawlParamsPreview500Error1
+from ..models.crawl_params_preview400_error_crawl_params_preview import CrawlParamsPreview400ErrorCrawlParamsPreview
+from ..models.crawl_params_preview401_error_crawl_params_preview import CrawlParamsPreview401ErrorCrawlParamsPreview
+from ..models.crawl_params_preview500_error_crawl_params_preview import CrawlParamsPreview500ErrorCrawlParamsPreview
 
 CrawlParamsPreviewErrorBody: TypeAlias = (
-    CrawlParamsPreview400Error1 | CrawlParamsPreview401Error1 | CrawlParamsPreview500Error1 | RawError
+    CrawlParamsPreview400ErrorCrawlParamsPreview
+    | CrawlParamsPreview401ErrorCrawlParamsPreview
+    | CrawlParamsPreview500ErrorCrawlParamsPreview
+    | RawError
 )
 
 
@@ -18,11 +21,11 @@ class _CrawlParamsPreviewError:
     def map(self, status_code: int, content: bytes) -> CrawlParamsPreviewErrorBody:
         match status_code:
             case 400:
-                return decode_json[CrawlParamsPreview400Error1](content)
+                return decode_json[CrawlParamsPreview400ErrorCrawlParamsPreview](content)
             case 401:
-                return decode_json[CrawlParamsPreview401Error1](content)
+                return decode_json[CrawlParamsPreview401ErrorCrawlParamsPreview](content)
             case 500:
-                return decode_json[CrawlParamsPreview500Error1](content)
+                return decode_json[CrawlParamsPreview500ErrorCrawlParamsPreview](content)
             case _:
                 return RawError(status_code, content)
 

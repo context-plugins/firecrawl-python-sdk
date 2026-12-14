@@ -5,7 +5,7 @@ from typing import Any
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .enums.event1 import Event1OrStr
+from .enums.event_webhook import EventWebhookOrStr
 
 
 class Webhook(SdkBaseModel):
@@ -19,15 +19,15 @@ class Webhook(SdkBaseModel):
     headers: Optional[dict[str, str]] = UNSET
     """Headers to send to the webhook URL."""
 
-    metadata: Optional[Any] = UNSET
+    metadata: Optional[dict[str, Any]] = UNSET
     """Custom metadata that will be included in all webhook payloads for this crawl"""
 
-    events: Optional[list[Event1OrStr]] = UNSET
+    events: Optional[list[EventWebhookOrStr]] = UNSET
     """Type of events that should be sent to the webhook URL. (default: all)"""
 
 
 class WebhookDict(TypedDict):
     url: str
     headers: NotRequired[dict[str, str]]
-    metadata: NotRequired[Any]
-    events: NotRequired[list[Event1OrStr]]
+    metadata: NotRequired[dict[str, Any]]
+    events: NotRequired[list[EventWebhookOrStr]]

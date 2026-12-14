@@ -4,9 +4,9 @@ from dataclasses import dataclass
 from typing import Final, TypeAlias
 
 from ..core import ErrorMapper, RawError, decode_json
-from ..models.interact_execute402_error1 import InteractExecute402Error1
+from ..models.interact_execute402_error_execute_browser_code import InteractExecute402ErrorExecuteBrowserCode
 
-ExecuteBrowserCodeErrorBody: TypeAlias = InteractExecute402Error1 | RawError
+ExecuteBrowserCodeErrorBody: TypeAlias = InteractExecute402ErrorExecuteBrowserCode | RawError
 
 
 @dataclass(frozen=True, slots=True)
@@ -14,7 +14,7 @@ class _ExecuteBrowserCodeError:
     def map(self, status_code: int, content: bytes) -> ExecuteBrowserCodeErrorBody:
         match status_code:
             case 402:
-                return decode_json[InteractExecute402Error1](content)
+                return decode_json[InteractExecute402ErrorExecuteBrowserCode](content)
             case _:
                 return RawError(status_code, content)
 

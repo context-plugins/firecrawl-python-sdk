@@ -7,7 +7,7 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
-from .enums.status2 import Status2OrStr
+from .enums.status_queued import StatusQueuedOrStr
 from .enums.trigger import TriggerOrStr
 from .monitor_summary import MonitorSummary, MonitorSummaryDict
 
@@ -15,7 +15,7 @@ from .monitor_summary import MonitorSummary, MonitorSummaryDict
 class MonitorCheck(SdkBaseModel):
     id: Optional[UUID] = UNSET
     monitor_id: Optional[UUID] = Field(default=UNSET, alias="monitorId")
-    status: Optional[Status2OrStr] = UNSET
+    status: Optional[StatusQueuedOrStr] = UNSET
     trigger: Optional[TriggerOrStr] = UNSET
     scheduled_for: OptionalNullable[RFC3339DateTime] = Field(default=UNSET, alias="scheduledFor")
     started_at: OptionalNullable[RFC3339DateTime] = Field(default=UNSET, alias="startedAt")
@@ -30,7 +30,7 @@ class MonitorCheck(SdkBaseModel):
     billing_status: Optional[str] = Field(default=UNSET, alias="billingStatus")
     summary: Optional[MonitorSummary] = UNSET
     target_results: OptionalNullable[str] = Field(default=UNSET, alias="targetResults")
-    notification_status: OptionalNullable[Any] = Field(default=UNSET, alias="notificationStatus")
+    notification_status: OptionalNullable[dict[str, Any]] = Field(default=UNSET, alias="notificationStatus")
     error: OptionalNullable[str] = UNSET
     created_at: Optional[RFC3339DateTime] = Field(default=UNSET, alias="createdAt")
     updated_at: Optional[RFC3339DateTime] = Field(default=UNSET, alias="updatedAt")
@@ -39,7 +39,7 @@ class MonitorCheck(SdkBaseModel):
 class MonitorCheckDict(TypedDict):
     id: NotRequired[UUID]
     monitor_id: NotRequired[UUID]
-    status: NotRequired[Status2OrStr]
+    status: NotRequired[StatusQueuedOrStr]
     trigger: NotRequired[TriggerOrStr]
     scheduled_for: NotRequired[RFC3339DateTime | None]
     started_at: NotRequired[RFC3339DateTime | None]
@@ -50,7 +50,7 @@ class MonitorCheckDict(TypedDict):
     billing_status: NotRequired[str]
     summary: NotRequired[MonitorSummaryDict]
     target_results: NotRequired[str | None]
-    notification_status: NotRequired[Any | None]
+    notification_status: NotRequired[dict[str, Any] | None]
     error: NotRequired[str | None]
     created_at: NotRequired[RFC3339DateTime]
     updated_at: NotRequired[RFC3339DateTime]

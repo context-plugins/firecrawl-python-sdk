@@ -4,12 +4,12 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
-from .data8 import Data8, Data8Dict
+from .data_search_response import DataSearchResponse, DataSearchResponseDict
 
 
 class SearchResponse(SdkBaseModel):
     success: Optional[bool] = UNSET
-    data: Optional[Data8] = UNSET
+    data: Optional[DataSearchResponse] = UNSET
     """The search results. The arrays available will depend on the sources you specified in the request. By default, the
     ``web`` array will be returned."""
 
@@ -25,7 +25,7 @@ class SearchResponse(SdkBaseModel):
 
 class SearchResponseDict(TypedDict):
     success: NotRequired[bool]
-    data: NotRequired[Data8Dict]
+    data: NotRequired[DataSearchResponseDict]
     warning: NotRequired[str | None]
     id: NotRequired[str]
     credits_used: NotRequired[int]

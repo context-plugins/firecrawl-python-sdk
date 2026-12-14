@@ -4,84 +4,84 @@ from .confidence import Confidence, ConfidenceOrStr
 from .direction import Direction, DirectionOrStr
 from .doc import Doc, DocOrStr
 from .endpoint import Endpoint, EndpointOrStr
-from .endpoint1 import Endpoint1, Endpoint1OrStr
-from .endpoint2 import Endpoint2, Endpoint2OrStr
+from .endpoint_data import EndpointData, EndpointDataOrStr
+from .endpoint_get_activity import EndpointGetActivity, EndpointGetActivityOrStr
 from .enterprise import Enterprise, EnterpriseOrStr
 from .event import Event, EventOrStr
-from .event1 import Event1, Event1OrStr
+from .event_webhook import EventWebhook, EventWebhookOrStr
 from .failure_policy import FailurePolicy, FailurePolicyOrStr
-from .failure_policy1 import FailurePolicy1, FailurePolicy1OrStr
+from .failure_policy_variant_jahuaq import FailurePolicyVariantJahuaq, FailurePolicyVariantJahuaqOrStr
 from .format import Format, FormatOrStr
 from .issue import Issue, IssueOrStr
 from .language import Language, LanguageOrStr
 from .mode import Mode, ModeOrStr
-from .mode1 import Mode1, Mode1OrStr
-from .mode2 import Mode2, Mode2OrStr
-from .mode3 import Mode3, Mode3OrStr
-from .mode4 import Mode4, Mode4OrStr
-from .mode5 import Mode5, Mode5OrStr
-from .mode6 import Mode6, Mode6OrStr
+from .mode_off import ModeOff, ModeOffOrStr
+from .mode_parser import ModeParser, ModeParserOrStr
+from .mode_parser_parse_options import ModeParserParseOptions, ModeParserParseOptionsOrStr
+from .mode_redact_pii_options import ModeRedactPiiOptions, ModeRedactPiiOptionsOrStr
+from .mode_research_related_papers import ModeResearchRelatedPapers, ModeResearchRelatedPapersOrStr
+from .mode_threat_protection_override import ModeThreatProtectionOverride, ModeThreatProtectionOverrideOrStr
 from .model import Model, ModelOrStr
-from .model1 import Model1, Model1OrStr
+from .model_agent_response import ModelAgentResponse, ModelAgentResponseOrStr
 from .proxy import Proxy, ProxyOrStr
-from .proxy1 import Proxy1, Proxy1OrStr
+from .proxy_parse_options import ProxyParseOptions, ProxyParseOptionsOrStr
 from .pull_request import PullRequest, PullRequestOrStr
 from .rating import Rating, RatingOrStr
 from .readme import Readme, ReadmeOrStr
-from .redact_piientity import RedactPiientity, RedactPiientityOrStr
+from .redact_pii_entity import RedactPiiEntity, RedactPiiEntityOrStr
 from .replace_style import ReplaceStyle, ReplaceStyleOrStr
 from .search_window import SearchWindow, SearchWindowOrStr
 from .sitemap import Sitemap, SitemapOrStr
-from .sitemap1 import Sitemap1, Sitemap1OrStr
-from .sitemap2 import Sitemap2, Sitemap2OrStr
+from .sitemap_data import SitemapData, SitemapDataOrStr
+from .sitemap_map_request import SitemapMapRequest, SitemapMapRequestOrStr
 from .skills import Skills, SkillsOrStr
-from .skills1 import Skills1, Skills1OrStr
+from .skills_search_developer_request import SkillsSearchDeveloperRequest, SkillsSearchDeveloperRequestOrStr
 from .status import Status, StatusOrStr
-from .status1 import Status1, Status1OrStr
-from .status2 import Status2, Status2OrStr
-from .status3 import Status3, Status3OrStr
-from .status4 import Status4, Status4OrStr
-from .status7 import Status7, Status7OrStr
-from .status9 import Status9, Status9OrStr
-from .status10 import Status10, Status10OrStr
+from .status_agent_response import StatusAgentResponse, StatusAgentResponseOrStr
+from .status_cancelled import StatusCancelled, StatusCancelledOrStr
+from .status_destroyed import StatusDestroyed, StatusDestroyedOrStr
+from .status_extract_status_response import StatusExtractStatusResponse, StatusExtractStatusResponseOrStr
+from .status_monitor import StatusMonitor, StatusMonitorOrStr
+from .status_queued import StatusQueued, StatusQueuedOrStr
+from .status_same import StatusSame, StatusSameOrStr
 from .trigger import Trigger, TriggerOrStr
 from .type import Type, TypeOrStr
-from .type1 import Type1, Type1OrStr
-from .type2 import Type2, Type2OrStr
-from .type3 import Type3, Type3OrStr
-from .type4 import Type4, Type4OrStr
-from .type5 import Type5, Type5OrStr
-from .type6 import Type6, Type6OrStr
-from .type7 import Type7, Type7OrStr
-from .type8 import Type8, Type8OrStr
-from .type9 import Type9, Type9OrStr
-from .type10 import Type10, Type10OrStr
-from .type11 import Type11, Type11OrStr
-from .type12 import Type12, Type12OrStr
-from .type13 import Type13, Type13OrStr
-from .type14 import Type14, Type14OrStr
-from .type15 import Type15, Type15OrStr
-from .type16 import Type16, Type16OrStr
-from .type17 import Type17, Type17OrStr
-from .type18 import Type18, Type18OrStr
-from .type19 import Type19, Type19OrStr
-from .type20 import Type20, Type20OrStr
-from .type21 import Type21, Type21OrStr
-from .type22 import Type22, Type22OrStr
-from .type23 import Type23, Type23OrStr
-from .type24 import Type24, Type24OrStr
-from .type25 import Type25, Type25OrStr
-from .type26 import Type26, Type26OrStr
-from .type27 import Type27, Type27OrStr
-from .type28 import Type28, Type28OrStr
-from .type29 import Type29, Type29OrStr
-from .type30 import Type30, Type30OrStr
-from .type39 import Type39, Type39OrStr
-from .type40 import Type40, Type40OrStr
-from .type42 import Type42, Type42OrStr
-from .type43 import Type43, Type43OrStr
-from .type44 import Type44, Type44OrStr
-from .types1 import Types1, Types1OrStr
+from .type_audio import TypeAudio, TypeAudioOrStr
+from .type_branding import TypeBranding, TypeBrandingOrStr
+from .type_change_tracking import TypeChangeTracking, TypeChangeTrackingOrStr
+from .type_click import TypeClick, TypeClickOrStr
+from .type_crawl_target import TypeCrawlTarget, TypeCrawlTargetOrStr
+from .type_developer_search_result import TypeDeveloperSearchResult, TypeDeveloperSearchResultOrStr
+from .type_execute_java_script import TypeExecuteJavaScript, TypeExecuteJavaScriptOrStr
+from .type_generate_pdf import TypeGeneratePdf, TypeGeneratePdfOrStr
+from .type_git_hub import TypeGitHub, TypeGitHubOrStr
+from .type_highlights import TypeHighlights, TypeHighlightsOrStr
+from .type_html import TypeHtml, TypeHtmlOrStr
+from .type_images import TypeImages, TypeImagesOrStr
+from .type_json import TypeJson, TypeJsonOrStr
+from .type_links import TypeLinks, TypeLinksOrStr
+from .type_markdown import TypeMarkdown, TypeMarkdownOrStr
+from .type_meaningful_change import TypeMeaningfulChange, TypeMeaningfulChangeOrStr
+from .type_menu import TypeMenu, TypeMenuOrStr
+from .type_news import TypeNews, TypeNewsOrStr
+from .type_pdf import TypePdf, TypePdfOrStr
+from .type_press_a_key import TypePressAKey, TypePressAKeyOrStr
+from .type_product import TypeProduct, TypeProductOrStr
+from .type_question import TypeQuestion, TypeQuestionOrStr
+from .type_raw_html import TypeRawHtml, TypeRawHtmlOrStr
+from .type_research import TypeResearch, TypeResearchOrStr
+from .type_scrape import TypeScrape, TypeScrapeOrStr
+from .type_screenshot import TypeScreenshot, TypeScreenshotOrStr
+from .type_screenshot_scrape_options import TypeScreenshotScrapeOptions, TypeScreenshotScrapeOptionsOrStr
+from .type_scroll import TypeScroll, TypeScrollOrStr
+from .type_search_target import TypeSearchTarget, TypeSearchTargetOrStr
+from .type_summary import TypeSummary, TypeSummaryOrStr
+from .type_video import TypeVideo, TypeVideoOrStr
+from .type_wait_by_duration import TypeWaitByDuration, TypeWaitByDurationOrStr
+from .type_wait_for_element import TypeWaitForElement, TypeWaitForElementOrStr
+from .type_web import TypeWeb, TypeWebOrStr
+from .type_write_text import TypeWriteText, TypeWriteTextOrStr
+from .types_doc import TypesDoc, TypesDocOrStr
 from .visibility import Visibility, VisibilityOrStr
 
 __all__ = [
@@ -96,21 +96,21 @@ __all__ = [
     "Doc",
     "DocOrStr",
     "Endpoint",
-    "Endpoint1",
-    "Endpoint1OrStr",
-    "Endpoint2",
-    "Endpoint2OrStr",
+    "EndpointData",
+    "EndpointDataOrStr",
+    "EndpointGetActivity",
+    "EndpointGetActivityOrStr",
     "EndpointOrStr",
     "Enterprise",
     "EnterpriseOrStr",
     "Event",
-    "Event1",
-    "Event1OrStr",
     "EventOrStr",
+    "EventWebhook",
+    "EventWebhookOrStr",
     "FailurePolicy",
-    "FailurePolicy1",
-    "FailurePolicy1OrStr",
     "FailurePolicyOrStr",
+    "FailurePolicyVariantJahuaq",
+    "FailurePolicyVariantJahuaqOrStr",
     "Format",
     "FormatOrStr",
     "Issue",
@@ -118,141 +118,141 @@ __all__ = [
     "Language",
     "LanguageOrStr",
     "Mode",
-    "Mode1",
-    "Mode1OrStr",
-    "Mode2",
-    "Mode2OrStr",
-    "Mode3",
-    "Mode3OrStr",
-    "Mode4",
-    "Mode4OrStr",
-    "Mode5",
-    "Mode5OrStr",
-    "Mode6",
-    "Mode6OrStr",
+    "ModeOff",
+    "ModeOffOrStr",
     "ModeOrStr",
+    "ModeParser",
+    "ModeParserOrStr",
+    "ModeParserParseOptions",
+    "ModeParserParseOptionsOrStr",
+    "ModeRedactPiiOptions",
+    "ModeRedactPiiOptionsOrStr",
+    "ModeResearchRelatedPapers",
+    "ModeResearchRelatedPapersOrStr",
+    "ModeThreatProtectionOverride",
+    "ModeThreatProtectionOverrideOrStr",
     "Model",
-    "Model1",
-    "Model1OrStr",
+    "ModelAgentResponse",
+    "ModelAgentResponseOrStr",
     "ModelOrStr",
     "Proxy",
-    "Proxy1",
-    "Proxy1OrStr",
     "ProxyOrStr",
+    "ProxyParseOptions",
+    "ProxyParseOptionsOrStr",
     "PullRequest",
     "PullRequestOrStr",
     "Rating",
     "RatingOrStr",
     "Readme",
     "ReadmeOrStr",
-    "RedactPiientity",
-    "RedactPiientityOrStr",
+    "RedactPiiEntity",
+    "RedactPiiEntityOrStr",
     "ReplaceStyle",
     "ReplaceStyleOrStr",
     "SearchWindow",
     "SearchWindowOrStr",
     "Sitemap",
-    "Sitemap1",
-    "Sitemap1OrStr",
-    "Sitemap2",
-    "Sitemap2OrStr",
+    "SitemapData",
+    "SitemapDataOrStr",
+    "SitemapMapRequest",
+    "SitemapMapRequestOrStr",
     "SitemapOrStr",
     "Skills",
-    "Skills1",
-    "Skills1OrStr",
     "SkillsOrStr",
+    "SkillsSearchDeveloperRequest",
+    "SkillsSearchDeveloperRequestOrStr",
     "Status",
-    "Status1",
-    "Status10",
-    "Status10OrStr",
-    "Status1OrStr",
-    "Status2",
-    "Status2OrStr",
-    "Status3",
-    "Status3OrStr",
-    "Status4",
-    "Status4OrStr",
-    "Status7",
-    "Status7OrStr",
-    "Status9",
-    "Status9OrStr",
+    "StatusAgentResponse",
+    "StatusAgentResponseOrStr",
+    "StatusCancelled",
+    "StatusCancelledOrStr",
+    "StatusDestroyed",
+    "StatusDestroyedOrStr",
+    "StatusExtractStatusResponse",
+    "StatusExtractStatusResponseOrStr",
+    "StatusMonitor",
+    "StatusMonitorOrStr",
     "StatusOrStr",
+    "StatusQueued",
+    "StatusQueuedOrStr",
+    "StatusSame",
+    "StatusSameOrStr",
     "Trigger",
     "TriggerOrStr",
     "Type",
-    "Type1",
-    "Type10",
-    "Type10OrStr",
-    "Type11",
-    "Type11OrStr",
-    "Type12",
-    "Type12OrStr",
-    "Type13",
-    "Type13OrStr",
-    "Type14",
-    "Type14OrStr",
-    "Type15",
-    "Type15OrStr",
-    "Type16",
-    "Type16OrStr",
-    "Type17",
-    "Type17OrStr",
-    "Type18",
-    "Type18OrStr",
-    "Type19",
-    "Type19OrStr",
-    "Type1OrStr",
-    "Type2",
-    "Type20",
-    "Type20OrStr",
-    "Type21",
-    "Type21OrStr",
-    "Type22",
-    "Type22OrStr",
-    "Type23",
-    "Type23OrStr",
-    "Type24",
-    "Type24OrStr",
-    "Type25",
-    "Type25OrStr",
-    "Type26",
-    "Type26OrStr",
-    "Type27",
-    "Type27OrStr",
-    "Type28",
-    "Type28OrStr",
-    "Type29",
-    "Type29OrStr",
-    "Type2OrStr",
-    "Type3",
-    "Type30",
-    "Type30OrStr",
-    "Type39",
-    "Type39OrStr",
-    "Type3OrStr",
-    "Type4",
-    "Type40",
-    "Type40OrStr",
-    "Type42",
-    "Type42OrStr",
-    "Type43",
-    "Type43OrStr",
-    "Type44",
-    "Type44OrStr",
-    "Type4OrStr",
-    "Type5",
-    "Type5OrStr",
-    "Type6",
-    "Type6OrStr",
-    "Type7",
-    "Type7OrStr",
-    "Type8",
-    "Type8OrStr",
-    "Type9",
-    "Type9OrStr",
+    "TypeAudio",
+    "TypeAudioOrStr",
+    "TypeBranding",
+    "TypeBrandingOrStr",
+    "TypeChangeTracking",
+    "TypeChangeTrackingOrStr",
+    "TypeClick",
+    "TypeClickOrStr",
+    "TypeCrawlTarget",
+    "TypeCrawlTargetOrStr",
+    "TypeDeveloperSearchResult",
+    "TypeDeveloperSearchResultOrStr",
+    "TypeExecuteJavaScript",
+    "TypeExecuteJavaScriptOrStr",
+    "TypeGeneratePdf",
+    "TypeGeneratePdfOrStr",
+    "TypeGitHub",
+    "TypeGitHubOrStr",
+    "TypeHighlights",
+    "TypeHighlightsOrStr",
+    "TypeHtml",
+    "TypeHtmlOrStr",
+    "TypeImages",
+    "TypeImagesOrStr",
+    "TypeJson",
+    "TypeJsonOrStr",
+    "TypeLinks",
+    "TypeLinksOrStr",
+    "TypeMarkdown",
+    "TypeMarkdownOrStr",
+    "TypeMeaningfulChange",
+    "TypeMeaningfulChangeOrStr",
+    "TypeMenu",
+    "TypeMenuOrStr",
+    "TypeNews",
+    "TypeNewsOrStr",
     "TypeOrStr",
-    "Types1",
-    "Types1OrStr",
+    "TypePdf",
+    "TypePdfOrStr",
+    "TypePressAKey",
+    "TypePressAKeyOrStr",
+    "TypeProduct",
+    "TypeProductOrStr",
+    "TypeQuestion",
+    "TypeQuestionOrStr",
+    "TypeRawHtml",
+    "TypeRawHtmlOrStr",
+    "TypeResearch",
+    "TypeResearchOrStr",
+    "TypeScrape",
+    "TypeScrapeOrStr",
+    "TypeScreenshot",
+    "TypeScreenshotOrStr",
+    "TypeScreenshotScrapeOptions",
+    "TypeScreenshotScrapeOptionsOrStr",
+    "TypeScroll",
+    "TypeScrollOrStr",
+    "TypeSearchTarget",
+    "TypeSearchTargetOrStr",
+    "TypeSummary",
+    "TypeSummaryOrStr",
+    "TypeVideo",
+    "TypeVideoOrStr",
+    "TypeWaitByDuration",
+    "TypeWaitByDurationOrStr",
+    "TypeWaitForElement",
+    "TypeWaitForElementOrStr",
+    "TypeWeb",
+    "TypeWebOrStr",
+    "TypeWriteText",
+    "TypeWriteTextOrStr",
+    "TypesDoc",
+    "TypesDocOrStr",
     "Visibility",
     "VisibilityOrStr",
 ]

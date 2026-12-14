@@ -4,10 +4,12 @@ from dataclasses import dataclass
 from typing import Final, TypeAlias
 
 from ..core import ErrorMapper, RawError, decode_json
-from ..models.scrape_interact403_error1 import ScrapeInteract403Error1
-from ..models.scrape_interact404_error1 import ScrapeInteract404Error1
+from ..models.scrape_interact403_error_model import ScrapeInteract403ErrorModel
+from ..models.scrape_interact404_error_model import ScrapeInteract404ErrorModel
 
-StopInteractiveScrapeBrowserSessionErrorBody: TypeAlias = ScrapeInteract403Error1 | ScrapeInteract404Error1 | RawError
+StopInteractiveScrapeBrowserSessionErrorBody: TypeAlias = (
+    ScrapeInteract403ErrorModel | ScrapeInteract404ErrorModel | RawError
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -15,9 +17,9 @@ class _StopInteractiveScrapeBrowserSessionError:
     def map(self, status_code: int, content: bytes) -> StopInteractiveScrapeBrowserSessionErrorBody:
         match status_code:
             case 403:
-                return decode_json[ScrapeInteract403Error1](content)
+                return decode_json[ScrapeInteract403ErrorModel](content)
             case 404:
-                return decode_json[ScrapeInteract404Error1](content)
+                return decode_json[ScrapeInteract404ErrorModel](content)
             case _:
                 return RawError(status_code, content)
 

@@ -4,11 +4,16 @@ from dataclasses import dataclass
 from typing import Final, TypeAlias
 
 from ..core import ErrorMapper, RawError, decode_json
-from ..models.scrape402_error1 import Scrape402Error1
-from ..models.scrape429_error1 import Scrape429Error1
-from ..models.scrape500_error1 import Scrape500Error1
+from ..models.scrape402_error_scrape_and_extract_from_url import Scrape402ErrorScrapeAndExtractFromUrl
+from ..models.scrape429_error_scrape_and_extract_from_url import Scrape429ErrorScrapeAndExtractFromUrl
+from ..models.scrape500_error_scrape_and_extract_from_url import Scrape500ErrorScrapeAndExtractFromUrl
 
-ScrapeAndExtractFromUrlErrorBody: TypeAlias = Scrape402Error1 | Scrape429Error1 | Scrape500Error1 | RawError
+ScrapeAndExtractFromUrlErrorBody: TypeAlias = (
+    Scrape402ErrorScrapeAndExtractFromUrl
+    | Scrape429ErrorScrapeAndExtractFromUrl
+    | Scrape500ErrorScrapeAndExtractFromUrl
+    | RawError
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -16,11 +21,11 @@ class _ScrapeAndExtractFromUrlError:
     def map(self, status_code: int, content: bytes) -> ScrapeAndExtractFromUrlErrorBody:
         match status_code:
             case 402:
-                return decode_json[Scrape402Error1](content)
+                return decode_json[Scrape402ErrorScrapeAndExtractFromUrl](content)
             case 429:
-                return decode_json[Scrape429Error1](content)
+                return decode_json[Scrape429ErrorScrapeAndExtractFromUrl](content)
             case 500:
-                return decode_json[Scrape500Error1](content)
+                return decode_json[Scrape500ErrorScrapeAndExtractFromUrl](content)
             case _:
                 return RawError(status_code, content)
 

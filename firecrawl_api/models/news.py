@@ -4,12 +4,12 @@ from pydantic import Field
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .enums.type42 import Type42OrStr
+from .enums.type_news import TypeNewsOrStr
 
 
 class News(SdkBaseModel):
-    type_: Type42OrStr = Field(alias="type")
+    type_: TypeNewsOrStr = Field(alias="type")
 
 
 class NewsDict(TypedDict):
-    type_: Type42OrStr
+    type_: TypeNewsOrStr

@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     Date,
     RawClient,
     RequestOptionsOrDict,
@@ -16,7 +17,7 @@ from ..core import (
 from ..errors.research_get_paper_error import ResearchGetPaperErrorBody, research_get_paper_error_mapper
 from ..errors.research_related_papers_error import ResearchRelatedPapersErrorBody, research_related_papers_error_mapper
 from ..errors.research_search_papers_error import ResearchSearchPapersErrorBody, research_search_papers_error_mapper
-from ..models.enums.mode5 import Mode5, Mode5OrStr
+from ..models.enums.mode_research_related_papers import ModeResearchRelatedPapers, ModeResearchRelatedPapersOrStr
 from ..models.research_search_papers_response import ResearchSearchPapersResponse
 from ..models.research_similar_papers_response import ResearchSimilarPapersResponse
 from ..models.unions.search_research_papers_response import SearchResearchPapersResponse
@@ -60,7 +61,7 @@ class ResearchApi:
         id_: str,
         intent: str,
         *,
-        mode: Mode5OrStr | None = Mode5.SIMILAR,
+        mode: ModeResearchRelatedPapersOrStr | None = ModeResearchRelatedPapers.SIMILAR,
         k: int | None = 40,
         rerank: bool | None = None,
         anchor: str | None = None,
@@ -140,7 +141,7 @@ class AsyncResearchApi:
         *,
         query: str | None = None,
         k: int | None = 4,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SearchResearchPapersResponse:
         """Send a ``GET`` request.
 
@@ -167,11 +168,11 @@ class AsyncResearchApi:
         id_: str,
         intent: str,
         *,
-        mode: Mode5OrStr | None = Mode5.SIMILAR,
+        mode: ModeResearchRelatedPapersOrStr | None = ModeResearchRelatedPapers.SIMILAR,
         k: int | None = 40,
         rerank: bool | None = None,
         anchor: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ResearchSimilarPapersResponse:
         """Send a ``GET`` request.
 
@@ -206,7 +207,7 @@ class AsyncResearchApi:
         categories: str | None = None,
         from_: Date | None = None,
         to: Date | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ResearchSearchPapersResponse:
         """Send a ``GET`` request.
 
@@ -274,7 +275,7 @@ class ResearchApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
         id_: str,
         intent: str,
         *,
-        mode: Mode5OrStr | None = Mode5.SIMILAR,
+        mode: ModeResearchRelatedPapersOrStr | None = ModeResearchRelatedPapers.SIMILAR,
         k: int | None = 40,
         rerank: bool | None = None,
         anchor: str | None = None,
@@ -300,7 +301,7 @@ class ResearchApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             path_params=[param[str]("id", id_)],
             query_params=[
                 param[str]("intent", intent),
-                param[Mode5OrStr | None]("mode", mode),
+                param[ModeResearchRelatedPapersOrStr | None]("mode", mode),
                 param[int | None]("k", k),
                 param[bool | None]("rerank", rerank),
                 param[str | None]("anchor", anchor),
@@ -361,7 +362,7 @@ class AsyncResearchApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         *,
         query: str | None = None,
         k: int | None = 4,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SearchResearchPapersResponse, ResearchGetPaperErrorBody]:
         """Send a ``GET`` request.
 
@@ -391,11 +392,11 @@ class AsyncResearchApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         id_: str,
         intent: str,
         *,
-        mode: Mode5OrStr | None = Mode5.SIMILAR,
+        mode: ModeResearchRelatedPapersOrStr | None = ModeResearchRelatedPapers.SIMILAR,
         k: int | None = 40,
         rerank: bool | None = None,
         anchor: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ResearchSimilarPapersResponse, ResearchRelatedPapersErrorBody]:
         """Send a ``GET`` request.
 
@@ -417,7 +418,7 @@ class AsyncResearchApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             path_params=[param[str]("id", id_)],
             query_params=[
                 param[str]("intent", intent),
-                param[Mode5OrStr | None]("mode", mode),
+                param[ModeResearchRelatedPapersOrStr | None]("mode", mode),
                 param[int | None]("k", k),
                 param[bool | None]("rerank", rerank),
                 param[str | None]("anchor", anchor),
@@ -437,7 +438,7 @@ class AsyncResearchApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         categories: str | None = None,
         from_: Date | None = None,
         to: Date | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ResearchSearchPapersResponse, ResearchSearchPapersErrorBody]:
         """Send a ``GET`` request.
 

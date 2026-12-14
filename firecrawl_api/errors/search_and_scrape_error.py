@@ -4,10 +4,10 @@ from dataclasses import dataclass
 from typing import Final, TypeAlias
 
 from ..core import ErrorMapper, RawError, decode_json
-from ..models.search408_error1 import Search408Error1
-from ..models.search500_error1 import Search500Error1
+from ..models.search408_error_search_and_scrape import Search408ErrorSearchAndScrape
+from ..models.search500_error_search_and_scrape import Search500ErrorSearchAndScrape
 
-SearchAndScrapeErrorBody: TypeAlias = Search408Error1 | Search500Error1 | RawError
+SearchAndScrapeErrorBody: TypeAlias = Search408ErrorSearchAndScrape | Search500ErrorSearchAndScrape | RawError
 
 
 @dataclass(frozen=True, slots=True)
@@ -15,9 +15,9 @@ class _SearchAndScrapeError:
     def map(self, status_code: int, content: bytes) -> SearchAndScrapeErrorBody:
         match status_code:
             case 408:
-                return decode_json[Search408Error1](content)
+                return decode_json[Search408ErrorSearchAndScrape](content)
             case 500:
-                return decode_json[Search500Error1](content)
+                return decode_json[Search500ErrorSearchAndScrape](content)
             case _:
                 return RawError(status_code, content)
 

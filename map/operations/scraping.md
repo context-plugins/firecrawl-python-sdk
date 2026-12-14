@@ -4,7 +4,7 @@
 
 Accessor: `client.scraping` · Source: `firecrawl_api/apis/scraping.py` · 9 operations
 
-Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
+Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
 ### client.scraping.cancel_batch_scrape
 
@@ -16,14 +16,14 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `BatchScrapeResponse`
 - **Returns (raw)**: `ApiResult[BatchScrapeResponse, CancelBatchScrapeErrorBody]`
 - **Error**: `CancelBatchScrapeErrorBody` — **Case A (typed)**
-- **Error arms**: `BatchScrape404Error1` [404] · `BatchScrape500Error1` [500] · `RawError` [anything unmapped]
+- **Error arms**: `BatchScrape404ErrorCancelBatchScrape` [404] · `BatchScrape500ErrorModel` [500] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `BatchScrapeResponse` | `firecrawl_api/models/batch_scrape_response.py` |
 | `CancelBatchScrapeErrorBody` | `firecrawl_api/errors/cancel_batch_scrape_error.py` |
-| `BatchScrape404Error1` | `firecrawl_api/models/batch_scrape404_error1.py` |
-| `BatchScrape500Error1` | `firecrawl_api/models/batch_scrape500_error1.py` |
+| `BatchScrape404ErrorCancelBatchScrape` | `firecrawl_api/models/batch_scrape404_error_cancel_batch_scrape.py` |
+| `BatchScrape500ErrorModel` | `firecrawl_api/models/batch_scrape500_error_model.py` |
 
 ### client.scraping.get_batch_scrape_errors
 
@@ -35,15 +35,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `CrawlErrorsResponseObj`
 - **Returns (raw)**: `ApiResult[CrawlErrorsResponseObj, GetBatchScrapeErrorsErrorBody]`
 - **Error**: `GetBatchScrapeErrorsErrorBody` — **Case A (typed)**
-- **Error arms**: `BatchScrapeErrors402Error1` [402] · `BatchScrapeErrors429Error1` [429] · `BatchScrapeErrors500Error1` [500] · `RawError` [anything unmapped]
+- **Error arms**: `BatchScrapeErrors402ErrorGetBatchScrapeErrors` [402] · `BatchScrapeErrors429ErrorGetBatchScrapeErrors` [429] · `BatchScrapeErrors500ErrorGetBatchScrapeErrors` [500] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `CrawlErrorsResponseObj` | `firecrawl_api/models/crawl_errors_response_obj.py` |
 | `GetBatchScrapeErrorsErrorBody` | `firecrawl_api/errors/get_batch_scrape_errors_error.py` |
-| `BatchScrapeErrors402Error1` | `firecrawl_api/models/batch_scrape_errors402_error1.py` |
-| `BatchScrapeErrors429Error1` | `firecrawl_api/models/batch_scrape_errors429_error1.py` |
-| `BatchScrapeErrors500Error1` | `firecrawl_api/models/batch_scrape_errors500_error1.py` |
+| `BatchScrapeErrors402ErrorGetBatchScrapeErrors` | `firecrawl_api/models/batch_scrape_errors402_error_get_batch_scrape_errors.py` |
+| `BatchScrapeErrors429ErrorGetBatchScrapeErrors` | `firecrawl_api/models/batch_scrape_errors429_error_get_batch_scrape_errors.py` |
+| `BatchScrapeErrors500ErrorGetBatchScrapeErrors` | `firecrawl_api/models/batch_scrape_errors500_error_get_batch_scrape_errors.py` |
 
 ### client.scraping.get_batch_scrape_status
 
@@ -55,15 +55,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `BatchScrapeStatusResponseObj`
 - **Returns (raw)**: `ApiResult[BatchScrapeStatusResponseObj, GetBatchScrapeStatusErrorBody]`
 - **Error**: `GetBatchScrapeStatusErrorBody` — **Case A (typed)**
-- **Error arms**: `BatchScrape402Error1` [402] · `BatchScrape429Error1` [429] · `BatchScrape500Error1` [500] · `RawError` [anything unmapped]
+- **Error arms**: `BatchScrape402ErrorModel` [402] · `BatchScrape429ErrorModel` [429] · `BatchScrape500ErrorModel` [500] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `BatchScrapeStatusResponseObj` | `firecrawl_api/models/batch_scrape_status_response_obj.py` |
 | `GetBatchScrapeStatusErrorBody` | `firecrawl_api/errors/get_batch_scrape_status_error.py` |
-| `BatchScrape402Error1` | `firecrawl_api/models/batch_scrape402_error1.py` |
-| `BatchScrape429Error1` | `firecrawl_api/models/batch_scrape429_error1.py` |
-| `BatchScrape500Error1` | `firecrawl_api/models/batch_scrape500_error1.py` |
+| `BatchScrape402ErrorModel` | `firecrawl_api/models/batch_scrape402_error_model.py` |
+| `BatchScrape429ErrorModel` | `firecrawl_api/models/batch_scrape429_error_model.py` |
+| `BatchScrape500ErrorModel` | `firecrawl_api/models/batch_scrape500_error_model.py` |
 
 ### client.scraping.get_scrape_status
 
@@ -75,15 +75,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `ScrapeResponse`
 - **Returns (raw)**: `ApiResult[ScrapeResponse, GetScrapeStatusErrorBody]`
 - **Error**: `GetScrapeStatusErrorBody` — **Case A (typed)**
-- **Error arms**: `Scrape402Error21` [402] · `Scrape429Error21` [429] · `Scrape500Error21` [500] · `RawError` [anything unmapped]
+- **Error arms**: `Scrape402ErrorGetScrapeStatusModel` [402] · `Scrape429ErrorGetScrapeStatusModel` [429] · `Scrape500ErrorGetScrapeStatusModel` [500] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `ScrapeResponse` | `firecrawl_api/models/scrape_response.py` |
 | `GetScrapeStatusErrorBody` | `firecrawl_api/errors/get_scrape_status_error.py` |
-| `Scrape402Error21` | `firecrawl_api/models/scrape402_error21.py` |
-| `Scrape429Error21` | `firecrawl_api/models/scrape429_error21.py` |
-| `Scrape500Error21` | `firecrawl_api/models/scrape500_error21.py` |
+| `Scrape402ErrorGetScrapeStatusModel` | `firecrawl_api/models/scrape402_error_get_scrape_status_model.py` |
+| `Scrape429ErrorGetScrapeStatusModel` | `firecrawl_api/models/scrape429_error_get_scrape_status_model.py` |
+| `Scrape500ErrorGetScrapeStatusModel` | `firecrawl_api/models/scrape500_error_get_scrape_status_model.py` |
 
 ### client.scraping.interact_with_scrape_browser_session
 
@@ -95,7 +95,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `ScrapeInteractResponse`
 - **Returns (raw)**: `ApiResult[ScrapeInteractResponse, InteractWithScrapeBrowserSessionErrorBody]`
 - **Error**: `InteractWithScrapeBrowserSessionErrorBody` — **Case A (typed)**
-- **Error arms**: `ScrapeInteract400Error1` [400] · `ScrapeInteract402Error1` [402] · `ScrapeInteract403Error1` [403] · `ScrapeInteract404Error1` [404] · `ScrapeInteract409Error1` [409] · `ScrapeInteract410Error1` [410] · `ScrapeInteract429Error1` [429] · `ScrapeInteract502Error1` [502] · `RawError` [anything unmapped]
+- **Error arms**: `ScrapeInteract400ErrorInteractWithScrapeBrowserSession` [400] · `ScrapeInteract402ErrorInteractWithScrapeBrowserSession` [402] · `ScrapeInteract403ErrorModel` [403] · `ScrapeInteract404ErrorModel` [404] · `ScrapeInteract409ErrorInteractWithScrapeBrowserSession` [409] · `ScrapeInteract410ErrorInteractWithScrapeBrowserSession` [410] · `ScrapeInteract429ErrorInteractWithScrapeBrowserSession` [429] · `ScrapeInteract502ErrorInteractWithScrapeBrowserSession` [502] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -103,14 +103,14 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 | `ScrapeInteractRequestDict` | `firecrawl_api/models/scrape_interact_request.py` |
 | `ScrapeInteractResponse` | `firecrawl_api/models/scrape_interact_response.py` |
 | `InteractWithScrapeBrowserSessionErrorBody` | `firecrawl_api/errors/interact_with_scrape_browser_session_error.py` |
-| `ScrapeInteract400Error1` | `firecrawl_api/models/scrape_interact400_error1.py` |
-| `ScrapeInteract402Error1` | `firecrawl_api/models/scrape_interact402_error1.py` |
-| `ScrapeInteract403Error1` | `firecrawl_api/models/scrape_interact403_error1.py` |
-| `ScrapeInteract404Error1` | `firecrawl_api/models/scrape_interact404_error1.py` |
-| `ScrapeInteract409Error1` | `firecrawl_api/models/scrape_interact409_error1.py` |
-| `ScrapeInteract410Error1` | `firecrawl_api/models/scrape_interact410_error1.py` |
-| `ScrapeInteract429Error1` | `firecrawl_api/models/scrape_interact429_error1.py` |
-| `ScrapeInteract502Error1` | `firecrawl_api/models/scrape_interact502_error1.py` |
+| `ScrapeInteract400ErrorInteractWithScrapeBrowserSession` | `firecrawl_api/models/scrape_interact400_error_interact_with_scrape_browser_session.py` |
+| `ScrapeInteract402ErrorInteractWithScrapeBrowserSession` | `firecrawl_api/models/scrape_interact402_error_interact_with_scrape_browser_session.py` |
+| `ScrapeInteract403ErrorModel` | `firecrawl_api/models/scrape_interact403_error_model.py` |
+| `ScrapeInteract404ErrorModel` | `firecrawl_api/models/scrape_interact404_error_model.py` |
+| `ScrapeInteract409ErrorInteractWithScrapeBrowserSession` | `firecrawl_api/models/scrape_interact409_error_interact_with_scrape_browser_session.py` |
+| `ScrapeInteract410ErrorInteractWithScrapeBrowserSession` | `firecrawl_api/models/scrape_interact410_error_interact_with_scrape_browser_session.py` |
+| `ScrapeInteract429ErrorInteractWithScrapeBrowserSession` | `firecrawl_api/models/scrape_interact429_error_interact_with_scrape_browser_session.py` |
+| `ScrapeInteract502ErrorInteractWithScrapeBrowserSession` | `firecrawl_api/models/scrape_interact502_error_interact_with_scrape_browser_session.py` |
 
 ### client.scraping.parse_file
 
@@ -122,7 +122,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `ScrapeResponse`
 - **Returns (raw)**: `ApiResult[ScrapeResponse, ParseFileErrorBody]`
 - **Error**: `ParseFileErrorBody` — **Case A (typed)**
-- **Error arms**: `Parse400Error1` [400] · `Parse402Error1` [402] · `Parse429Error1` [429] · `Parse500Error1` [500] · `RawError` [anything unmapped]
+- **Error arms**: `Parse400ErrorParseFile` [400] · `Parse402ErrorParseFile` [402] · `Parse429ErrorParseFile` [429] · `Parse500ErrorParseFile` [500] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -130,10 +130,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 | `ParseOptionsDict` | `firecrawl_api/models/parse_options.py` |
 | `ScrapeResponse` | `firecrawl_api/models/scrape_response.py` |
 | `ParseFileErrorBody` | `firecrawl_api/errors/parse_file_error.py` |
-| `Parse400Error1` | `firecrawl_api/models/parse400_error1.py` |
-| `Parse402Error1` | `firecrawl_api/models/parse402_error1.py` |
-| `Parse429Error1` | `firecrawl_api/models/parse429_error1.py` |
-| `Parse500Error1` | `firecrawl_api/models/parse500_error1.py` |
+| `Parse400ErrorParseFile` | `firecrawl_api/models/parse400_error_parse_file.py` |
+| `Parse402ErrorParseFile` | `firecrawl_api/models/parse402_error_parse_file.py` |
+| `Parse429ErrorParseFile` | `firecrawl_api/models/parse429_error_parse_file.py` |
+| `Parse500ErrorParseFile` | `firecrawl_api/models/parse500_error_parse_file.py` |
 
 ### client.scraping.scrape_and_extract_from_url
 
@@ -145,7 +145,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `ScrapeResponse`
 - **Returns (raw)**: `ApiResult[ScrapeResponse, ScrapeAndExtractFromUrlErrorBody]`
 - **Error**: `ScrapeAndExtractFromUrlErrorBody` — **Case A (typed)**
-- **Error arms**: `Scrape402Error1` [402] · `Scrape429Error1` [429] · `Scrape500Error1` [500] · `RawError` [anything unmapped]
+- **Error arms**: `Scrape402ErrorScrapeAndExtractFromUrl` [402] · `Scrape429ErrorScrapeAndExtractFromUrl` [429] · `Scrape500ErrorScrapeAndExtractFromUrl` [500] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -153,9 +153,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 | `ScrapeRequestDict` | `firecrawl_api/models/scrape_request.py` |
 | `ScrapeResponse` | `firecrawl_api/models/scrape_response.py` |
 | `ScrapeAndExtractFromUrlErrorBody` | `firecrawl_api/errors/scrape_and_extract_from_url_error.py` |
-| `Scrape402Error1` | `firecrawl_api/models/scrape402_error1.py` |
-| `Scrape429Error1` | `firecrawl_api/models/scrape429_error1.py` |
-| `Scrape500Error1` | `firecrawl_api/models/scrape500_error1.py` |
+| `Scrape402ErrorScrapeAndExtractFromUrl` | `firecrawl_api/models/scrape402_error_scrape_and_extract_from_url.py` |
+| `Scrape429ErrorScrapeAndExtractFromUrl` | `firecrawl_api/models/scrape429_error_scrape_and_extract_from_url.py` |
+| `Scrape500ErrorScrapeAndExtractFromUrl` | `firecrawl_api/models/scrape500_error_scrape_and_extract_from_url.py` |
 
 ### client.scraping.scrape_and_extract_from_urls
 
@@ -167,7 +167,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `BatchScrapeResponseObj`
 - **Returns (raw)**: `ApiResult[BatchScrapeResponseObj, ScrapeAndExtractFromUrlsErrorBody]`
 - **Error**: `ScrapeAndExtractFromUrlsErrorBody` — **Case A (typed)**
-- **Error arms**: `BatchScrape402Error1` [402] · `BatchScrape429Error1` [429] · `BatchScrape500Error1` [500] · `RawError` [anything unmapped]
+- **Error arms**: `BatchScrape402ErrorModel` [402] · `BatchScrape429ErrorModel` [429] · `BatchScrape500ErrorModel` [500] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -175,9 +175,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 | `BatchScrapeRequestDict` | `firecrawl_api/models/batch_scrape_request.py` |
 | `BatchScrapeResponseObj` | `firecrawl_api/models/batch_scrape_response_obj.py` |
 | `ScrapeAndExtractFromUrlsErrorBody` | `firecrawl_api/errors/scrape_and_extract_from_urls_error.py` |
-| `BatchScrape402Error1` | `firecrawl_api/models/batch_scrape402_error1.py` |
-| `BatchScrape429Error1` | `firecrawl_api/models/batch_scrape429_error1.py` |
-| `BatchScrape500Error1` | `firecrawl_api/models/batch_scrape500_error1.py` |
+| `BatchScrape402ErrorModel` | `firecrawl_api/models/batch_scrape402_error_model.py` |
+| `BatchScrape429ErrorModel` | `firecrawl_api/models/batch_scrape429_error_model.py` |
+| `BatchScrape500ErrorModel` | `firecrawl_api/models/batch_scrape500_error_model.py` |
 
 ### client.scraping.stop_interactive_scrape_browser_session
 
@@ -189,12 +189,12 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `SuccessResponse`
 - **Returns (raw)**: `ApiResult[SuccessResponse, StopInteractiveScrapeBrowserSessionErrorBody]`
 - **Error**: `StopInteractiveScrapeBrowserSessionErrorBody` — **Case A (typed)**
-- **Error arms**: `ScrapeInteract403Error1` [403] · `ScrapeInteract404Error1` [404] · `RawError` [anything unmapped]
+- **Error arms**: `ScrapeInteract403ErrorModel` [403] · `ScrapeInteract404ErrorModel` [404] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `SuccessResponse` | `firecrawl_api/models/success_response.py` |
 | `StopInteractiveScrapeBrowserSessionErrorBody` | `firecrawl_api/errors/stop_interactive_scrape_browser_session_error.py` |
-| `ScrapeInteract403Error1` | `firecrawl_api/models/scrape_interact403_error1.py` |
-| `ScrapeInteract404Error1` | `firecrawl_api/models/scrape_interact404_error1.py` |
+| `ScrapeInteract403ErrorModel` | `firecrawl_api/models/scrape_interact403_error_model.py` |
+| `ScrapeInteract404ErrorModel` | `firecrawl_api/models/scrape_interact404_error_model.py` |
 

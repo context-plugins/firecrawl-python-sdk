@@ -5,11 +5,11 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import SdkBaseModel
 from .enums.format import Format, FormatOrStr
-from .enums.type27 import Type27OrStr
+from .enums.type_generate_pdf import TypeGeneratePdfOrStr
 
 
 class GeneratePdf(SdkBaseModel):
-    type_: Type27OrStr = Field(alias="type")
+    type_: TypeGeneratePdfOrStr = Field(alias="type")
     """Generate a PDF of the current page. The PDF will be returned in the ``actions.pdfs`` array of the response."""
 
     format: FormatOrStr = Format.LETTER
@@ -23,7 +23,7 @@ class GeneratePdf(SdkBaseModel):
 
 
 class GeneratePdfDict(TypedDict):
-    type_: Type27OrStr
+    type_: TypeGeneratePdfOrStr
     format: NotRequired[FormatOrStr]
     landscape: NotRequired[bool]
     scale: NotRequired[float]

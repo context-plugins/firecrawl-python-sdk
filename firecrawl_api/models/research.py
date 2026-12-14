@@ -4,12 +4,12 @@ from pydantic import Field
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .enums.type44 import Type44OrStr
+from .enums.type_research import TypeResearchOrStr
 
 
 class Research(SdkBaseModel):
-    type_: Type44OrStr = Field(alias="type")
+    type_: TypeResearchOrStr = Field(alias="type")
 
 
 class ResearchDict(TypedDict):
-    type_: Type44OrStr
+    type_: TypeResearchOrStr

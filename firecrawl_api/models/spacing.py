@@ -17,15 +17,15 @@ class Spacing(SdkBaseModel):
     border_radius: Optional[str] = Field(default=UNSET, alias="borderRadius")
     """Default border radius."""
 
-    padding: Optional[Any] = UNSET
+    padding: Optional[dict[str, Any]] = UNSET
     """Padding values."""
 
-    margins: Optional[Any] = UNSET
+    margins: Optional[dict[str, Any]] = UNSET
     """Margin values."""
 
 
 class SpacingDict(TypedDict):
     base_unit: NotRequired[int]
     border_radius: NotRequired[str]
-    padding: NotRequired[Any]
-    margins: NotRequired[Any]
+    padding: NotRequired[dict[str, Any]]
+    margins: NotRequired[dict[str, Any]]

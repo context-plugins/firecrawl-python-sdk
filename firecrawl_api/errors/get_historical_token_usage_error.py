@@ -4,9 +4,11 @@ from dataclasses import dataclass
 from typing import Final, TypeAlias
 
 from ..core import ErrorMapper, RawError, decode_json
-from ..models.team_token_usage_historical500_error1 import TeamTokenUsageHistorical500Error1
+from ..models.team_token_usage_historical500_error_get_historical_token_usage import (
+    TeamTokenUsageHistorical500ErrorGetHistoricalTokenUsage,
+)
 
-GetHistoricalTokenUsageErrorBody: TypeAlias = TeamTokenUsageHistorical500Error1 | RawError
+GetHistoricalTokenUsageErrorBody: TypeAlias = TeamTokenUsageHistorical500ErrorGetHistoricalTokenUsage | RawError
 
 
 @dataclass(frozen=True, slots=True)
@@ -14,7 +16,7 @@ class _GetHistoricalTokenUsageError:
     def map(self, status_code: int, content: bytes) -> GetHistoricalTokenUsageErrorBody:
         match status_code:
             case 500:
-                return decode_json[TeamTokenUsageHistorical500Error1](content)
+                return decode_json[TeamTokenUsageHistorical500ErrorGetHistoricalTokenUsage](content)
             case _:
                 return RawError(status_code, content)
 

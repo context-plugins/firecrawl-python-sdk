@@ -9,7 +9,7 @@
 > Source: [Account](firecrawl_api/apis/account.py)
 
 <details>
-<summary><code>def get_activity(*, endpoint: Endpoint1OrStr | None = None, limit: int | None = 50, cursor: str | None = None, request_options: RequestOptionsOrDict | None = None) -> TeamActivityResponse</code></summary>
+<summary><code>def get_activity(*, endpoint: EndpointGetActivityOrStr | None = None, limit: int | None = 50, cursor: str | None = None, request_options: RequestOptionsOrDict | None = None) -> TeamActivityResponse</code></summary>
 
 <dl>
 <dd>
@@ -59,7 +59,7 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>endpoint</code> | <code>[Endpoint1OrStr](firecrawl_api/models/enums/endpoint1.py) \| None</code> | Filter by endpoint<br>**Default**: <code>None</code> |
+| <code>endpoint</code> | <code>[EndpointGetActivityOrStr](firecrawl_api/models/enums/endpoint_get_activity.py) \| None</code> | Filter by endpoint<br>**Default**: <code>None</code> |
 | <code>limit</code> | <code>int \| None</code> | Maximum number of results per page<br>**Default**: <code>50</code> |
 | <code>cursor</code> | <code>str \| None</code> | Cursor for pagination. Use the cursor value from the previous response.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
@@ -163,7 +163,7 @@ except ApiError as e:
 </details>
 
 <details>
-<summary><code>def get_agent_status(job_id: UUID, *, request_options: RequestOptionsOrDict | None = None) -> AgentResponse1</code></summary>
+<summary><code>def get_agent_status(job_id: UUID, *, request_options: RequestOptionsOrDict | None = None) -> AgentResponseGetAgentStatus</code></summary>
 
 <dl>
 <dd>
@@ -188,7 +188,7 @@ Send a `GET` request.
 ```python
 try:
     response = client.agent.get_agent_status(UUID("00000000-0000-0000-0000-000000000000"))
-    # TODO: Handle 'response' of type AgentResponse1
+    # TODO: Handle 'response' of type AgentResponseGetAgentStatus
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
 ```
@@ -198,7 +198,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.agent.get_agent_status(UUID("00000000-0000-0000-0000-000000000000"))
-    # TODO: Handle 'response' of type AgentResponse1
+    # TODO: Handle 'response' of type AgentResponseGetAgentStatus
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
 ```
@@ -224,7 +224,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[AgentResponse1](firecrawl_api/models/agent_response1.py)</code> -- Successful response
+**OnSuccess**: <code>[AgentResponseGetAgentStatus](firecrawl_api/models/agent_response_get_agent_status.py)</code> -- Successful response
 
 **OnError**: <code>[ApiError](firecrawl_api/core/exceptions.py)&#91;[RawError](firecrawl_api/core/results.py)&#93;</code>
 
@@ -306,8 +306,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 402 | <code>[Agent402Error1](firecrawl_api/models/agent402_error1.py)</code> |
-| 429 | <code>[Agent429Error1](firecrawl_api/models/agent429_error1.py)</code> |
+| 402 | <code>[Agent402ErrorStartAgent](firecrawl_api/models/agent402_error_start_agent.py)</code> |
+| 429 | <code>[Agent429ErrorStartAgent](firecrawl_api/models/agent429_error_start_agent.py)</code> |
 | anything unmapped | <code>[RawError](firecrawl_api/core/results.py)</code> |
 
 </dd>
@@ -391,8 +391,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 404 | <code>[TeamCreditUsage404Error1](firecrawl_api/models/team_credit_usage404_error1.py)</code> |
-| 500 | <code>[TeamCreditUsage500Error1](firecrawl_api/models/team_credit_usage500_error1.py)</code> |
+| 404 | <code>[TeamCreditUsage404ErrorGetCreditUsage](firecrawl_api/models/team_credit_usage404_error_get_credit_usage.py)</code> |
+| 500 | <code>[TeamCreditUsage500ErrorGetCreditUsage](firecrawl_api/models/team_credit_usage500_error_get_credit_usage.py)</code> |
 | anything unmapped | <code>[RawError](firecrawl_api/core/results.py)</code> |
 
 </dd>
@@ -473,7 +473,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 500 | <code>[TeamCreditUsageHistorical500Error1](firecrawl_api/models/team_credit_usage_historical500_error1.py)</code> |
+| 500 | <code>[TeamCreditUsageHistorical500ErrorGetHistoricalCreditUsage](firecrawl_api/models/team_credit_usage_historical500_error_get_historical_credit_usage.py)</code> |
 | anything unmapped | <code>[RawError](firecrawl_api/core/results.py)</code> |
 
 </dd>
@@ -554,7 +554,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 500 | <code>[TeamTokenUsageHistorical500Error1](firecrawl_api/models/team_token_usage_historical500_error1.py)</code> |
+| 500 | <code>[TeamTokenUsageHistorical500ErrorGetHistoricalTokenUsage](firecrawl_api/models/team_token_usage_historical500_error_get_historical_token_usage.py)</code> |
 | anything unmapped | <code>[RawError](firecrawl_api/core/results.py)</code> |
 
 </dd>
@@ -634,8 +634,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 404 | <code>[TeamTokenUsage404Error1](firecrawl_api/models/team_token_usage404_error1.py)</code> |
-| 500 | <code>[TeamTokenUsage500Error1](firecrawl_api/models/team_token_usage500_error1.py)</code> |
+| 404 | <code>[TeamTokenUsage404ErrorGetTokenUsage](firecrawl_api/models/team_token_usage404_error_get_token_usage.py)</code> |
+| 500 | <code>[TeamTokenUsage500ErrorGetTokenUsage](firecrawl_api/models/team_token_usage500_error_get_token_usage.py)</code> |
 | anything unmapped | <code>[RawError](firecrawl_api/core/results.py)</code> |
 
 </dd>
@@ -651,7 +651,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [Crawling](firecrawl_api/apis/crawling.py)
 
 <details>
-<summary><code>def cancel_crawl(id_: UUID, *, request_options: RequestOptionsOrDict | None = None) -> CrawlResponse1</code></summary>
+<summary><code>def cancel_crawl(id_: UUID, *, request_options: RequestOptionsOrDict | None = None) -> CrawlResponseCancelCrawl</code></summary>
 
 <dl>
 <dd>
@@ -676,7 +676,7 @@ Send a `DELETE` request.
 ```python
 try:
     response = client.crawling.cancel_crawl(UUID("00000000-0000-0000-0000-000000000000"))
-    # TODO: Handle 'response' of type CrawlResponse1
+    # TODO: Handle 'response' of type CrawlResponseCancelCrawl
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CancelCrawlErrorBody
 ```
@@ -686,7 +686,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.crawling.cancel_crawl(UUID("00000000-0000-0000-0000-000000000000"))
-    # TODO: Handle 'response' of type CrawlResponse1
+    # TODO: Handle 'response' of type CrawlResponseCancelCrawl
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CancelCrawlErrorBody
 ```
@@ -712,7 +712,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[CrawlResponse1](firecrawl_api/models/crawl_response1.py)</code> -- Successful cancellation
+**OnSuccess**: <code>[CrawlResponseCancelCrawl](firecrawl_api/models/crawl_response_cancel_crawl.py)</code> -- Successful cancellation
 
 **OnError**: <code>[ApiError](firecrawl_api/core/exceptions.py)&#91;[CancelCrawlErrorBody](firecrawl_api/errors/cancel_crawl_error.py)&#93;</code>
 
@@ -720,8 +720,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 404 | <code>[Crawl404Error1](firecrawl_api/models/crawl404_error1.py)</code> |
-| 500 | <code>[Crawl500Error1](firecrawl_api/models/crawl500_error1.py)</code> |
+| 404 | <code>[Crawl404ErrorCancelCrawl](firecrawl_api/models/crawl404_error_cancel_crawl.py)</code> |
+| 500 | <code>[Crawl500ErrorModel](firecrawl_api/models/crawl500_error_model.py)</code> |
 | anything unmapped | <code>[RawError](firecrawl_api/core/results.py)</code> |
 
 </dd>
@@ -806,9 +806,9 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[CrawlParamsPreview400Error1](firecrawl_api/models/crawl_params_preview400_error1.py)</code> |
-| 401 | <code>[CrawlParamsPreview401Error1](firecrawl_api/models/crawl_params_preview401_error1.py)</code> |
-| 500 | <code>[CrawlParamsPreview500Error1](firecrawl_api/models/crawl_params_preview500_error1.py)</code> |
+| 400 | <code>[CrawlParamsPreview400ErrorCrawlParamsPreview](firecrawl_api/models/crawl_params_preview400_error_crawl_params_preview.py)</code> |
+| 401 | <code>[CrawlParamsPreview401ErrorCrawlParamsPreview](firecrawl_api/models/crawl_params_preview401_error_crawl_params_preview.py)</code> |
+| 500 | <code>[CrawlParamsPreview500ErrorCrawlParamsPreview](firecrawl_api/models/crawl_params_preview500_error_crawl_params_preview.py)</code> |
 | anything unmapped | <code>[RawError](firecrawl_api/core/results.py)</code> |
 
 </dd>
@@ -889,9 +889,9 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 402 | <code>[Crawl402Error1](firecrawl_api/models/crawl402_error1.py)</code> |
-| 429 | <code>[Crawl429Error1](firecrawl_api/models/crawl429_error1.py)</code> |
-| 500 | <code>[Crawl500Error1](firecrawl_api/models/crawl500_error1.py)</code> |
+| 402 | <code>[Crawl402ErrorModel](firecrawl_api/models/crawl402_error_model.py)</code> |
+| 429 | <code>[Crawl429ErrorModel](firecrawl_api/models/crawl429_error_model.py)</code> |
+| 500 | <code>[Crawl500ErrorModel](firecrawl_api/models/crawl500_error_model.py)</code> |
 | anything unmapped | <code>[RawError](firecrawl_api/core/results.py)</code> |
 
 </dd>
@@ -971,9 +971,9 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 402 | <code>[CrawlActive402Error1](firecrawl_api/models/crawl_active402_error1.py)</code> |
-| 429 | <code>[CrawlActive429Error1](firecrawl_api/models/crawl_active429_error1.py)</code> |
-| 500 | <code>[CrawlActive500Error1](firecrawl_api/models/crawl_active500_error1.py)</code> |
+| 402 | <code>[CrawlActive402ErrorGetActiveCrawls](firecrawl_api/models/crawl_active402_error_get_active_crawls.py)</code> |
+| 429 | <code>[CrawlActive429ErrorGetActiveCrawls](firecrawl_api/models/crawl_active429_error_get_active_crawls.py)</code> |
+| 500 | <code>[CrawlActive500ErrorGetActiveCrawls](firecrawl_api/models/crawl_active500_error_get_active_crawls.py)</code> |
 | anything unmapped | <code>[RawError](firecrawl_api/core/results.py)</code> |
 
 </dd>
@@ -1054,9 +1054,9 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 402 | <code>[CrawlErrors402Error1](firecrawl_api/models/crawl_errors402_error1.py)</code> |
-| 429 | <code>[CrawlErrors429Error1](firecrawl_api/models/crawl_errors429_error1.py)</code> |
-| 500 | <code>[CrawlErrors500Error1](firecrawl_api/models/crawl_errors500_error1.py)</code> |
+| 402 | <code>[CrawlErrors402ErrorGetCrawlErrors](firecrawl_api/models/crawl_errors402_error_get_crawl_errors.py)</code> |
+| 429 | <code>[CrawlErrors429ErrorGetCrawlErrors](firecrawl_api/models/crawl_errors429_error_get_crawl_errors.py)</code> |
+| 500 | <code>[CrawlErrors500ErrorGetCrawlErrors](firecrawl_api/models/crawl_errors500_error_get_crawl_errors.py)</code> |
 | anything unmapped | <code>[RawError](firecrawl_api/core/results.py)</code> |
 
 </dd>
@@ -1137,9 +1137,9 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 402 | <code>[Crawl402Error1](firecrawl_api/models/crawl402_error1.py)</code> |
-| 429 | <code>[Crawl429Error1](firecrawl_api/models/crawl429_error1.py)</code> |
-| 500 | <code>[Crawl500Error1](firecrawl_api/models/crawl500_error1.py)</code> |
+| 402 | <code>[Crawl402ErrorModel](firecrawl_api/models/crawl402_error_model.py)</code> |
+| 429 | <code>[Crawl429ErrorModel](firecrawl_api/models/crawl429_error_model.py)</code> |
+| 500 | <code>[Crawl500ErrorModel](firecrawl_api/models/crawl500_error_model.py)</code> |
 | anything unmapped | <code>[RawError](firecrawl_api/core/results.py)</code> |
 
 </dd>
@@ -1155,7 +1155,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [Developer](firecrawl_api/apis/developer.py)
 
 <details>
-<summary><code>def developer_search(query: str, *, k: int | None = 10, types: list[Types1OrStr] | None = None, repos: list[str] | None = None, sources: list[str] | None = None, skills: SkillsOrStr | None = None, passages: int | None = 1, language: str | None = None, topic: str | None = None, license_: str | None = None, min_stars: int | None = None, max_stars: int | None = None, archived: bool | None = None, fork: bool | None = None, request_options: RequestOptionsOrDict | None = None) -> DeveloperSearchResponse</code></summary>
+<summary><code>def developer_search(query: str, *, k: int | None = 10, types: list[TypesDocOrStr] | None = None, repos: list[str] | None = None, sources: list[str] | None = None, skills: SkillsOrStr | None = None, passages: int | None = 1, language: str | None = None, topic: str | None = None, license_: str | None = None, min_stars: int | None = None, max_stars: int | None = None, archived: bool | None = None, fork: bool | None = None, request_options: RequestOptionsOrDict | None = None) -> DeveloperSearchResponse</code></summary>
 
 <dl>
 <dd>
@@ -1209,7 +1209,7 @@ except ApiError as e:
 | --- | --- | --- |
 | <code>query</code> | <code>str</code> | Natural-language question or search phrase. |
 | <code>k</code> | <code>int \| None</code> | Number of ranked results to return.<br>**Default**: <code>10</code> |
-| <code>types</code> | <code>list&#91;[Types1OrStr](firecrawl_api/models/enums/types1.py)&#93; \| None</code> | Result kinds to search. Defaults to all four. Accepts a repeated parameter (`types=issue&types=pull_request`) or one comma-separated value (`types=issue,pull_request`).<br>**Default**: <code>None</code> |
+| <code>types</code> | <code>list&#91;[TypesDocOrStr](firecrawl_api/models/enums/types_doc.py)&#93; \| None</code> | Result kinds to search. Defaults to all four. Accepts a repeated parameter (`types=issue&types=pull_request`) or one comma-separated value (`types=issue,pull_request`).<br>**Default**: <code>None</code> |
 | <code>repos</code> | <code>list&#91;str&#93; \| None</code> | Repository slugs to scope the repository half of the index to, such as `firecrawl/firecrawl`. Applies to the `issue`, `pull_request`, and `readme` types only. Sent together with `sources`, the two halves are combined rather than intersected, so matching results come back from either. Returns 400 when no repository type is in `types`, reporting that `repos` cannot match any requested type and that you should add repository types or drop `repos`.<br>**Default**: <code>None</code> |
 | <code>sources</code> | <code>list&#91;str&#93; \| None</code> | Documentation source ids to scope the documentation half to, at most 20. Applies to the `doc` type only. Not a fixed enum: ids reflect the documentation sites in the index and the set grows over time, so confirm an id resolves by sending it and reading the `sources` array on the response. Returns 400 with `sources cannot match any requested type; add doc or drop sources` when `doc` is not in `types`.<br>**Default**: <code>None</code> |
 | <code>skills</code> | <code>[SkillsOrStr](firecrawl_api/models/enums/skills.py) \| None</code> | Set to `only` to limit the search to indexed agent-skill files.<br>**Default**: <code>None</code> |
@@ -1276,7 +1276,7 @@ Send a `POST` request.
 ```python
 try:
     response = client.developer.developer_search_post(
-        SearchDeveloperRequest(query="how do I configure retries", k=10, types=[Types1.ISSUE, Types1.PULL_REQUEST])
+        SearchDeveloperRequest(query="how do I configure retries", k=10, types=[TypesDoc.ISSUE, TypesDoc.PULL_REQUEST])
     )
     # TODO: Handle 'response' of type DeveloperSearchResponse
 except ApiError as e:
@@ -1288,7 +1288,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.developer.developer_search_post(
-        SearchDeveloperRequest(query="how do I configure retries", k=10, types=[Types1.ISSUE, Types1.PULL_REQUEST])
+        SearchDeveloperRequest(query="how do I configure retries", k=10, types=[TypesDoc.ISSUE, TypesDoc.PULL_REQUEST])
     )
     # TODO: Handle 'response' of type DeveloperSearchResponse
 except ApiError as e:
@@ -1409,8 +1409,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[Extract400Error1](firecrawl_api/models/extract400_error1.py)</code> |
-| 500 | <code>[Extract500Error1](firecrawl_api/models/extract500_error1.py)</code> |
+| 400 | <code>[Extract400ErrorExtractData](firecrawl_api/models/extract400_error_extract_data.py)</code> |
+| 500 | <code>[Extract500ErrorExtractData](firecrawl_api/models/extract500_error_extract_data.py)</code> |
 | anything unmapped | <code>[RawError](firecrawl_api/core/results.py)</code> |
 
 </dd>
@@ -1748,7 +1748,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 402 | <code>[Interact402Error1](firecrawl_api/models/interact402_error1.py)</code> |
+| 402 | <code>[Interact402ErrorModel](firecrawl_api/models/interact402_error_model.py)</code> |
 | anything unmapped | <code>[RawError](firecrawl_api/core/results.py)</code> |
 
 </dd>
@@ -1760,7 +1760,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def delete_browser_session(session_id: str, *, request_options: RequestOptionsOrDict | None = None) -> InteractResponse2</code></summary>
+<summary><code>def delete_browser_session(session_id: str, *, request_options: RequestOptionsOrDict | None = None) -> InteractResponseDeleteBrowserSession</code></summary>
 
 <dl>
 <dd>
@@ -1785,7 +1785,7 @@ Send a `DELETE` request.
 ```python
 try:
     response = client.interact.delete_browser_session("some example string")
-    # TODO: Handle 'response' of type InteractResponse2
+    # TODO: Handle 'response' of type InteractResponseDeleteBrowserSession
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type DeleteBrowserSessionErrorBody
 ```
@@ -1795,7 +1795,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.interact.delete_browser_session("some example string")
-    # TODO: Handle 'response' of type InteractResponse2
+    # TODO: Handle 'response' of type InteractResponseDeleteBrowserSession
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type DeleteBrowserSessionErrorBody
 ```
@@ -1821,7 +1821,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[InteractResponse2](firecrawl_api/models/interact_response2.py)</code> -- Interact session deleted successfully
+**OnSuccess**: <code>[InteractResponseDeleteBrowserSession](firecrawl_api/models/interact_response_delete_browser_session.py)</code> -- Interact session deleted successfully
 
 **OnError**: <code>[ApiError](firecrawl_api/core/exceptions.py)&#91;[DeleteBrowserSessionErrorBody](firecrawl_api/errors/delete_browser_session_error.py)&#93;</code>
 
@@ -1829,7 +1829,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 402 | <code>[Interact402Error1](firecrawl_api/models/interact402_error1.py)</code> |
+| 402 | <code>[Interact402ErrorModel](firecrawl_api/models/interact402_error_model.py)</code> |
 | anything unmapped | <code>[RawError](firecrawl_api/core/results.py)</code> |
 
 </dd>
@@ -1915,7 +1915,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 402 | <code>[InteractExecute402Error1](firecrawl_api/models/interact_execute402_error1.py)</code> |
+| 402 | <code>[InteractExecute402ErrorExecuteBrowserCode](firecrawl_api/models/interact_execute402_error_execute_browser_code.py)</code> |
 | anything unmapped | <code>[RawError](firecrawl_api/core/results.py)</code> |
 
 </dd>
@@ -1927,7 +1927,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def list_browser_sessions(*, status: Status10OrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> InteractResponse1</code></summary>
+<summary><code>def list_browser_sessions(*, status: StatusDestroyedOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> InteractResponseListBrowserSessions</code></summary>
 
 <dl>
 <dd>
@@ -1952,7 +1952,7 @@ Send a `GET` request.
 ```python
 try:
     response = client.interact.list_browser_sessions()
-    # TODO: Handle 'response' of type InteractResponse1
+    # TODO: Handle 'response' of type InteractResponseListBrowserSessions
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ListBrowserSessionsErrorBody
 ```
@@ -1962,7 +1962,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.interact.list_browser_sessions()
-    # TODO: Handle 'response' of type InteractResponse1
+    # TODO: Handle 'response' of type InteractResponseListBrowserSessions
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ListBrowserSessionsErrorBody
 ```
@@ -1977,7 +1977,7 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>status</code> | <code>[Status10OrStr](firecrawl_api/models/enums/status10.py) \| None</code> | Filter sessions by status<br>**Default**: <code>None</code> |
+| <code>status</code> | <code>[StatusDestroyedOrStr](firecrawl_api/models/enums/status_destroyed.py) \| None</code> | Filter sessions by status<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -1988,7 +1988,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[InteractResponse1](firecrawl_api/models/interact_response1.py)</code> -- List of interact sessions
+**OnSuccess**: <code>[InteractResponseListBrowserSessions](firecrawl_api/models/interact_response_list_browser_sessions.py)</code> -- List of interact sessions
 
 **OnError**: <code>[ApiError](firecrawl_api/core/exceptions.py)&#91;[ListBrowserSessionsErrorBody](firecrawl_api/errors/list_browser_sessions_error.py)&#93;</code>
 
@@ -1996,7 +1996,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 402 | <code>[Interact402Error1](firecrawl_api/models/interact402_error1.py)</code> |
+| 402 | <code>[Interact402ErrorModel](firecrawl_api/models/interact402_error_model.py)</code> |
 | anything unmapped | <code>[RawError](firecrawl_api/core/results.py)</code> |
 
 </dd>
@@ -2081,9 +2081,9 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 402 | <code>[Map402Error1](firecrawl_api/models/map402_error1.py)</code> |
-| 429 | <code>[Map429Error1](firecrawl_api/models/map429_error1.py)</code> |
-| 500 | <code>[Map500Error1](firecrawl_api/models/map500_error1.py)</code> |
+| 402 | <code>[Map402ErrorMapUrls](firecrawl_api/models/map402_error_map_urls.py)</code> |
+| 429 | <code>[Map429ErrorMapUrls](firecrawl_api/models/map429_error_map_urls.py)</code> |
+| 500 | <code>[Map500ErrorMapUrls](firecrawl_api/models/map500_error_map_urls.py)</code> |
 | anything unmapped | <code>[RawError](firecrawl_api/core/results.py)</code> |
 
 </dd>
@@ -2439,7 +2439,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_monitor_check(monitor_id: UUID, check_id: UUID, *, limit: int | None = 25, skip: int | None = 0, status: Status3OrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> MonitorCheckDetailResponse</code></summary>
+<summary><code>def get_monitor_check(monitor_id: UUID, check_id: UUID, *, limit: int | None = 25, skip: int | None = 0, status: StatusSameOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> MonitorCheckDetailResponse</code></summary>
 
 <dl>
 <dd>
@@ -2497,7 +2497,7 @@ except ApiError as e:
 | <code>check_id</code> | <code>UUID</code> | The monitor check ID |
 | <code>limit</code> | <code>int \| None</code> | Value sent with the request.<br>**Default**: <code>25</code> |
 | <code>skip</code> | <code>int \| None</code> | Number of page results to skip. Use the `next` URL from the previous response for pagination.<br>**Default**: <code>0</code> |
-| <code>status</code> | <code>[Status3OrStr](firecrawl_api/models/enums/status3.py) \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
+| <code>status</code> | <code>[StatusSameOrStr](firecrawl_api/models/enums/status_same.py) \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -2528,7 +2528,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def list_monitor_checks(monitor_id: UUID, *, limit: int | None = 25, offset: int | None = 0, status: Status2OrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> MonitorCheckListResponse</code></summary>
+<summary><code>def list_monitor_checks(monitor_id: UUID, *, limit: int | None = 25, offset: int | None = 0, status: StatusQueuedOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> MonitorCheckListResponse</code></summary>
 
 <dl>
 <dd>
@@ -2581,7 +2581,7 @@ except ApiError as e:
 | <code>monitor_id</code> | <code>UUID</code> | The monitor ID |
 | <code>limit</code> | <code>int \| None</code> | Value sent with the request.<br>**Default**: <code>25</code> |
 | <code>offset</code> | <code>int \| None</code> | Value sent with the request.<br>**Default**: <code>0</code> |
-| <code>status</code> | <code>[Status2OrStr](firecrawl_api/models/enums/status2.py) \| None</code> | Filter checks by status.<br>**Default**: <code>None</code> |
+| <code>status</code> | <code>[StatusQueuedOrStr](firecrawl_api/models/enums/status_queued.py) \| None</code> | Filter checks by status.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](firecrawl_api/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -2936,7 +2936,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def research_related_papers(id_: str, intent: str, *, mode: Mode5OrStr | None = Mode5.SIMILAR, k: int | None = 40, rerank: bool | None = None, anchor: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ResearchSimilarPapersResponse</code></summary>
+<summary><code>def research_related_papers(id_: str, intent: str, *, mode: ModeResearchRelatedPapersOrStr | None = ModeResearchRelatedPapers.SIMILAR, k: int | None = 40, rerank: bool | None = None, anchor: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ResearchSimilarPapersResponse</code></summary>
 
 <dl>
 <dd>
@@ -2988,7 +2988,7 @@ except ApiError as e:
 | --- | --- | --- |
 | <code>id_</code> | <code>str</code> | Primary seed paper reference. |
 | <code>intent</code> | <code>str</code> | Natural-language ranking/filtering intent used for semantic ranking. |
-| <code>mode</code> | <code>[Mode5OrStr](firecrawl_api/models/enums/mode5.py) \| None</code> | Structural expansion mode.<br>**Default**: <code>Mode5.SIMILAR</code> |
+| <code>mode</code> | <code>[ModeResearchRelatedPapersOrStr](firecrawl_api/models/enums/mode_research_related_papers.py) \| None</code> | Structural expansion mode.<br>**Default**: <code>ModeResearchRelatedPapers.SIMILAR</code> |
 | <code>k</code> | <code>int \| None</code> | Maximum number of related papers to return.<br>**Default**: <code>40</code> |
 | <code>rerank</code> | <code>bool \| None</code> | Apply an additional rerank over fused candidates.<br>**Default**: <code>None</code> |
 | <code>anchor</code> | <code>str \| None</code> | Additional seed paper reference. Repeat this parameter for multiple anchors.<br>**Default**: <code>None</code> |
@@ -3181,8 +3181,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 404 | <code>[BatchScrape404Error1](firecrawl_api/models/batch_scrape404_error1.py)</code> |
-| 500 | <code>[BatchScrape500Error1](firecrawl_api/models/batch_scrape500_error1.py)</code> |
+| 404 | <code>[BatchScrape404ErrorCancelBatchScrape](firecrawl_api/models/batch_scrape404_error_cancel_batch_scrape.py)</code> |
+| 500 | <code>[BatchScrape500ErrorModel](firecrawl_api/models/batch_scrape500_error_model.py)</code> |
 | anything unmapped | <code>[RawError](firecrawl_api/core/results.py)</code> |
 
 </dd>
@@ -3263,9 +3263,9 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 402 | <code>[BatchScrapeErrors402Error1](firecrawl_api/models/batch_scrape_errors402_error1.py)</code> |
-| 429 | <code>[BatchScrapeErrors429Error1](firecrawl_api/models/batch_scrape_errors429_error1.py)</code> |
-| 500 | <code>[BatchScrapeErrors500Error1](firecrawl_api/models/batch_scrape_errors500_error1.py)</code> |
+| 402 | <code>[BatchScrapeErrors402ErrorGetBatchScrapeErrors](firecrawl_api/models/batch_scrape_errors402_error_get_batch_scrape_errors.py)</code> |
+| 429 | <code>[BatchScrapeErrors429ErrorGetBatchScrapeErrors](firecrawl_api/models/batch_scrape_errors429_error_get_batch_scrape_errors.py)</code> |
+| 500 | <code>[BatchScrapeErrors500ErrorGetBatchScrapeErrors](firecrawl_api/models/batch_scrape_errors500_error_get_batch_scrape_errors.py)</code> |
 | anything unmapped | <code>[RawError](firecrawl_api/core/results.py)</code> |
 
 </dd>
@@ -3346,9 +3346,9 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 402 | <code>[BatchScrape402Error1](firecrawl_api/models/batch_scrape402_error1.py)</code> |
-| 429 | <code>[BatchScrape429Error1](firecrawl_api/models/batch_scrape429_error1.py)</code> |
-| 500 | <code>[BatchScrape500Error1](firecrawl_api/models/batch_scrape500_error1.py)</code> |
+| 402 | <code>[BatchScrape402ErrorModel](firecrawl_api/models/batch_scrape402_error_model.py)</code> |
+| 429 | <code>[BatchScrape429ErrorModel](firecrawl_api/models/batch_scrape429_error_model.py)</code> |
+| 500 | <code>[BatchScrape500ErrorModel](firecrawl_api/models/batch_scrape500_error_model.py)</code> |
 | anything unmapped | <code>[RawError](firecrawl_api/core/results.py)</code> |
 
 </dd>
@@ -3429,9 +3429,9 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 402 | <code>[Scrape402Error21](firecrawl_api/models/scrape402_error21.py)</code> |
-| 429 | <code>[Scrape429Error21](firecrawl_api/models/scrape429_error21.py)</code> |
-| 500 | <code>[Scrape500Error21](firecrawl_api/models/scrape500_error21.py)</code> |
+| 402 | <code>[Scrape402ErrorGetScrapeStatusModel](firecrawl_api/models/scrape402_error_get_scrape_status_model.py)</code> |
+| 429 | <code>[Scrape429ErrorGetScrapeStatusModel](firecrawl_api/models/scrape429_error_get_scrape_status_model.py)</code> |
+| 500 | <code>[Scrape500ErrorGetScrapeStatusModel](firecrawl_api/models/scrape500_error_get_scrape_status_model.py)</code> |
 | anything unmapped | <code>[RawError](firecrawl_api/core/results.py)</code> |
 
 </dd>
@@ -3517,14 +3517,14 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[ScrapeInteract400Error1](firecrawl_api/models/scrape_interact400_error1.py)</code> |
-| 402 | <code>[ScrapeInteract402Error1](firecrawl_api/models/scrape_interact402_error1.py)</code> |
-| 403 | <code>[ScrapeInteract403Error1](firecrawl_api/models/scrape_interact403_error1.py)</code> |
-| 404 | <code>[ScrapeInteract404Error1](firecrawl_api/models/scrape_interact404_error1.py)</code> |
-| 409 | <code>[ScrapeInteract409Error1](firecrawl_api/models/scrape_interact409_error1.py)</code> |
-| 410 | <code>[ScrapeInteract410Error1](firecrawl_api/models/scrape_interact410_error1.py)</code> |
-| 429 | <code>[ScrapeInteract429Error1](firecrawl_api/models/scrape_interact429_error1.py)</code> |
-| 502 | <code>[ScrapeInteract502Error1](firecrawl_api/models/scrape_interact502_error1.py)</code> |
+| 400 | <code>[ScrapeInteract400ErrorInteractWithScrapeBrowserSession](firecrawl_api/models/scrape_interact400_error_interact_with_scrape_browser_session.py)</code> |
+| 402 | <code>[ScrapeInteract402ErrorInteractWithScrapeBrowserSession](firecrawl_api/models/scrape_interact402_error_interact_with_scrape_browser_session.py)</code> |
+| 403 | <code>[ScrapeInteract403ErrorModel](firecrawl_api/models/scrape_interact403_error_model.py)</code> |
+| 404 | <code>[ScrapeInteract404ErrorModel](firecrawl_api/models/scrape_interact404_error_model.py)</code> |
+| 409 | <code>[ScrapeInteract409ErrorInteractWithScrapeBrowserSession](firecrawl_api/models/scrape_interact409_error_interact_with_scrape_browser_session.py)</code> |
+| 410 | <code>[ScrapeInteract410ErrorInteractWithScrapeBrowserSession](firecrawl_api/models/scrape_interact410_error_interact_with_scrape_browser_session.py)</code> |
+| 429 | <code>[ScrapeInteract429ErrorInteractWithScrapeBrowserSession](firecrawl_api/models/scrape_interact429_error_interact_with_scrape_browser_session.py)</code> |
+| 502 | <code>[ScrapeInteract502ErrorInteractWithScrapeBrowserSession](firecrawl_api/models/scrape_interact502_error_interact_with_scrape_browser_session.py)</code> |
 | anything unmapped | <code>[RawError](firecrawl_api/core/results.py)</code> |
 
 </dd>
@@ -3606,10 +3606,10 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[Parse400Error1](firecrawl_api/models/parse400_error1.py)</code> |
-| 402 | <code>[Parse402Error1](firecrawl_api/models/parse402_error1.py)</code> |
-| 429 | <code>[Parse429Error1](firecrawl_api/models/parse429_error1.py)</code> |
-| 500 | <code>[Parse500Error1](firecrawl_api/models/parse500_error1.py)</code> |
+| 400 | <code>[Parse400ErrorParseFile](firecrawl_api/models/parse400_error_parse_file.py)</code> |
+| 402 | <code>[Parse402ErrorParseFile](firecrawl_api/models/parse402_error_parse_file.py)</code> |
+| 429 | <code>[Parse429ErrorParseFile](firecrawl_api/models/parse429_error_parse_file.py)</code> |
+| 500 | <code>[Parse500ErrorParseFile](firecrawl_api/models/parse500_error_parse_file.py)</code> |
 | anything unmapped | <code>[RawError](firecrawl_api/core/results.py)</code> |
 
 </dd>
@@ -3690,9 +3690,9 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 402 | <code>[Scrape402Error1](firecrawl_api/models/scrape402_error1.py)</code> |
-| 429 | <code>[Scrape429Error1](firecrawl_api/models/scrape429_error1.py)</code> |
-| 500 | <code>[Scrape500Error1](firecrawl_api/models/scrape500_error1.py)</code> |
+| 402 | <code>[Scrape402ErrorScrapeAndExtractFromUrl](firecrawl_api/models/scrape402_error_scrape_and_extract_from_url.py)</code> |
+| 429 | <code>[Scrape429ErrorScrapeAndExtractFromUrl](firecrawl_api/models/scrape429_error_scrape_and_extract_from_url.py)</code> |
+| 500 | <code>[Scrape500ErrorScrapeAndExtractFromUrl](firecrawl_api/models/scrape500_error_scrape_and_extract_from_url.py)</code> |
 | anything unmapped | <code>[RawError](firecrawl_api/core/results.py)</code> |
 
 </dd>
@@ -3775,9 +3775,9 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 402 | <code>[BatchScrape402Error1](firecrawl_api/models/batch_scrape402_error1.py)</code> |
-| 429 | <code>[BatchScrape429Error1](firecrawl_api/models/batch_scrape429_error1.py)</code> |
-| 500 | <code>[BatchScrape500Error1](firecrawl_api/models/batch_scrape500_error1.py)</code> |
+| 402 | <code>[BatchScrape402ErrorModel](firecrawl_api/models/batch_scrape402_error_model.py)</code> |
+| 429 | <code>[BatchScrape429ErrorModel](firecrawl_api/models/batch_scrape429_error_model.py)</code> |
+| 500 | <code>[BatchScrape500ErrorModel](firecrawl_api/models/batch_scrape500_error_model.py)</code> |
 | anything unmapped | <code>[RawError](firecrawl_api/core/results.py)</code> |
 
 </dd>
@@ -3860,8 +3860,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 403 | <code>[ScrapeInteract403Error1](firecrawl_api/models/scrape_interact403_error1.py)</code> |
-| 404 | <code>[ScrapeInteract404Error1](firecrawl_api/models/scrape_interact404_error1.py)</code> |
+| 403 | <code>[ScrapeInteract403ErrorModel](firecrawl_api/models/scrape_interact403_error_model.py)</code> |
+| 404 | <code>[ScrapeInteract404ErrorModel](firecrawl_api/models/scrape_interact404_error_model.py)</code> |
 | anything unmapped | <code>[RawError](firecrawl_api/core/results.py)</code> |
 
 </dd>
@@ -3946,8 +3946,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 408 | <code>[Search408Error1](firecrawl_api/models/search408_error1.py)</code> |
-| 500 | <code>[Search500Error1](firecrawl_api/models/search500_error1.py)</code> |
+| 408 | <code>[Search408ErrorSearchAndScrape](firecrawl_api/models/search408_error_search_and_scrape.py)</code> |
+| 500 | <code>[Search500ErrorSearchAndScrape](firecrawl_api/models/search500_error_search_and_scrape.py)</code> |
 | anything unmapped | <code>[RawError](firecrawl_api/core/results.py)</code> |
 
 </dd>
@@ -4319,7 +4319,7 @@ Full-document update. Unspecified fields reset to defaults. Enterprise feature, 
 
 ```python
 try:
-    response = client.threat_protection.update_threat_protection(TeamThreatProtectionRequest(mode=Mode6.OFF))
+    response = client.threat_protection.update_threat_protection(TeamThreatProtectionRequest(mode=ModeOff.OFF))
     # TODO: Handle 'response' of type TeamThreatProtectionResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateThreatProtectionErrorBody
@@ -4330,7 +4330,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.threat_protection.update_threat_protection(
-        TeamThreatProtectionRequest(mode=Mode6.OFF)
+        TeamThreatProtectionRequest(mode=ModeOff.OFF)
     )
     # TODO: Handle 'response' of type TeamThreatProtectionResponse
 except ApiError as e:

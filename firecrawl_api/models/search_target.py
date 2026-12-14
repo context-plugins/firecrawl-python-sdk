@@ -7,7 +7,7 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
 from .enums.search_window import SearchWindow, SearchWindowOrStr
-from .enums.type29 import Type29OrStr
+from .enums.type_search_target import TypeSearchTargetOrStr
 
 
 class SearchTarget(SdkBaseModel):
@@ -17,7 +17,7 @@ class SearchTarget(SdkBaseModel):
     id: Optional[UUID] = UNSET
     """Optional stable ID for this target. Generated if omitted."""
 
-    type_: Type29OrStr = Field(alias="type")
+    type_: TypeSearchTargetOrStr = Field(alias="type")
     queries: list[str]
     """Search queries to run on each check (1-12)."""
 
@@ -36,7 +36,7 @@ class SearchTarget(SdkBaseModel):
 
 class SearchTargetDict(TypedDict):
     id: NotRequired[UUID]
-    type_: Type29OrStr
+    type_: TypeSearchTargetOrStr
     queries: list[str]
     search_window: NotRequired[SearchWindowOrStr]
     max_results: NotRequired[int]

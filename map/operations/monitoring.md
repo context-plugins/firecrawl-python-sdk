@@ -4,7 +4,7 @@
 
 Accessor: `client.monitoring` · Source: `firecrawl_api/apis/monitoring.py` · 8 operations
 
-Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
+Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
 ### client.monitoring.create_monitor
 
@@ -63,7 +63,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /monitor/{monitorId}/checks/{checkId}`
 - **Auth**: `bearer_auth`
-- **Signature**: `def get_monitor_check(monitor_id: UUID, check_id: UUID, *, limit: int | None = 25, skip: int | None = 0, status: Status3OrStr | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def get_monitor_check(monitor_id: UUID, check_id: UUID, *, limit: int | None = 25, skip: int | None = 0, status: StatusSameOrStr | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `monitor_id`, `check_id`
 - **Params**: `monitor_id` — path `monitorId` · `check_id` — path `checkId` · `limit` — query · `skip` — query · `status` — query
 - **Returns (parsed)**: `MonitorCheckDetailResponse`
@@ -73,7 +73,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `Status3OrStr` | `firecrawl_api/models/enums/status3.py` |
+| `StatusSameOrStr` | `firecrawl_api/models/enums/status_same.py` |
 | `MonitorCheckDetailResponse` | `firecrawl_api/models/monitor_check_detail_response.py` |
 | `GetMonitorCheckErrorBody` | `firecrawl_api/errors/get_monitor_check_error.py` |
 
@@ -81,7 +81,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /monitor/{monitorId}/checks`
 - **Auth**: `bearer_auth`
-- **Signature**: `def list_monitor_checks(monitor_id: UUID, *, limit: int | None = 25, offset: int | None = 0, status: Status2OrStr | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def list_monitor_checks(monitor_id: UUID, *, limit: int | None = 25, offset: int | None = 0, status: StatusQueuedOrStr | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `monitor_id`
 - **Params**: `monitor_id` — path `monitorId` · `limit` — query · `offset` — query · `status` — query
 - **Returns (parsed)**: `MonitorCheckListResponse`
@@ -90,7 +90,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `Status2OrStr` | `firecrawl_api/models/enums/status2.py` |
+| `StatusQueuedOrStr` | `firecrawl_api/models/enums/status_queued.py` |
 | `MonitorCheckListResponse` | `firecrawl_api/models/monitor_check_list_response.py` |
 
 ### client.monitoring.list_monitors

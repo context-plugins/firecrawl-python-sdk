@@ -7,8 +7,8 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
 from .audit_metadata import AuditMetadata, AuditMetadataDict
-from .enums.proxy1 import Proxy1OrStr
-from .parser1 import Parser1, Parser1Dict
+from .enums.proxy_parse_options import ProxyParseOptionsOrStr
+from .parser_parse_options import ParserParseOptions, ParserParseOptionsDict
 from .unions.parse_format import ParseFormat, ParseFormatDict
 from .unions.redact_pii import RedactPii, RedactPiiDict
 
@@ -29,13 +29,13 @@ class ParseOptions(SdkBaseModel):
     exclude_tags: Optional[list[str]] = Field(default=UNSET, alias="excludeTags")
     """Tags to exclude from the output."""
 
-    headers: Optional[Any] = UNSET
+    headers: Optional[dict[str, Any]] = UNSET
     """Headers to send when additional network requests are required."""
 
     timeout: int = 30000
     """Timeout in milliseconds for the request. Default is 30000 (30 seconds). Maximum is 300000 (300 seconds)."""
 
-    parsers: Optional[list[Parser1]] = UNSET
+    parsers: Optional[list[ParserParseOptions]] = UNSET
     """Controls file parser behavior when relevant (for example PDF parser mode)."""
 
     skip_tls_verification: bool = Field(default=True, alias="skipTlsVerification")
@@ -51,7 +51,7 @@ class ParseOptions(SdkBaseModel):
     """Redact personally identifiable information from returned markdown. Pass ``true`` to use defaults, or an object to
     tune mode, entities, and replacement style."""
 
-    proxy: Optional[Proxy1OrStr] = UNSET
+    proxy: Optional[ProxyParseOptionsOrStr] = UNSET
     """Proxy mode for parse uploads. ``/parse`` supports only ``basic`` and ``auto``."""
 
     origin: str = "api"
@@ -73,14 +73,14 @@ class ParseOptionsDict(TypedDict):
     only_main_content: NotRequired[bool]
     include_tags: NotRequired[list[str]]
     exclude_tags: NotRequired[list[str]]
-    headers: NotRequired[Any]
+    headers: NotRequired[dict[str, Any]]
     timeout: NotRequired[int]
-    parsers: NotRequired[list[Parser1Dict]]
+    parsers: NotRequired[list[ParserParseOptionsDict]]
     skip_tls_verification: NotRequired[bool]
     remove_base64_images: NotRequired[bool]
     block_ads: NotRequired[bool]
     redact_pii: NotRequired[RedactPiiDict]
-    proxy: NotRequired[Proxy1OrStr]
+    proxy: NotRequired[ProxyParseOptionsOrStr]
     origin: NotRequired[str]
     integration: NotRequired[str | None]
     audit_metadata: NotRequired[AuditMetadataDict]

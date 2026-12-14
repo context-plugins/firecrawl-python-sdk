@@ -15,7 +15,7 @@ class ExtractRequest(SdkBaseModel):
     prompt: Optional[str] = UNSET
     """Prompt to guide the extraction process"""
 
-    schema_value: Optional[Any] = Field(default=UNSET, alias="schema")
+    schema_value: Optional[dict[str, Any]] = Field(default=UNSET, alias="schema")
     """Schema to define the structure of the extracted data. Must conform to `JSON Schema
     <https://json-schema.org/>`__."""
 
@@ -49,7 +49,7 @@ class ExtractRequest(SdkBaseModel):
 class ExtractRequestDict(TypedDict):
     urls: list[str]
     prompt: NotRequired[str]
-    schema_value: NotRequired[Any]
+    schema_value: NotRequired[dict[str, Any]]
     enable_web_search: NotRequired[bool]
     ignore_sitemap: NotRequired[bool]
     include_subdomains: NotRequired[bool]

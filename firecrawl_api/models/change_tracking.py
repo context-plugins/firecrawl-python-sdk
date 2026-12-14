@@ -7,16 +7,16 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
 from .enums.mode import ModeOrStr
-from .enums.type9 import Type9OrStr
+from .enums.type_change_tracking import TypeChangeTrackingOrStr
 
 
 class ChangeTracking(SdkBaseModel):
-    type_: Type9OrStr = Field(alias="type")
+    type_: TypeChangeTrackingOrStr = Field(alias="type")
     modes: Optional[list[ModeOrStr]] = UNSET
     """The mode to use for change tracking. 'git-diff' provides a detailed diff, and 'json' compares extracted JSON
     data."""
 
-    schema_value: Optional[Any] = Field(default=UNSET, alias="schema")
+    schema_value: Optional[dict[str, Any]] = Field(default=UNSET, alias="schema")
     """Schema for JSON extraction when using 'json' mode. Defines the structure of data to extract and compare. Must
     conform to `JSON Schema <https://json-schema.org/>`__."""
 
@@ -30,8 +30,8 @@ class ChangeTracking(SdkBaseModel):
 
 
 class ChangeTrackingDict(TypedDict):
-    type_: Type9OrStr
+    type_: TypeChangeTrackingOrStr
     modes: NotRequired[list[ModeOrStr]]
-    schema_value: NotRequired[Any]
+    schema_value: NotRequired[dict[str, Any]]
     prompt: NotRequired[str]
     tag: NotRequired[str | None]

@@ -4,12 +4,12 @@ from pydantic import Field
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .enums.type5 import Type5OrStr
+from .enums.type_links import TypeLinksOrStr
 
 
 class Links(SdkBaseModel):
-    type_: Type5OrStr = Field(alias="type")
+    type_: TypeLinksOrStr = Field(alias="type")
 
 
 class LinksDict(TypedDict):
-    type_: Type5OrStr
+    type_: TypeLinksOrStr

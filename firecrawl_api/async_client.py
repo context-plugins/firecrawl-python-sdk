@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import os
+from collections.abc import Awaitable, Callable, Sequence
 from functools import cached_property
 from types import TracebackType
 
@@ -26,12 +28,15 @@ from .base_client import DEFAULT_TIMEOUT, BaseFirecrawlApiClient
 from .core import (
     OPERATING_SYSTEM,
     PYTHON_RUNTIME,
+    AsyncBearerAuthScheme,
     AsyncHttpClient,
     AsyncHttpx2Client,
     AsyncRawClient,
-    BearerAuthScheme,
+    AsyncSdkHook,
+    AsyncSdkHooksDict,
+    LoggingOptionsOrDict,
     RetryOptionsOrDict,
-    no_auth,
+    UnconfiguredAuthScheme,
     param,
 )
 
@@ -43,15 +48,21 @@ class AsyncFirecrawlApiClient(BaseFirecrawlApiClient[AsyncRawClient]):
         base_url: str | None = None,
         timeout: float = DEFAULT_TIMEOUT,
         retry_options: int | RetryOptionsOrDict | None = None,
+        logging_options: LoggingOptionsOrDict | None = None,
+        hooks: Sequence[AsyncSdkHook] | AsyncSdkHooksDict | None = None,
         custom_async_http_client: AsyncHttpClient | None = None,
-        bearer_auth: str | None = None,
+        bearer_auth: str | Callable[[], Awaitable[str]] | None = None,
     ) -> None:
-        super().__init__(base_url=base_url, timeout=timeout, retry_options=retry_options)
+        super().__init__(
+            base_url=base_url, timeout=timeout, retry_options=retry_options, logging_options=logging_options
+        )
         self._raw_client = AsyncRawClient(
             http_client=(
                 custom_async_http_client if custom_async_http_client is not None else AsyncHttpx2Client(timeout=timeout)
             ),
             retry_options=self._retry_options,
+            logging_options=self._logging_options,
+            hooks=hooks if hooks is not None else [],
             global_headers=[
                 param[str]("User-Agent", "FirecrawlApiClient/v2 Python"),
                 param[str]("X-APIMatic-Lang", "Python"),
@@ -61,7 +72,13 @@ class AsyncFirecrawlApiClient(BaseFirecrawlApiClient[AsyncRawClient]):
                 param[str]("X-APIMatic-Runtime", PYTHON_RUNTIME),
             ],
         )
-        self._auth = AsyncAuthSchemes(bearer_auth=BearerAuthScheme(bearer_auth) if bearer_auth is not None else no_auth)
+        if bearer_auth is None:
+            bearer_auth = os.environ.get("FIRECRAWL_API_BEARER_AUTH", "").strip() or None
+        self._auth = AsyncAuthSchemes(
+            bearer_auth=(
+                AsyncBearerAuthScheme(bearer_auth) if bearer_auth is not None else UnconfiguredAuthScheme("bearer_auth")
+            ),
+        )
 
     @cached_property
     def account(self) -> AsyncAccount:

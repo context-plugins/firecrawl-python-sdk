@@ -6,13 +6,13 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, RFC3339DateTime, SdkBaseModel
-from .enums.status4 import Status4OrStr
+from .enums.status_extract_status_response import StatusExtractStatusResponseOrStr
 
 
 class ExtractStatusResponse(SdkBaseModel):
     success: Optional[bool] = UNSET
-    data: Optional[Any] = UNSET
-    status: Optional[Status4OrStr] = UNSET
+    data: Optional[dict[str, Any]] = UNSET
+    status: Optional[StatusExtractStatusResponseOrStr] = UNSET
     """The current status of the extract job"""
 
     expires_at: Optional[RFC3339DateTime] = Field(default=UNSET, alias="expiresAt")
@@ -22,7 +22,7 @@ class ExtractStatusResponse(SdkBaseModel):
 
 class ExtractStatusResponseDict(TypedDict):
     success: NotRequired[bool]
-    data: NotRequired[Any]
-    status: NotRequired[Status4OrStr]
+    data: NotRequired[dict[str, Any]]
+    status: NotRequired[StatusExtractStatusResponseOrStr]
     expires_at: NotRequired[RFC3339DateTime]
     tokens_used: NotRequired[int]

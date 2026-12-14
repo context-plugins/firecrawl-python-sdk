@@ -4,7 +4,7 @@
 
 Accessor: `client.agent` · Source: `firecrawl_api/apis/agent.py` · 3 operations
 
-Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
+Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
 ### client.agent.cancel_agent
 
@@ -28,13 +28,13 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_agent_status(job_id: UUID, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `job_id`
 - **Params**: `job_id` — path `jobId`
-- **Returns (parsed)**: `AgentResponse1`
-- **Returns (raw)**: `ApiResult[AgentResponse1, RawError]`
+- **Returns (parsed)**: `AgentResponseGetAgentStatus`
+- **Returns (raw)**: `ApiResult[AgentResponseGetAgentStatus, RawError]`
 - **Error**: `RawError` — **Case B**
 
 | Type | Source |
 | --- | --- |
-| `AgentResponse1` | `firecrawl_api/models/agent_response1.py` |
+| `AgentResponseGetAgentStatus` | `firecrawl_api/models/agent_response_get_agent_status.py` |
 
 ### client.agent.start_agent
 
@@ -46,7 +46,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `AgentResponse`
 - **Returns (raw)**: `ApiResult[AgentResponse, StartAgentErrorBody]`
 - **Error**: `StartAgentErrorBody` — **Case A (typed)**
-- **Error arms**: `Agent402Error1` [402] · `Agent429Error1` [429] · `RawError` [anything unmapped]
+- **Error arms**: `Agent402ErrorStartAgent` [402] · `Agent429ErrorStartAgent` [429] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -54,6 +54,6 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 | `AgentRequestDict` | `firecrawl_api/models/agent_request.py` |
 | `AgentResponse` | `firecrawl_api/models/agent_response.py` |
 | `StartAgentErrorBody` | `firecrawl_api/errors/start_agent_error.py` |
-| `Agent402Error1` | `firecrawl_api/models/agent402_error1.py` |
-| `Agent429Error1` | `firecrawl_api/models/agent429_error1.py` |
+| `Agent402ErrorStartAgent` | `firecrawl_api/models/agent402_error_start_agent.py` |
+| `Agent429ErrorStartAgent` | `firecrawl_api/models/agent429_error_start_agent.py` |
 

@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -20,7 +21,7 @@ from ..core import (
 from ..errors.start_agent_error import StartAgentErrorBody, start_agent_error_mapper
 from ..models.agent_request import AgentRequest, AgentRequestDict
 from ..models.agent_response import AgentResponse
-from ..models.agent_response1 import AgentResponse1
+from ..models.agent_response_get_agent_status import AgentResponseGetAgentStatus
 from ..models.success_response import SuccessResponse
 from ..server.server import Server
 
@@ -44,7 +45,9 @@ class Agent:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
         return unwrap(self._with_raw_response.cancel_agent(job_id, request_options=request_options))
 
-    def get_agent_status(self, job_id: UUID, *, request_options: RequestOptionsOrDict | None = None) -> AgentResponse1:
+    def get_agent_status(
+        self, job_id: UUID, *, request_options: RequestOptionsOrDict | None = None
+    ) -> AgentResponseGetAgentStatus:
         """Send a ``GET`` request.
 
         Args:
@@ -73,7 +76,8 @@ class Agent:
             Agent task started successfully
 
         Raises:
-            ApiError: Payment required Too many requests ``error`` is ``Agent402Error1 | Agent429Error1 | RawError``."""
+            ApiError: Payment required Too many requests ``error`` is ``Agent402ErrorStartAgent |
+                Agent429ErrorStartAgent | RawError``."""
         return unwrap(self._with_raw_response.start_agent(body, request_options=request_options))
 
     @property
@@ -86,7 +90,7 @@ class AsyncAgent:
         self._with_raw_response = AsyncAgentWithRawResponse(client, server, auth)
 
     async def cancel_agent(
-        self, job_id: UUID, *, request_options: RequestOptionsOrDict | None = None
+        self, job_id: UUID, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> SuccessResponse:
         """Send a ``DELETE`` request.
 
@@ -103,8 +107,8 @@ class AsyncAgent:
         return unwrap(await self._with_raw_response.cancel_agent(job_id, request_options=request_options))
 
     async def get_agent_status(
-        self, job_id: UUID, *, request_options: RequestOptionsOrDict | None = None
-    ) -> AgentResponse1:
+        self, job_id: UUID, *, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> AgentResponseGetAgentStatus:
         """Send a ``GET`` request.
 
         Args:
@@ -120,7 +124,7 @@ class AsyncAgent:
         return unwrap(await self._with_raw_response.get_agent_status(job_id, request_options=request_options))
 
     async def start_agent(
-        self, body: AgentRequest | AgentRequestDict, *, request_options: RequestOptionsOrDict | None = None
+        self, body: AgentRequest | AgentRequestDict, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> AgentResponse:
         """Send a ``POST`` request.
 
@@ -133,7 +137,8 @@ class AsyncAgent:
             Agent task started successfully
 
         Raises:
-            ApiError: Payment required Too many requests ``error`` is ``Agent402Error1 | Agent429Error1 | RawError``."""
+            ApiError: Payment required Too many requests ``error`` is ``Agent402ErrorStartAgent |
+                Agent429ErrorStartAgent | RawError``."""
         return unwrap(await self._with_raw_response.start_agent(body, request_options=request_options))
 
     @property
@@ -167,7 +172,7 @@ class AgentWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
 
     def get_agent_status(
         self, job_id: UUID, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[AgentResponse1, RawError]:
+    ) -> ApiResult[AgentResponseGetAgentStatus, RawError]:
         """Send a ``GET`` request.
 
         Args:
@@ -182,7 +187,7 @@ class AgentWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             url_template=self._server.default("/agent/{jobId}"),
             path_params=[param[UUID]("jobId", job_id)],
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[AgentResponse1],
+            decoder=json_decoder[AgentResponseGetAgentStatus],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -213,7 +218,7 @@ class AgentWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
 
 class AsyncAgentWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def cancel_agent(
-        self, job_id: UUID, *, request_options: RequestOptionsOrDict | None = None
+        self, job_id: UUID, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[SuccessResponse, RawError]:
         """Send a ``DELETE`` request.
 
@@ -236,8 +241,8 @@ class AsyncAgentWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         )
 
     async def get_agent_status(
-        self, job_id: UUID, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[AgentResponse1, RawError]:
+        self, job_id: UUID, *, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[AgentResponseGetAgentStatus, RawError]:
         """Send a ``GET`` request.
 
         Args:
@@ -252,13 +257,13 @@ class AsyncAgentWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
             url_template=self._server.default("/agent/{jobId}"),
             path_params=[param[UUID]("jobId", job_id)],
             auth_scheme=self._auth.bearer_auth,
-            decoder=async_json_decoder[AgentResponse1],
+            decoder=async_json_decoder[AgentResponseGetAgentStatus],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
 
     async def start_agent(
-        self, body: AgentRequest | AgentRequestDict, *, request_options: RequestOptionsOrDict | None = None
+        self, body: AgentRequest | AgentRequestDict, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[AgentResponse, StartAgentErrorBody]:
         """Send a ``POST`` request.
 

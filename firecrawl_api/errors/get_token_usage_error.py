@@ -4,10 +4,10 @@ from dataclasses import dataclass
 from typing import Final, TypeAlias
 
 from ..core import ErrorMapper, RawError, decode_json
-from ..models.team_token_usage404_error1 import TeamTokenUsage404Error1
-from ..models.team_token_usage500_error1 import TeamTokenUsage500Error1
+from ..models.team_token_usage404_error_get_token_usage import TeamTokenUsage404ErrorGetTokenUsage
+from ..models.team_token_usage500_error_get_token_usage import TeamTokenUsage500ErrorGetTokenUsage
 
-GetTokenUsageErrorBody: TypeAlias = TeamTokenUsage404Error1 | TeamTokenUsage500Error1 | RawError
+GetTokenUsageErrorBody: TypeAlias = TeamTokenUsage404ErrorGetTokenUsage | TeamTokenUsage500ErrorGetTokenUsage | RawError
 
 
 @dataclass(frozen=True, slots=True)
@@ -15,9 +15,9 @@ class _GetTokenUsageError:
     def map(self, status_code: int, content: bytes) -> GetTokenUsageErrorBody:
         match status_code:
             case 404:
-                return decode_json[TeamTokenUsage404Error1](content)
+                return decode_json[TeamTokenUsage404ErrorGetTokenUsage](content)
             case 500:
-                return decode_json[TeamTokenUsage500Error1](content)
+                return decode_json[TeamTokenUsage500ErrorGetTokenUsage](content)
             case _:
                 return RawError(status_code, content)
 

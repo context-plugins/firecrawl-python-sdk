@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -42,7 +43,8 @@ class Extraction:
             Successful extraction
 
         Raises:
-            ApiError: Invalid request Server error ``error`` is ``Extract400Error1 | Extract500Error1 | RawError``."""
+            ApiError: Invalid request Server error ``error`` is ``Extract400ErrorExtractData |
+                Extract500ErrorExtractData | RawError``."""
         return unwrap(self._with_raw_response.extract_data(body, request_options=request_options))
 
     def get_extract_status(
@@ -72,7 +74,7 @@ class AsyncExtraction:
         self._with_raw_response = AsyncExtractionWithRawResponse(client, server, auth)
 
     async def extract_data(
-        self, body: ExtractRequest | ExtractRequestDict, *, request_options: RequestOptionsOrDict | None = None
+        self, body: ExtractRequest | ExtractRequestDict, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ExtractResponse:
         """Send a ``POST`` request.
 
@@ -85,11 +87,12 @@ class AsyncExtraction:
             Successful extraction
 
         Raises:
-            ApiError: Invalid request Server error ``error`` is ``Extract400Error1 | Extract500Error1 | RawError``."""
+            ApiError: Invalid request Server error ``error`` is ``Extract400ErrorExtractData |
+                Extract500ErrorExtractData | RawError``."""
         return unwrap(await self._with_raw_response.extract_data(body, request_options=request_options))
 
     async def get_extract_status(
-        self, id_: UUID, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: UUID, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ExtractStatusResponse:
         """Send a ``GET`` request.
 
@@ -159,7 +162,7 @@ class ExtractionWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
 
 class AsyncExtractionWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def extract_data(
-        self, body: ExtractRequest | ExtractRequestDict, *, request_options: RequestOptionsOrDict | None = None
+        self, body: ExtractRequest | ExtractRequestDict, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ExtractResponse, ExtractDataErrorBody]:
         """Send a ``POST`` request.
 
@@ -182,7 +185,7 @@ class AsyncExtractionWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         )
 
     async def get_extract_status(
-        self, id_: UUID, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: UUID, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ExtractStatusResponse, RawError]:
         """Send a ``GET`` request.
 

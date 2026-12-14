@@ -8,7 +8,7 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
 from .diff import Diff, DiffDict
-from .enums.status3 import Status3OrStr
+from .enums.status_same import StatusSameOrStr
 from .monitor_page_judgment import MonitorPageJudgment, MonitorPageJudgmentDict
 from .snapshot import Snapshot, SnapshotDict
 
@@ -17,12 +17,12 @@ class MonitorCheckPage(SdkBaseModel):
     id: Optional[UUID] = UNSET
     target_id: Optional[str] = Field(default=UNSET, alias="targetId")
     url: Optional[str] = UNSET
-    status: Optional[Status3OrStr] = UNSET
+    status: Optional[StatusSameOrStr] = UNSET
     previous_scrape_id: OptionalNullable[UUID] = Field(default=UNSET, alias="previousScrapeId")
     current_scrape_id: OptionalNullable[UUID] = Field(default=UNSET, alias="currentScrapeId")
     status_code: OptionalNullable[int] = Field(default=UNSET, alias="statusCode")
     error: OptionalNullable[str] = UNSET
-    metadata: OptionalNullable[Any] = UNSET
+    metadata: OptionalNullable[dict[str, Any]] = UNSET
     """Extra per-page metadata. For search monitors this includes ``searchStatus``, the finer-grained search disposition
     behind the top-level ``status``: ``alert`` (maps to ``new``), ``already_seen``, ``watching``, ``ignored`` (all map
     to ``same``), or ``skipped`` (maps to ``error``)."""
@@ -46,12 +46,12 @@ class MonitorCheckPageDict(TypedDict):
     id: NotRequired[UUID]
     target_id: NotRequired[str]
     url: NotRequired[str]
-    status: NotRequired[Status3OrStr]
+    status: NotRequired[StatusSameOrStr]
     previous_scrape_id: NotRequired[UUID | None]
     current_scrape_id: NotRequired[UUID | None]
     status_code: NotRequired[int | None]
     error: NotRequired[str | None]
-    metadata: NotRequired[Any | None]
+    metadata: NotRequired[dict[str, Any] | None]
     judgment: NotRequired[MonitorPageJudgmentDict | None]
     diff: NotRequired[DiffDict | None]
     snapshot: NotRequired[SnapshotDict | None]

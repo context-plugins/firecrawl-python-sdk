@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -23,8 +24,8 @@ from ..errors.get_monitor_check_error import GetMonitorCheckErrorBody, get_monit
 from ..errors.get_monitor_error import GetMonitorErrorBody, get_monitor_error_mapper
 from ..errors.run_monitor_error import RunMonitorErrorBody, run_monitor_error_mapper
 from ..errors.update_monitor_error import UpdateMonitorErrorBody, update_monitor_error_mapper
-from ..models.enums.status2 import Status2OrStr
-from ..models.enums.status3 import Status3OrStr
+from ..models.enums.status_queued import StatusQueuedOrStr
+from ..models.enums.status_same import StatusSameOrStr
 from ..models.monitor_check_detail_response import MonitorCheckDetailResponse
 from ..models.monitor_check_list_response import MonitorCheckListResponse
 from ..models.monitor_create_request import MonitorCreateRequest, MonitorCreateRequestDict
@@ -99,7 +100,7 @@ class Monitoring:
         *,
         limit: int | None = 25,
         skip: int | None = 0,
-        status: Status3OrStr | None = None,
+        status: StatusSameOrStr | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> MonitorCheckDetailResponse:
         """Send a ``GET`` request.
@@ -130,7 +131,7 @@ class Monitoring:
         *,
         limit: int | None = 25,
         offset: int | None = 0,
-        status: Status2OrStr | None = None,
+        status: StatusQueuedOrStr | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> MonitorCheckListResponse:
         """Send a ``GET`` request.
@@ -226,7 +227,7 @@ class AsyncMonitoring:
         self,
         body: MonitorCreateRequest | MonitorCreateRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> MonitorResponse:
         """Send a ``POST`` request.
 
@@ -243,7 +244,7 @@ class AsyncMonitoring:
         return unwrap(await self._with_raw_response.create_monitor(body, request_options=request_options))
 
     async def delete_monitor(
-        self, monitor_id: UUID, *, request_options: RequestOptionsOrDict | None = None
+        self, monitor_id: UUID, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> SuccessResponse:
         """Send a ``DELETE`` request.
 
@@ -260,7 +261,7 @@ class AsyncMonitoring:
         return unwrap(await self._with_raw_response.delete_monitor(monitor_id, request_options=request_options))
 
     async def get_monitor(
-        self, monitor_id: UUID, *, request_options: RequestOptionsOrDict | None = None
+        self, monitor_id: UUID, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> MonitorResponse:
         """Send a ``GET`` request.
 
@@ -283,8 +284,8 @@ class AsyncMonitoring:
         *,
         limit: int | None = 25,
         skip: int | None = 0,
-        status: Status3OrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        status: StatusSameOrStr | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> MonitorCheckDetailResponse:
         """Send a ``GET`` request.
 
@@ -314,8 +315,8 @@ class AsyncMonitoring:
         *,
         limit: int | None = 25,
         offset: int | None = 0,
-        status: Status2OrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        status: StatusQueuedOrStr | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> MonitorCheckListResponse:
         """Send a ``GET`` request.
 
@@ -339,7 +340,11 @@ class AsyncMonitoring:
         )
 
     async def list_monitors(
-        self, *, limit: int | None = 25, offset: int | None = 0, request_options: RequestOptionsOrDict | None = None
+        self,
+        *,
+        limit: int | None = 25,
+        offset: int | None = 0,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> MonitorListResponse:
         """Send a ``GET`` request.
 
@@ -359,7 +364,7 @@ class AsyncMonitoring:
         )
 
     async def run_monitor(
-        self, monitor_id: UUID, *, request_options: RequestOptionsOrDict | None = None
+        self, monitor_id: UUID, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> MonitorRunResponse:
         """Send a ``POST`` request.
 
@@ -380,7 +385,7 @@ class AsyncMonitoring:
         monitor_id: UUID,
         body: MonitorUpdateRequest | MonitorUpdateRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> MonitorResponse:
         """Send a ``PATCH`` request.
 
@@ -481,7 +486,7 @@ class MonitoringWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
         *,
         limit: int | None = 25,
         skip: int | None = 0,
-        status: Status3OrStr | None = None,
+        status: StatusSameOrStr | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[MonitorCheckDetailResponse, GetMonitorCheckErrorBody]:
         """Send a ``GET`` request.
@@ -504,7 +509,7 @@ class MonitoringWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             query_params=[
                 param[int | None]("limit", limit),
                 param[int | None]("skip", skip),
-                param[Status3OrStr | None]("status", status),
+                param[StatusSameOrStr | None]("status", status),
             ],
             auth_scheme=self._auth.bearer_auth,
             decoder=json_decoder[MonitorCheckDetailResponse],
@@ -518,7 +523,7 @@ class MonitoringWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
         *,
         limit: int | None = 25,
         offset: int | None = 0,
-        status: Status2OrStr | None = None,
+        status: StatusQueuedOrStr | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[MonitorCheckListResponse, RawError]:
         """Send a ``GET`` request.
@@ -540,7 +545,7 @@ class MonitoringWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             query_params=[
                 param[int | None]("limit", limit),
                 param[int | None]("offset", offset),
-                param[Status2OrStr | None]("status", status),
+                param[StatusQueuedOrStr | None]("status", status),
             ],
             auth_scheme=self._auth.bearer_auth,
             decoder=json_decoder[MonitorCheckListResponse],
@@ -629,7 +634,7 @@ class AsyncMonitoringWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         self,
         body: MonitorCreateRequest | MonitorCreateRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[MonitorResponse, CreateMonitorErrorBody]:
         """Send a ``POST`` request.
 
@@ -652,7 +657,7 @@ class AsyncMonitoringWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         )
 
     async def delete_monitor(
-        self, monitor_id: UUID, *, request_options: RequestOptionsOrDict | None = None
+        self, monitor_id: UUID, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[SuccessResponse, DeleteMonitorErrorBody]:
         """Send a ``DELETE`` request.
 
@@ -675,7 +680,7 @@ class AsyncMonitoringWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         )
 
     async def get_monitor(
-        self, monitor_id: UUID, *, request_options: RequestOptionsOrDict | None = None
+        self, monitor_id: UUID, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[MonitorResponse, GetMonitorErrorBody]:
         """Send a ``GET`` request.
 
@@ -703,8 +708,8 @@ class AsyncMonitoringWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         *,
         limit: int | None = 25,
         skip: int | None = 0,
-        status: Status3OrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        status: StatusSameOrStr | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[MonitorCheckDetailResponse, GetMonitorCheckErrorBody]:
         """Send a ``GET`` request.
 
@@ -726,7 +731,7 @@ class AsyncMonitoringWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             query_params=[
                 param[int | None]("limit", limit),
                 param[int | None]("skip", skip),
-                param[Status3OrStr | None]("status", status),
+                param[StatusSameOrStr | None]("status", status),
             ],
             auth_scheme=self._auth.bearer_auth,
             decoder=async_json_decoder[MonitorCheckDetailResponse],
@@ -740,8 +745,8 @@ class AsyncMonitoringWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         *,
         limit: int | None = 25,
         offset: int | None = 0,
-        status: Status2OrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        status: StatusQueuedOrStr | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[MonitorCheckListResponse, RawError]:
         """Send a ``GET`` request.
 
@@ -762,7 +767,7 @@ class AsyncMonitoringWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             query_params=[
                 param[int | None]("limit", limit),
                 param[int | None]("offset", offset),
-                param[Status2OrStr | None]("status", status),
+                param[StatusQueuedOrStr | None]("status", status),
             ],
             auth_scheme=self._auth.bearer_auth,
             decoder=async_json_decoder[MonitorCheckListResponse],
@@ -771,7 +776,11 @@ class AsyncMonitoringWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         )
 
     async def list_monitors(
-        self, *, limit: int | None = 25, offset: int | None = 0, request_options: RequestOptionsOrDict | None = None
+        self,
+        *,
+        limit: int | None = 25,
+        offset: int | None = 0,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[MonitorListResponse, RawError]:
         """Send a ``GET`` request.
 
@@ -794,7 +803,7 @@ class AsyncMonitoringWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         )
 
     async def run_monitor(
-        self, monitor_id: UUID, *, request_options: RequestOptionsOrDict | None = None
+        self, monitor_id: UUID, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[MonitorRunResponse, RunMonitorErrorBody]:
         """Send a ``POST`` request.
 
@@ -821,7 +830,7 @@ class AsyncMonitoringWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         monitor_id: UUID,
         body: MonitorUpdateRequest | MonitorUpdateRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[MonitorResponse, UpdateMonitorErrorBody]:
         """Send a ``PATCH`` request.
 

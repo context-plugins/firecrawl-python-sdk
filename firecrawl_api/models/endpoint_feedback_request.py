@@ -27,7 +27,7 @@ class EndpointFeedbackRequest(SdkBaseModel):
     note: Optional[str] = UNSET
     url: Optional[str] = UNSET
     page_numbers: Optional[list[int]] = Field(default=UNSET, alias="pageNumbers")
-    metadata: Optional[Any] = UNSET
+    metadata: Optional[dict[str, Any]] = UNSET
     """Small endpoint-specific metadata object. Must be 8KB or smaller; do not include full endpoint results."""
 
 
@@ -45,4 +45,4 @@ class EndpointFeedbackRequestDict(TypedDict):
     note: NotRequired[str]
     url: NotRequired[str]
     page_numbers: NotRequired[list[int]]
-    metadata: NotRequired[Any]
+    metadata: NotRequired[dict[str, Any]]

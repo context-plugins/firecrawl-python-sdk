@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -39,8 +40,8 @@ class MappingApi:
             Successful response
 
         Raises:
-            ApiError: Payment required Too many requests Server error ``error`` is ``Map402Error1 | Map429Error1 |
-                Map500Error1 | RawError``."""
+            ApiError: Payment required Too many requests Server error ``error`` is ``Map402ErrorMapUrls |
+                Map429ErrorMapUrls | Map500ErrorMapUrls | RawError``."""
         return unwrap(self._with_raw_response.map_urls(body, request_options=request_options))
 
     @property
@@ -53,7 +54,7 @@ class AsyncMappingApi:
         self._with_raw_response = AsyncMappingApiWithRawResponse(client, server, auth)
 
     async def map_urls(
-        self, body: MapRequest | MapRequestDict, *, request_options: RequestOptionsOrDict | None = None
+        self, body: MapRequest | MapRequestDict, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> MapResponse:
         """Send a ``POST`` request.
 
@@ -66,8 +67,8 @@ class AsyncMappingApi:
             Successful response
 
         Raises:
-            ApiError: Payment required Too many requests Server error ``error`` is ``Map402Error1 | Map429Error1 |
-                Map500Error1 | RawError``."""
+            ApiError: Payment required Too many requests Server error ``error`` is ``Map402ErrorMapUrls |
+                Map429ErrorMapUrls | Map500ErrorMapUrls | RawError``."""
         return unwrap(await self._with_raw_response.map_urls(body, request_options=request_options))
 
     @property
@@ -102,7 +103,7 @@ class MappingApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
 
 class AsyncMappingApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def map_urls(
-        self, body: MapRequest | MapRequestDict, *, request_options: RequestOptionsOrDict | None = None
+        self, body: MapRequest | MapRequestDict, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[MapResponse, MapUrlsErrorBody]:
         """Send a ``POST`` request.
 

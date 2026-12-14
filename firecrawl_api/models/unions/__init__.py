@@ -2,16 +2,14 @@ from .action import Action, ActionDict
 from .any_other_metadata import AnyOtherMetadata, AnyOtherMetadataDict
 from .category import Category, CategoryDict
 from .description import Description, DescriptionDict
-from .format1 import Format1, Format1Dict
-from .formats import Formats, FormatsDict
+from .format_scrape_options import FormatScrapeOptions, FormatScrapeOptionsDict
 from .keywords import Keywords, KeywordsDict
-from .language1 import Language1, Language1Dict
+from .language_metadata import LanguageMetadata, LanguageMetadataDict
 from .monitor_target import MonitorTarget, MonitorTargetDict
 from .parse_format import ParseFormat, ParseFormatDict
-from .parse_formats import ParseFormats, ParseFormatsDict
 from .redact_pii import RedactPii, RedactPiiDict
 from .search_research_papers_response import SearchResearchPapersResponse, SearchResearchPapersResponseDict
-from .source1 import Source1, Source1Dict
+from .source_search_request import SourceSearchRequest, SourceSearchRequestDict
 from .title import Title, TitleDict
 from .wait import Wait, WaitDict
 
@@ -24,26 +22,22 @@ __all__ = [
     "CategoryDict",
     "Description",
     "DescriptionDict",
-    "Format1",
-    "Format1Dict",
-    "Formats",
-    "FormatsDict",
+    "FormatScrapeOptions",
+    "FormatScrapeOptionsDict",
     "Keywords",
     "KeywordsDict",
-    "Language1",
-    "Language1Dict",
+    "LanguageMetadata",
+    "LanguageMetadataDict",
     "MonitorTarget",
     "MonitorTargetDict",
     "ParseFormat",
     "ParseFormatDict",
-    "ParseFormats",
-    "ParseFormatsDict",
     "RedactPii",
     "RedactPiiDict",
     "SearchResearchPapersResponse",
     "SearchResearchPapersResponseDict",
-    "Source1",
-    "Source1Dict",
+    "SourceSearchRequest",
+    "SourceSearchRequestDict",
     "Title",
     "TitleDict",
     "Wait",

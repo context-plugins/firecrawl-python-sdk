@@ -3,14 +3,14 @@ from __future__ import annotations
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .links2 import Links2, Links2Dict
+from .links_map_response import LinksMapResponse, LinksMapResponseDict
 
 
 class MapResponse(SdkBaseModel):
     success: Optional[bool] = UNSET
-    links: Optional[list[Links2]] = UNSET
+    links: Optional[list[LinksMapResponse]] = UNSET
 
 
 class MapResponseDict(TypedDict):
     success: NotRequired[bool]
-    links: NotRequired[list[Links2Dict]]
+    links: NotRequired[list[LinksMapResponseDict]]

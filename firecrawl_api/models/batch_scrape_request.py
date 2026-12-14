@@ -13,7 +13,7 @@ from .parser import Parser, ParserDict
 from .profile import Profile, ProfileDict
 from .threat_protection_override import ThreatProtectionOverride, ThreatProtectionOverrideDict
 from .unions.action import Action, ActionDict
-from .unions.format1 import Format1, Format1Dict
+from .unions.format_scrape_options import FormatScrapeOptions, FormatScrapeOptionsDict
 from .unions.redact_pii import RedactPii, RedactPiiDict
 from .webhook import Webhook, WebhookDict
 
@@ -32,7 +32,7 @@ class BatchScrapeRequest(SdkBaseModel):
     request, a batch scrape using the remaining valid URLs will be created, and the invalid URLs will be returned in the
     invalidURLs field of the response."""
 
-    formats: Optional[list[Format1]] = UNSET
+    formats: Optional[list[FormatScrapeOptions]] = UNSET
     """Output formats to include in the response. You can specify one or more formats, either as strings (e.g.,
     ``'markdown'``) or as objects with additional options (e.g., ``{ type: 'json', schema: {...} }``). Some formats
     require specific options to be set. Example: ``['markdown', { type: 'json', schema: {...} }]``."""
@@ -66,7 +66,7 @@ class BatchScrapeRequest(SdkBaseModel):
     cached data is found, a 404 with error code SCRAPE_NO_CACHED_DATA is returned. Set to 1 to accept any cached data
     regardless of age."""
 
-    headers: Optional[Any] = UNSET
+    headers: Optional[dict[str, Any]] = UNSET
     """Headers to send with the request. Can be used to send cookies, user-agent, etc."""
 
     wait_for: int = Field(default=0, alias="waitFor")
@@ -153,14 +153,14 @@ class BatchScrapeRequestDict(TypedDict):
     webhook: NotRequired[WebhookDict]
     max_concurrency: NotRequired[int]
     ignore_invalid_urls: NotRequired[bool]
-    formats: NotRequired[list[Format1Dict]]
+    formats: NotRequired[list[FormatScrapeOptionsDict]]
     only_main_content: NotRequired[bool]
     only_clean_content: NotRequired[bool]
     include_tags: NotRequired[list[str]]
     exclude_tags: NotRequired[list[str]]
     max_age: NotRequired[int]
     min_age: NotRequired[int]
-    headers: NotRequired[Any]
+    headers: NotRequired[dict[str, Any]]
     wait_for: NotRequired[int]
     mobile: NotRequired[bool]
     skip_tls_verification: NotRequired[bool]

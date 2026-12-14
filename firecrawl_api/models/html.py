@@ -4,12 +4,12 @@ from pydantic import Field
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .enums.type3 import Type3OrStr
+from .enums.type_html import TypeHtmlOrStr
 
 
 class Html(SdkBaseModel):
-    type_: Type3OrStr = Field(alias="type")
+    type_: TypeHtmlOrStr = Field(alias="type")
 
 
 class HtmlDict(TypedDict):
-    type_: Type3OrStr
+    type_: TypeHtmlOrStr

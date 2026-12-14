@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -44,7 +45,9 @@ class AsyncMiscellaneous:
     def __init__(self, client: AsyncRawClient, server: Server, auth: AsyncAuthSchemes) -> None:
         self._with_raw_response = AsyncMiscellaneousWithRawResponse(client, server, auth)
 
-    async def get_queue_status(self, *, request_options: RequestOptionsOrDict | None = None) -> TeamQueueStatusResponse:
+    async def get_queue_status(
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> TeamQueueStatusResponse:
         """Send a ``GET`` request.
 
         Args:
@@ -87,7 +90,7 @@ class MiscellaneousWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSch
 
 class AsyncMiscellaneousWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def get_queue_status(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[TeamQueueStatusResponse, RawError]:
         """Send a ``GET`` request.
 

@@ -4,7 +4,7 @@
 
 Accessor: `client.search` · Source: `firecrawl_api/apis/search.py` · 2 operations
 
-Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
+Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
 ### client.search.search_and_scrape
 
@@ -16,7 +16,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `SearchResponse`
 - **Returns (raw)**: `ApiResult[SearchResponse, SearchAndScrapeErrorBody]`
 - **Error**: `SearchAndScrapeErrorBody` — **Case A (typed)**
-- **Error arms**: `Search408Error1` [408] · `Search500Error1` [500] · `RawError` [anything unmapped]
+- **Error arms**: `Search408ErrorSearchAndScrape` [408] · `Search500ErrorSearchAndScrape` [500] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -24,8 +24,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 | `SearchRequestDict` | `firecrawl_api/models/search_request.py` |
 | `SearchResponse` | `firecrawl_api/models/search_response.py` |
 | `SearchAndScrapeErrorBody` | `firecrawl_api/errors/search_and_scrape_error.py` |
-| `Search408Error1` | `firecrawl_api/models/search408_error1.py` |
-| `Search500Error1` | `firecrawl_api/models/search500_error1.py` |
+| `Search408ErrorSearchAndScrape` | `firecrawl_api/models/search408_error_search_and_scrape.py` |
+| `Search500ErrorSearchAndScrape` | `firecrawl_api/models/search500_error_search_and_scrape.py` |
 
 ### client.search.submit_search_feedback
 

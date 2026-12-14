@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -27,7 +28,7 @@ from ..models.crawl_params_preview_request import CrawlParamsPreviewRequest, Cra
 from ..models.crawl_params_preview_response import CrawlParamsPreviewResponse
 from ..models.crawl_request import CrawlRequest, CrawlRequestDict
 from ..models.crawl_response import CrawlResponse
-from ..models.crawl_response1 import CrawlResponse1
+from ..models.crawl_response_cancel_crawl import CrawlResponseCancelCrawl
 from ..models.crawl_status_response_obj import CrawlStatusResponseObj
 from ..server.server import Server
 
@@ -36,7 +37,9 @@ class Crawling:
     def __init__(self, client: RawClient, server: Server, auth: AuthSchemes) -> None:
         self._with_raw_response = CrawlingWithRawResponse(client, server, auth)
 
-    def cancel_crawl(self, id_: UUID, *, request_options: RequestOptionsOrDict | None = None) -> CrawlResponse1:
+    def cancel_crawl(
+        self, id_: UUID, *, request_options: RequestOptionsOrDict | None = None
+    ) -> CrawlResponseCancelCrawl:
         """Send a ``DELETE`` request.
 
         Args:
@@ -48,7 +51,8 @@ class Crawling:
             Successful cancellation
 
         Raises:
-            ApiError: Crawl job not found Server error ``error`` is ``Crawl404Error1 | Crawl500Error1 | RawError``."""
+            ApiError: Crawl job not found Server error ``error`` is ``Crawl404ErrorCancelCrawl | Crawl500ErrorModel |
+                RawError``."""
         return unwrap(self._with_raw_response.cancel_crawl(id_, request_options=request_options))
 
     def crawl_params_preview(
@@ -68,8 +72,9 @@ class Crawling:
             Successful response with generated crawl parameters
 
         Raises:
-            ApiError: Bad request Unauthorized Server error ``error`` is ``CrawlParamsPreview400Error1 |
-                CrawlParamsPreview401Error1 | CrawlParamsPreview500Error1 | RawError``."""
+            ApiError: Bad request Unauthorized Server error ``error`` is ``CrawlParamsPreview400ErrorCrawlParamsPreview
+                | CrawlParamsPreview401ErrorCrawlParamsPreview | CrawlParamsPreview500ErrorCrawlParamsPreview |
+                RawError``."""
         return unwrap(self._with_raw_response.crawl_params_preview(body, request_options=request_options))
 
     def crawl_urls(
@@ -86,8 +91,8 @@ class Crawling:
             Successful response
 
         Raises:
-            ApiError: Payment required Too many requests Server error ``error`` is ``Crawl402Error1 | Crawl429Error1 |
-                Crawl500Error1 | RawError``."""
+            ApiError: Payment required Too many requests Server error ``error`` is ``Crawl402ErrorModel |
+                Crawl429ErrorModel | Crawl500ErrorModel | RawError``."""
         return unwrap(self._with_raw_response.crawl_urls(body, request_options=request_options))
 
     def get_active_crawls(self, *, request_options: RequestOptionsOrDict | None = None) -> CrawlActiveResponse:
@@ -101,8 +106,8 @@ class Crawling:
             Successful response
 
         Raises:
-            ApiError: Payment required Too many requests Server error ``error`` is ``CrawlActive402Error1 |
-                CrawlActive429Error1 | CrawlActive500Error1 | RawError``."""
+            ApiError: Payment required Too many requests Server error ``error`` is ``CrawlActive402ErrorGetActiveCrawls
+                | CrawlActive429ErrorGetActiveCrawls | CrawlActive500ErrorGetActiveCrawls | RawError``."""
         return unwrap(self._with_raw_response.get_active_crawls(request_options=request_options))
 
     def get_crawl_errors(
@@ -119,8 +124,8 @@ class Crawling:
             Successful response
 
         Raises:
-            ApiError: Payment required Too many requests Server error ``error`` is ``CrawlErrors402Error1 |
-                CrawlErrors429Error1 | CrawlErrors500Error1 | RawError``."""
+            ApiError: Payment required Too many requests Server error ``error`` is ``CrawlErrors402ErrorGetCrawlErrors |
+                CrawlErrors429ErrorGetCrawlErrors | CrawlErrors500ErrorGetCrawlErrors | RawError``."""
         return unwrap(self._with_raw_response.get_crawl_errors(id_, request_options=request_options))
 
     def get_crawl_status(
@@ -137,8 +142,8 @@ class Crawling:
             Successful response
 
         Raises:
-            ApiError: Payment required Too many requests Server error ``error`` is ``Crawl402Error1 | Crawl429Error1 |
-                Crawl500Error1 | RawError``."""
+            ApiError: Payment required Too many requests Server error ``error`` is ``Crawl402ErrorModel |
+                Crawl429ErrorModel | Crawl500ErrorModel | RawError``."""
         return unwrap(self._with_raw_response.get_crawl_status(id_, request_options=request_options))
 
     @property
@@ -150,7 +155,9 @@ class AsyncCrawling:
     def __init__(self, client: AsyncRawClient, server: Server, auth: AsyncAuthSchemes) -> None:
         self._with_raw_response = AsyncCrawlingWithRawResponse(client, server, auth)
 
-    async def cancel_crawl(self, id_: UUID, *, request_options: RequestOptionsOrDict | None = None) -> CrawlResponse1:
+    async def cancel_crawl(
+        self, id_: UUID, *, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> CrawlResponseCancelCrawl:
         """Send a ``DELETE`` request.
 
         Args:
@@ -162,14 +169,15 @@ class AsyncCrawling:
             Successful cancellation
 
         Raises:
-            ApiError: Crawl job not found Server error ``error`` is ``Crawl404Error1 | Crawl500Error1 | RawError``."""
+            ApiError: Crawl job not found Server error ``error`` is ``Crawl404ErrorCancelCrawl | Crawl500ErrorModel |
+                RawError``."""
         return unwrap(await self._with_raw_response.cancel_crawl(id_, request_options=request_options))
 
     async def crawl_params_preview(
         self,
         body: CrawlParamsPreviewRequest | CrawlParamsPreviewRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CrawlParamsPreviewResponse:
         """Send a ``POST`` request.
 
@@ -182,12 +190,13 @@ class AsyncCrawling:
             Successful response with generated crawl parameters
 
         Raises:
-            ApiError: Bad request Unauthorized Server error ``error`` is ``CrawlParamsPreview400Error1 |
-                CrawlParamsPreview401Error1 | CrawlParamsPreview500Error1 | RawError``."""
+            ApiError: Bad request Unauthorized Server error ``error`` is ``CrawlParamsPreview400ErrorCrawlParamsPreview
+                | CrawlParamsPreview401ErrorCrawlParamsPreview | CrawlParamsPreview500ErrorCrawlParamsPreview |
+                RawError``."""
         return unwrap(await self._with_raw_response.crawl_params_preview(body, request_options=request_options))
 
     async def crawl_urls(
-        self, body: CrawlRequest | CrawlRequestDict, *, request_options: RequestOptionsOrDict | None = None
+        self, body: CrawlRequest | CrawlRequestDict, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> CrawlResponse:
         """Send a ``POST`` request.
 
@@ -200,11 +209,13 @@ class AsyncCrawling:
             Successful response
 
         Raises:
-            ApiError: Payment required Too many requests Server error ``error`` is ``Crawl402Error1 | Crawl429Error1 |
-                Crawl500Error1 | RawError``."""
+            ApiError: Payment required Too many requests Server error ``error`` is ``Crawl402ErrorModel |
+                Crawl429ErrorModel | Crawl500ErrorModel | RawError``."""
         return unwrap(await self._with_raw_response.crawl_urls(body, request_options=request_options))
 
-    async def get_active_crawls(self, *, request_options: RequestOptionsOrDict | None = None) -> CrawlActiveResponse:
+    async def get_active_crawls(
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> CrawlActiveResponse:
         """Send a ``GET`` request.
 
         Args:
@@ -215,12 +226,12 @@ class AsyncCrawling:
             Successful response
 
         Raises:
-            ApiError: Payment required Too many requests Server error ``error`` is ``CrawlActive402Error1 |
-                CrawlActive429Error1 | CrawlActive500Error1 | RawError``."""
+            ApiError: Payment required Too many requests Server error ``error`` is ``CrawlActive402ErrorGetActiveCrawls
+                | CrawlActive429ErrorGetActiveCrawls | CrawlActive500ErrorGetActiveCrawls | RawError``."""
         return unwrap(await self._with_raw_response.get_active_crawls(request_options=request_options))
 
     async def get_crawl_errors(
-        self, id_: UUID, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: UUID, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> CrawlErrorsResponseObj:
         """Send a ``GET`` request.
 
@@ -233,12 +244,12 @@ class AsyncCrawling:
             Successful response
 
         Raises:
-            ApiError: Payment required Too many requests Server error ``error`` is ``CrawlErrors402Error1 |
-                CrawlErrors429Error1 | CrawlErrors500Error1 | RawError``."""
+            ApiError: Payment required Too many requests Server error ``error`` is ``CrawlErrors402ErrorGetCrawlErrors |
+                CrawlErrors429ErrorGetCrawlErrors | CrawlErrors500ErrorGetCrawlErrors | RawError``."""
         return unwrap(await self._with_raw_response.get_crawl_errors(id_, request_options=request_options))
 
     async def get_crawl_status(
-        self, id_: UUID, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: UUID, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> CrawlStatusResponseObj:
         """Send a ``GET`` request.
 
@@ -251,8 +262,8 @@ class AsyncCrawling:
             Successful response
 
         Raises:
-            ApiError: Payment required Too many requests Server error ``error`` is ``Crawl402Error1 | Crawl429Error1 |
-                Crawl500Error1 | RawError``."""
+            ApiError: Payment required Too many requests Server error ``error`` is ``Crawl402ErrorModel |
+                Crawl429ErrorModel | Crawl500ErrorModel | RawError``."""
         return unwrap(await self._with_raw_response.get_crawl_status(id_, request_options=request_options))
 
     @property
@@ -263,7 +274,7 @@ class AsyncCrawling:
 class CrawlingWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def cancel_crawl(
         self, id_: UUID, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[CrawlResponse1, CancelCrawlErrorBody]:
+    ) -> ApiResult[CrawlResponseCancelCrawl, CancelCrawlErrorBody]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -279,7 +290,7 @@ class CrawlingWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
             path_params=[param[UUID]("id", id_)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[CrawlResponse1],
+            decoder=json_decoder[CrawlResponseCancelCrawl],
             error_mapper=cancel_crawl_error_mapper,
             request_options=request_options,
         )
@@ -400,8 +411,8 @@ class CrawlingWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
 
 class AsyncCrawlingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def cancel_crawl(
-        self, id_: UUID, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[CrawlResponse1, CancelCrawlErrorBody]:
+        self, id_: UUID, *, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[CrawlResponseCancelCrawl, CancelCrawlErrorBody]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -417,7 +428,7 @@ class AsyncCrawlingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             path_params=[param[UUID]("id", id_)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.bearer_auth,
-            decoder=async_json_decoder[CrawlResponse1],
+            decoder=async_json_decoder[CrawlResponseCancelCrawl],
             error_mapper=cancel_crawl_error_mapper,
             request_options=request_options,
         )
@@ -426,7 +437,7 @@ class AsyncCrawlingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         self,
         body: CrawlParamsPreviewRequest | CrawlParamsPreviewRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CrawlParamsPreviewResponse, CrawlParamsPreviewErrorBody]:
         """Send a ``POST`` request.
 
@@ -449,7 +460,7 @@ class AsyncCrawlingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def crawl_urls(
-        self, body: CrawlRequest | CrawlRequestDict, *, request_options: RequestOptionsOrDict | None = None
+        self, body: CrawlRequest | CrawlRequestDict, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[CrawlResponse, CrawlUrlsErrorBody]:
         """Send a ``POST`` request.
 
@@ -472,7 +483,7 @@ class AsyncCrawlingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def get_active_crawls(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[CrawlActiveResponse, GetActiveCrawlsErrorBody]:
         """Send a ``GET`` request.
 
@@ -492,7 +503,7 @@ class AsyncCrawlingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def get_crawl_errors(
-        self, id_: UUID, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: UUID, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[CrawlErrorsResponseObj, GetCrawlErrorsErrorBody]:
         """Send a ``GET`` request.
 
@@ -514,7 +525,7 @@ class AsyncCrawlingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def get_crawl_status(
-        self, id_: UUID, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: UUID, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[CrawlStatusResponseObj, GetCrawlStatusErrorBody]:
         """Send a ``GET`` request.
 

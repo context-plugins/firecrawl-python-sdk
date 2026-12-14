@@ -4,13 +4,13 @@ from pydantic import Field
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .enums.type23 import Type23OrStr
+from .enums.type_press_a_key import TypePressAKeyOrStr
 
 
 class PressAKey(SdkBaseModel):
     """Press a key on the page. See https://asawicki.info/nosense/doc/devices/keyboard/key_codes.html for key codes."""
 
-    type_: Type23OrStr = Field(alias="type")
+    type_: TypePressAKeyOrStr = Field(alias="type")
     """Press a key on the page"""
 
     key: str
@@ -18,5 +18,5 @@ class PressAKey(SdkBaseModel):
 
 
 class PressAKeyDict(TypedDict):
-    type_: Type23OrStr
+    type_: TypePressAKeyOrStr
     key: str

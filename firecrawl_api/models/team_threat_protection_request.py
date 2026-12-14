@@ -4,12 +4,12 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .enums.failure_policy1 import FailurePolicy1OrStr
-from .enums.mode6 import Mode6OrStr
+from .enums.failure_policy_variant_jahuaq import FailurePolicyVariantJahuaqOrStr
+from .enums.mode_off import ModeOffOrStr
 
 
 class TeamThreatProtectionRequest(SdkBaseModel):
-    mode: Mode6OrStr
+    mode: ModeOffOrStr
     """Threat protection mode. ``off`` disables checks; ``normal`` checks URLs against Google Web Risk (+2 credits per
     URL scanned)."""
 
@@ -25,7 +25,7 @@ class TeamThreatProtectionRequest(SdkBaseModel):
     blocked_tlds: Optional[list[str]] = Field(default=UNSET, alias="blockedTlds")
     """Top-level domains to block outright, lowercase without a leading dot."""
 
-    failure_policy: Optional[FailurePolicy1OrStr] = Field(default=UNSET, alias="failurePolicy")
+    failure_policy: Optional[FailurePolicyVariantJahuaqOrStr] = Field(default=UNSET, alias="failurePolicy")
     """Behavior when the classifier is unreachable: ``closed`` blocks (default), ``open`` allows."""
 
     allow_request_overrides: Optional[bool] = Field(default=UNSET, alias="allowRequestOverrides")
@@ -34,10 +34,10 @@ class TeamThreatProtectionRequest(SdkBaseModel):
 
 
 class TeamThreatProtectionRequestDict(TypedDict):
-    mode: Mode6OrStr
+    mode: ModeOffOrStr
     risk_score_threshold: NotRequired[int]
     blacklist: NotRequired[list[str]]
     whitelist: NotRequired[list[str]]
     blocked_tlds: NotRequired[list[str]]
-    failure_policy: NotRequired[FailurePolicy1OrStr]
+    failure_policy: NotRequired[FailurePolicyVariantJahuaqOrStr]
     allow_request_overrides: NotRequired[bool]

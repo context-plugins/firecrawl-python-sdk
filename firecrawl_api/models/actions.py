@@ -5,7 +5,7 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
 from .javascript_return import JavascriptReturn, JavascriptReturnDict
-from .scrape1 import Scrape1, Scrape1Dict
+from .scrape_actions import ScrapeActions, ScrapeActionsDict
 
 
 class Actions(SdkBaseModel):
@@ -15,7 +15,7 @@ class Actions(SdkBaseModel):
     screenshots: Optional[list[str]] = UNSET
     """Screenshot URLs, in the same order as the screenshot actions provided."""
 
-    scrapes: Optional[list[Scrape1]] = UNSET
+    scrapes: Optional[list[ScrapeActions]] = UNSET
     """Scrape contents, in the same order as the scrape actions provided."""
 
     javascript_returns: Optional[list[JavascriptReturn]] = Field(default=UNSET, alias="javascriptReturns")
@@ -27,6 +27,6 @@ class Actions(SdkBaseModel):
 
 class ActionsDict(TypedDict):
     screenshots: NotRequired[list[str]]
-    scrapes: NotRequired[list[Scrape1Dict]]
+    scrapes: NotRequired[list[ScrapeActionsDict]]
     javascript_returns: NotRequired[list[JavascriptReturnDict]]
     pdfs: NotRequired[list[str]]

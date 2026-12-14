@@ -5,7 +5,7 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
 from .audit_metadata import AuditMetadata, AuditMetadataDict
-from .enums.sitemap2 import Sitemap2, Sitemap2OrStr
+from .enums.sitemap_map_request import SitemapMapRequest, SitemapMapRequestOrStr
 from .location import Location, LocationDict
 from .threat_protection_override import ThreatProtectionOverride, ThreatProtectionOverrideDict
 
@@ -18,7 +18,7 @@ class MapRequest(SdkBaseModel):
     """Specify a search query to order the results by relevance. Example: 'blog' will return URLs that contain the word
     'blog' in the URL ordered by relevance."""
 
-    sitemap: Sitemap2OrStr = Sitemap2.INCLUDE
+    sitemap: SitemapMapRequestOrStr = SitemapMapRequest.INCLUDE
     """Sitemap mode when mapping. If you set it to ``skip``, the sitemap won't be used to find URLs. If you set it to
     ``only``, only URLs that are in the sitemap will be returned. By default (``include``), the sitemap and other
     methods will be used together to find URLs."""
@@ -58,7 +58,7 @@ class MapRequest(SdkBaseModel):
 class MapRequestDict(TypedDict):
     url: str
     search: NotRequired[str]
-    sitemap: NotRequired[Sitemap2OrStr]
+    sitemap: NotRequired[SitemapMapRequestOrStr]
     include_subdomains: NotRequired[bool]
     ignore_query_parameters: NotRequired[bool]
     ignore_cache: NotRequired[bool]

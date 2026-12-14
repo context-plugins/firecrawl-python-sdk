@@ -4,7 +4,7 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
-from .data2 import Data2, Data2Dict
+from .data_with_markdown import DataWithMarkdown, DataWithMarkdownDict
 
 
 class BatchScrapeStatusResponseObj(SdkBaseModel):
@@ -38,7 +38,7 @@ class BatchScrapeStatusResponseObj(SdkBaseModel):
     """The URL to retrieve the next 10MB of data. Returned if the batch scrape is not completed or if the response is
     larger than 10MB."""
 
-    data: Optional[list[Data2]] = UNSET
+    data: Optional[list[DataWithMarkdown]] = UNSET
     """The data of the batch scrape."""
 
 
@@ -52,4 +52,4 @@ class BatchScrapeStatusResponseObjDict(TypedDict):
     completed_at: NotRequired[RFC3339DateTime]
     duration: NotRequired[float]
     next: NotRequired[str | None]
-    data: NotRequired[list[Data2Dict]]
+    data: NotRequired[list[DataWithMarkdownDict]]

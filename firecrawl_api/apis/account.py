@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -14,7 +15,7 @@ from ..core import (
     raw_error_response,
     unwrap,
 )
-from ..models.enums.endpoint1 import Endpoint1OrStr
+from ..models.enums.endpoint_get_activity import EndpointGetActivityOrStr
 from ..models.team_activity_response import TeamActivityResponse
 from ..server.server import Server
 
@@ -26,7 +27,7 @@ class Account:
     def get_activity(
         self,
         *,
-        endpoint: Endpoint1OrStr | None = None,
+        endpoint: EndpointGetActivityOrStr | None = None,
         limit: int | None = 50,
         cursor: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
@@ -65,10 +66,10 @@ class AsyncAccount:
     async def get_activity(
         self,
         *,
-        endpoint: Endpoint1OrStr | None = None,
+        endpoint: EndpointGetActivityOrStr | None = None,
         limit: int | None = 50,
         cursor: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> TeamActivityResponse:
         """Lists your team's recent API activity from the last 24 hours. Returns metadata about each job including the
         job ID, which can be used with the corresponding GET endpoint (e.g. GET /crawl/{id}) to retrieve full results.
@@ -101,7 +102,7 @@ class AccountWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
     def get_activity(
         self,
         *,
-        endpoint: Endpoint1OrStr | None = None,
+        endpoint: EndpointGetActivityOrStr | None = None,
         limit: int | None = 50,
         cursor: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
@@ -123,7 +124,7 @@ class AccountWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
             http_method="GET",
             url_template=self._server.default("/team/activity"),
             query_params=[
-                param[Endpoint1OrStr | None]("endpoint", endpoint),
+                param[EndpointGetActivityOrStr | None]("endpoint", endpoint),
                 param[int | None]("limit", limit),
                 param[str | None]("cursor", cursor),
             ],
@@ -138,10 +139,10 @@ class AsyncAccountWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
     async def get_activity(
         self,
         *,
-        endpoint: Endpoint1OrStr | None = None,
+        endpoint: EndpointGetActivityOrStr | None = None,
         limit: int | None = 50,
         cursor: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[TeamActivityResponse, RawError]:
         """Lists your team's recent API activity from the last 24 hours. Returns metadata about each job including the
         job ID, which can be used with the corresponding GET endpoint (e.g. GET /crawl/{id}) to retrieve full results.
@@ -160,7 +161,7 @@ class AsyncAccountWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
             http_method="GET",
             url_template=self._server.default("/team/activity"),
             query_params=[
-                param[Endpoint1OrStr | None]("endpoint", endpoint),
+                param[EndpointGetActivityOrStr | None]("endpoint", endpoint),
                 param[int | None]("limit", limit),
                 param[str | None]("cursor", cursor),
             ],

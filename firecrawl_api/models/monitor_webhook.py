@@ -17,7 +17,7 @@ class MonitorWebhook(SdkBaseModel):
     headers: Optional[dict[str, str]] = UNSET
     """Headers to send to the webhook URL."""
 
-    metadata: Optional[Any] = UNSET
+    metadata: Optional[dict[str, Any]] = UNSET
     """Custom metadata included in webhook payloads."""
 
     events: Optional[list[EventOrStr]] = UNSET
@@ -27,5 +27,5 @@ class MonitorWebhook(SdkBaseModel):
 class MonitorWebhookDict(TypedDict):
     url: str
     headers: NotRequired[dict[str, str]]
-    metadata: NotRequired[Any]
+    metadata: NotRequired[dict[str, Any]]
     events: NotRequired[list[EventOrStr]]

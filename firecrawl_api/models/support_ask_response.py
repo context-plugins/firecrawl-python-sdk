@@ -14,13 +14,13 @@ class SupportAskResponse(SdkBaseModel):
     """Diagnosis and recommended fix."""
 
     confidence: Optional[ConfidenceOrStr] = UNSET
-    fix_parameters: OptionalNullable[Any] = Field(default=UNSET, alias="fixParameters")
+    fix_parameters: OptionalNullable[dict[str, Any]] = Field(default=UNSET, alias="fixParameters")
     """Machine-readable API parameters that may fix the issue."""
 
-    validation: OptionalNullable[Any] = UNSET
+    validation: OptionalNullable[dict[str, Any]] = UNSET
     """Validation result when the support agent tested or attempted a fix."""
 
-    feedback: OptionalNullable[Any] = UNSET
+    feedback: OptionalNullable[dict[str, Any]] = UNSET
     """Present when the support agent is blocked or needs more information."""
 
     duration_ms: Optional[int] = Field(default=UNSET, alias="durationMs")
@@ -30,7 +30,7 @@ class SupportAskResponse(SdkBaseModel):
 class SupportAskResponseDict(TypedDict):
     answer: NotRequired[str]
     confidence: NotRequired[ConfidenceOrStr]
-    fix_parameters: NotRequired[Any | None]
-    validation: NotRequired[Any | None]
-    feedback: NotRequired[Any | None]
+    fix_parameters: NotRequired[dict[str, Any] | None]
+    validation: NotRequired[dict[str, Any] | None]
+    feedback: NotRequired[dict[str, Any] | None]
     duration_ms: NotRequired[int]

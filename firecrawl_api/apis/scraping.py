@@ -7,6 +7,7 @@ from ..core import (
     ApiResult,
     AsyncFileInput,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     FileInput,
     RawClient,
     RequestOptionsOrDict,
@@ -73,8 +74,8 @@ class Scraping:
             Successful cancellation
 
         Raises:
-            ApiError: Batch scrape job not found Server error ``error`` is ``BatchScrape404Error1 | BatchScrape500Error1
-                | RawError``."""
+            ApiError: Batch scrape job not found Server error ``error`` is ``BatchScrape404ErrorCancelBatchScrape |
+                BatchScrape500ErrorModel | RawError``."""
         return unwrap(self._with_raw_response.cancel_batch_scrape(id_, request_options=request_options))
 
     def get_batch_scrape_errors(
@@ -91,8 +92,9 @@ class Scraping:
             Successful response
 
         Raises:
-            ApiError: Payment required Too many requests Server error ``error`` is ``BatchScrapeErrors402Error1 |
-                BatchScrapeErrors429Error1 | BatchScrapeErrors500Error1 | RawError``."""
+            ApiError: Payment required Too many requests Server error ``error`` is
+                ``BatchScrapeErrors402ErrorGetBatchScrapeErrors | BatchScrapeErrors429ErrorGetBatchScrapeErrors |
+                BatchScrapeErrors500ErrorGetBatchScrapeErrors | RawError``."""
         return unwrap(self._with_raw_response.get_batch_scrape_errors(id_, request_options=request_options))
 
     def get_batch_scrape_status(
@@ -109,8 +111,8 @@ class Scraping:
             Successful response
 
         Raises:
-            ApiError: Payment required Too many requests Server error ``error`` is ``BatchScrape402Error1 |
-                BatchScrape429Error1 | BatchScrape500Error1 | RawError``."""
+            ApiError: Payment required Too many requests Server error ``error`` is ``BatchScrape402ErrorModel |
+                BatchScrape429ErrorModel | BatchScrape500ErrorModel | RawError``."""
         return unwrap(self._with_raw_response.get_batch_scrape_status(id_, request_options=request_options))
 
     def get_scrape_status(self, job_id: UUID, *, request_options: RequestOptionsOrDict | None = None) -> ScrapeResponse:
@@ -125,8 +127,8 @@ class Scraping:
             Scrape job status
 
         Raises:
-            ApiError: Payment required Too many requests Server error ``error`` is ``Scrape402Error21 | Scrape429Error21
-                | Scrape500Error21 | RawError``."""
+            ApiError: Payment required Too many requests Server error ``error`` is ``Scrape402ErrorGetScrapeStatusModel
+                | Scrape429ErrorGetScrapeStatusModel | Scrape500ErrorGetScrapeStatusModel | RawError``."""
         return unwrap(self._with_raw_response.get_scrape_status(job_id, request_options=request_options))
 
     def interact_with_scrape_browser_session(
@@ -151,9 +153,12 @@ class Scraping:
             ApiError: Invalid job ID Payment required Forbidden Scrape job not found Scrape replay context is
                 unavailable or session could not be initialized Scrape browser session has already been destroyed Too
                 many active browser sessions Failed to communicate with browser service ``error`` is
-                ``ScrapeInteract400Error1 | ScrapeInteract402Error1 | ScrapeInteract403Error1 | ScrapeInteract404Error1
-                | ScrapeInteract409Error1 | ScrapeInteract410Error1 | ScrapeInteract429Error1 | ScrapeInteract502Error1
-                | RawError``."""
+                ``ScrapeInteract400ErrorInteractWithScrapeBrowserSession |
+                ScrapeInteract402ErrorInteractWithScrapeBrowserSession | ScrapeInteract403ErrorModel |
+                ScrapeInteract404ErrorModel | ScrapeInteract409ErrorInteractWithScrapeBrowserSession |
+                ScrapeInteract410ErrorInteractWithScrapeBrowserSession |
+                ScrapeInteract429ErrorInteractWithScrapeBrowserSession |
+                ScrapeInteract502ErrorInteractWithScrapeBrowserSession | RawError``."""
         return unwrap(
             self._with_raw_response.interact_with_scrape_browser_session(job_id, body, request_options=request_options)
         )
@@ -178,8 +183,8 @@ class Scraping:
             Successful response
 
         Raises:
-            ApiError: Bad request Payment required Too many requests Server error ``error`` is ``Parse400Error1 |
-                Parse402Error1 | Parse429Error1 | Parse500Error1 | RawError``."""
+            ApiError: Bad request Payment required Too many requests Server error ``error`` is ``Parse400ErrorParseFile
+                | Parse402ErrorParseFile | Parse429ErrorParseFile | Parse500ErrorParseFile | RawError``."""
         return unwrap(self._with_raw_response.parse_file(file, options=options, request_options=request_options))
 
     def scrape_and_extract_from_url(
@@ -196,8 +201,9 @@ class Scraping:
             Successful response
 
         Raises:
-            ApiError: Payment required Too many requests Server error ``error`` is ``Scrape402Error1 | Scrape429Error1 |
-                Scrape500Error1 | RawError``."""
+            ApiError: Payment required Too many requests Server error ``error`` is
+                ``Scrape402ErrorScrapeAndExtractFromUrl | Scrape429ErrorScrapeAndExtractFromUrl |
+                Scrape500ErrorScrapeAndExtractFromUrl | RawError``."""
         return unwrap(self._with_raw_response.scrape_and_extract_from_url(body, request_options=request_options))
 
     def scrape_and_extract_from_urls(
@@ -214,8 +220,8 @@ class Scraping:
             Successful response
 
         Raises:
-            ApiError: Payment required Too many requests Server error ``error`` is ``BatchScrape402Error1 |
-                BatchScrape429Error1 | BatchScrape500Error1 | RawError``."""
+            ApiError: Payment required Too many requests Server error ``error`` is ``BatchScrape402ErrorModel |
+                BatchScrape429ErrorModel | BatchScrape500ErrorModel | RawError``."""
         return unwrap(self._with_raw_response.scrape_and_extract_from_urls(body, request_options=request_options))
 
     def stop_interactive_scrape_browser_session(
@@ -232,8 +238,8 @@ class Scraping:
             Interactive scrape browser session stopped successfully
 
         Raises:
-            ApiError: Forbidden Interactive scrape browser session not found ``error`` is ``ScrapeInteract403Error1 |
-                ScrapeInteract404Error1 | RawError``."""
+            ApiError: Forbidden Interactive scrape browser session not found ``error`` is ``ScrapeInteract403ErrorModel
+                | ScrapeInteract404ErrorModel | RawError``."""
         return unwrap(
             self._with_raw_response.stop_interactive_scrape_browser_session(job_id, request_options=request_options)
         )
@@ -248,7 +254,7 @@ class AsyncScraping:
         self._with_raw_response = AsyncScrapingWithRawResponse(client, server, auth)
 
     async def cancel_batch_scrape(
-        self, id_: UUID, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: UUID, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> BatchScrapeResponse:
         """Send a ``DELETE`` request.
 
@@ -261,12 +267,12 @@ class AsyncScraping:
             Successful cancellation
 
         Raises:
-            ApiError: Batch scrape job not found Server error ``error`` is ``BatchScrape404Error1 | BatchScrape500Error1
-                | RawError``."""
+            ApiError: Batch scrape job not found Server error ``error`` is ``BatchScrape404ErrorCancelBatchScrape |
+                BatchScrape500ErrorModel | RawError``."""
         return unwrap(await self._with_raw_response.cancel_batch_scrape(id_, request_options=request_options))
 
     async def get_batch_scrape_errors(
-        self, id_: UUID, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: UUID, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> CrawlErrorsResponseObj:
         """Send a ``GET`` request.
 
@@ -279,12 +285,13 @@ class AsyncScraping:
             Successful response
 
         Raises:
-            ApiError: Payment required Too many requests Server error ``error`` is ``BatchScrapeErrors402Error1 |
-                BatchScrapeErrors429Error1 | BatchScrapeErrors500Error1 | RawError``."""
+            ApiError: Payment required Too many requests Server error ``error`` is
+                ``BatchScrapeErrors402ErrorGetBatchScrapeErrors | BatchScrapeErrors429ErrorGetBatchScrapeErrors |
+                BatchScrapeErrors500ErrorGetBatchScrapeErrors | RawError``."""
         return unwrap(await self._with_raw_response.get_batch_scrape_errors(id_, request_options=request_options))
 
     async def get_batch_scrape_status(
-        self, id_: UUID, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: UUID, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> BatchScrapeStatusResponseObj:
         """Send a ``GET`` request.
 
@@ -297,12 +304,12 @@ class AsyncScraping:
             Successful response
 
         Raises:
-            ApiError: Payment required Too many requests Server error ``error`` is ``BatchScrape402Error1 |
-                BatchScrape429Error1 | BatchScrape500Error1 | RawError``."""
+            ApiError: Payment required Too many requests Server error ``error`` is ``BatchScrape402ErrorModel |
+                BatchScrape429ErrorModel | BatchScrape500ErrorModel | RawError``."""
         return unwrap(await self._with_raw_response.get_batch_scrape_status(id_, request_options=request_options))
 
     async def get_scrape_status(
-        self, job_id: UUID, *, request_options: RequestOptionsOrDict | None = None
+        self, job_id: UUID, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ScrapeResponse:
         """Send a ``GET`` request.
 
@@ -315,8 +322,8 @@ class AsyncScraping:
             Scrape job status
 
         Raises:
-            ApiError: Payment required Too many requests Server error ``error`` is ``Scrape402Error21 | Scrape429Error21
-                | Scrape500Error21 | RawError``."""
+            ApiError: Payment required Too many requests Server error ``error`` is ``Scrape402ErrorGetScrapeStatusModel
+                | Scrape429ErrorGetScrapeStatusModel | Scrape500ErrorGetScrapeStatusModel | RawError``."""
         return unwrap(await self._with_raw_response.get_scrape_status(job_id, request_options=request_options))
 
     async def interact_with_scrape_browser_session(
@@ -324,7 +331,7 @@ class AsyncScraping:
         job_id: UUID,
         body: ScrapeInteractRequest | ScrapeInteractRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ScrapeInteractResponse:
         """Send a ``POST`` request.
 
@@ -341,9 +348,12 @@ class AsyncScraping:
             ApiError: Invalid job ID Payment required Forbidden Scrape job not found Scrape replay context is
                 unavailable or session could not be initialized Scrape browser session has already been destroyed Too
                 many active browser sessions Failed to communicate with browser service ``error`` is
-                ``ScrapeInteract400Error1 | ScrapeInteract402Error1 | ScrapeInteract403Error1 | ScrapeInteract404Error1
-                | ScrapeInteract409Error1 | ScrapeInteract410Error1 | ScrapeInteract429Error1 | ScrapeInteract502Error1
-                | RawError``."""
+                ``ScrapeInteract400ErrorInteractWithScrapeBrowserSession |
+                ScrapeInteract402ErrorInteractWithScrapeBrowserSession | ScrapeInteract403ErrorModel |
+                ScrapeInteract404ErrorModel | ScrapeInteract409ErrorInteractWithScrapeBrowserSession |
+                ScrapeInteract410ErrorInteractWithScrapeBrowserSession |
+                ScrapeInteract429ErrorInteractWithScrapeBrowserSession |
+                ScrapeInteract502ErrorInteractWithScrapeBrowserSession | RawError``."""
         return unwrap(
             await self._with_raw_response.interact_with_scrape_browser_session(
                 job_id, body, request_options=request_options
@@ -355,7 +365,7 @@ class AsyncScraping:
         file: AsyncFileInput,
         *,
         options: ParseOptions | ParseOptionsDict | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ScrapeResponse:
         """Send a ``POST`` request.
 
@@ -370,12 +380,12 @@ class AsyncScraping:
             Successful response
 
         Raises:
-            ApiError: Bad request Payment required Too many requests Server error ``error`` is ``Parse400Error1 |
-                Parse402Error1 | Parse429Error1 | Parse500Error1 | RawError``."""
+            ApiError: Bad request Payment required Too many requests Server error ``error`` is ``Parse400ErrorParseFile
+                | Parse402ErrorParseFile | Parse429ErrorParseFile | Parse500ErrorParseFile | RawError``."""
         return unwrap(await self._with_raw_response.parse_file(file, options=options, request_options=request_options))
 
     async def scrape_and_extract_from_url(
-        self, body: ScrapeRequest | ScrapeRequestDict, *, request_options: RequestOptionsOrDict | None = None
+        self, body: ScrapeRequest | ScrapeRequestDict, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ScrapeResponse:
         """Send a ``POST`` request.
 
@@ -388,12 +398,16 @@ class AsyncScraping:
             Successful response
 
         Raises:
-            ApiError: Payment required Too many requests Server error ``error`` is ``Scrape402Error1 | Scrape429Error1 |
-                Scrape500Error1 | RawError``."""
+            ApiError: Payment required Too many requests Server error ``error`` is
+                ``Scrape402ErrorScrapeAndExtractFromUrl | Scrape429ErrorScrapeAndExtractFromUrl |
+                Scrape500ErrorScrapeAndExtractFromUrl | RawError``."""
         return unwrap(await self._with_raw_response.scrape_and_extract_from_url(body, request_options=request_options))
 
     async def scrape_and_extract_from_urls(
-        self, body: BatchScrapeRequest | BatchScrapeRequestDict, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        body: BatchScrapeRequest | BatchScrapeRequestDict,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BatchScrapeResponseObj:
         """Send a ``POST`` request.
 
@@ -406,12 +420,12 @@ class AsyncScraping:
             Successful response
 
         Raises:
-            ApiError: Payment required Too many requests Server error ``error`` is ``BatchScrape402Error1 |
-                BatchScrape429Error1 | BatchScrape500Error1 | RawError``."""
+            ApiError: Payment required Too many requests Server error ``error`` is ``BatchScrape402ErrorModel |
+                BatchScrape429ErrorModel | BatchScrape500ErrorModel | RawError``."""
         return unwrap(await self._with_raw_response.scrape_and_extract_from_urls(body, request_options=request_options))
 
     async def stop_interactive_scrape_browser_session(
-        self, job_id: UUID, *, request_options: RequestOptionsOrDict | None = None
+        self, job_id: UUID, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> SuccessResponse:
         """Send a ``DELETE`` request.
 
@@ -424,8 +438,8 @@ class AsyncScraping:
             Interactive scrape browser session stopped successfully
 
         Raises:
-            ApiError: Forbidden Interactive scrape browser session not found ``error`` is ``ScrapeInteract403Error1 |
-                ScrapeInteract404Error1 | RawError``."""
+            ApiError: Forbidden Interactive scrape browser session not found ``error`` is ``ScrapeInteract403ErrorModel
+                | ScrapeInteract404ErrorModel | RawError``."""
         return unwrap(
             await self._with_raw_response.stop_interactive_scrape_browser_session(
                 job_id, request_options=request_options
@@ -660,7 +674,7 @@ class ScrapingWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
 
 class AsyncScrapingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def cancel_batch_scrape(
-        self, id_: UUID, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: UUID, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[BatchScrapeResponse, CancelBatchScrapeErrorBody]:
         """Send a ``DELETE`` request.
 
@@ -683,7 +697,7 @@ class AsyncScrapingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def get_batch_scrape_errors(
-        self, id_: UUID, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: UUID, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[CrawlErrorsResponseObj, GetBatchScrapeErrorsErrorBody]:
         """Send a ``GET`` request.
 
@@ -705,7 +719,7 @@ class AsyncScrapingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def get_batch_scrape_status(
-        self, id_: UUID, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: UUID, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[BatchScrapeStatusResponseObj, GetBatchScrapeStatusErrorBody]:
         """Send a ``GET`` request.
 
@@ -727,7 +741,7 @@ class AsyncScrapingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def get_scrape_status(
-        self, job_id: UUID, *, request_options: RequestOptionsOrDict | None = None
+        self, job_id: UUID, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ScrapeResponse, GetScrapeStatusErrorBody]:
         """Send a ``GET`` request.
 
@@ -753,7 +767,7 @@ class AsyncScrapingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         job_id: UUID,
         body: ScrapeInteractRequest | ScrapeInteractRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ScrapeInteractResponse, InteractWithScrapeBrowserSessionErrorBody]:
         """Send a ``POST`` request.
 
@@ -782,7 +796,7 @@ class AsyncScrapingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         file: AsyncFileInput,
         *,
         options: ParseOptions | ParseOptionsDict | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ScrapeResponse, ParseFileErrorBody]:
         """Send a ``POST`` request.
 
@@ -810,7 +824,7 @@ class AsyncScrapingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def scrape_and_extract_from_url(
-        self, body: ScrapeRequest | ScrapeRequestDict, *, request_options: RequestOptionsOrDict | None = None
+        self, body: ScrapeRequest | ScrapeRequestDict, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ScrapeResponse, ScrapeAndExtractFromUrlErrorBody]:
         """Send a ``POST`` request.
 
@@ -833,7 +847,10 @@ class AsyncScrapingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def scrape_and_extract_from_urls(
-        self, body: BatchScrapeRequest | BatchScrapeRequestDict, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        body: BatchScrapeRequest | BatchScrapeRequestDict,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BatchScrapeResponseObj, ScrapeAndExtractFromUrlsErrorBody]:
         """Send a ``POST`` request.
 
@@ -856,7 +873,7 @@ class AsyncScrapingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def stop_interactive_scrape_browser_session(
-        self, job_id: UUID, *, request_options: RequestOptionsOrDict | None = None
+        self, job_id: UUID, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[SuccessResponse, StopInteractiveScrapeBrowserSessionErrorBody]:
         """Send a ``DELETE`` request.
 

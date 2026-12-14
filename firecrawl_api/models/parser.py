@@ -4,13 +4,13 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .enums.mode1 import Mode1, Mode1OrStr
-from .enums.type17 import Type17OrStr
+from .enums.mode_parser import ModeParser, ModeParserOrStr
+from .enums.type_pdf import TypePdfOrStr
 
 
 class Parser(SdkBaseModel):
-    type_: Type17OrStr = Field(alias="type")
-    mode: Mode1OrStr = Mode1.AUTO
+    type_: TypePdfOrStr = Field(alias="type")
+    mode: ModeParserOrStr = ModeParser.AUTO
     """PDF parsing mode. "fast": text-based extraction only (embedded text, fastest). "auto" (default): attempts fast
     extraction first, falls back to OCR if needed. "ocr": forces OCR parsing on every page."""
 
@@ -19,6 +19,6 @@ class Parser(SdkBaseModel):
 
 
 class ParserDict(TypedDict):
-    type_: Type17OrStr
-    mode: NotRequired[Mode1OrStr]
+    type_: TypePdfOrStr
+    mode: NotRequired[ModeParserOrStr]
     max_pages: NotRequired[int]

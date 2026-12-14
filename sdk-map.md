@@ -54,7 +54,7 @@ run(main())
 
 Alternatively, scope it — `async with AsyncFirecrawlApiClient(...) as client:` closes the pool on exit.
 
-`AsyncClient` (`firecrawl_api/async_client.py`) mirrors `Client` method for method, each endpoint method a coroutine. It takes the same keywords, except that each client accepts only its own transport and — where the **Async Type** column differs — only its own flavor.
+`AsyncClient` (`firecrawl_api/async_client.py`) mirrors `Client` method for method, each endpoint method a coroutine. It takes the same keywords, except that each client accepts only its own transport and — where the **Async Type** column differs — only its own flavour.
 
 `Client` and `AsyncClient` are aliases of `FirecrawlApiClient` and `AsyncFirecrawlApiClient` — the names tracebacks and `repr()` show; all four import from the root.
 
@@ -67,17 +67,26 @@ Every API group is a property on the client (e.g. `client.account`). Every const
 | `base_url` | `str \| None` | `str \| None` | `None` |
 | `timeout` | `float` | `float` | `30.0` seconds |
 | `retry_options` | `int \| RetryOptionsOrDict \| None` | `int \| RetryOptionsOrDict \| None` | `None` |
+| `logging_options` | `LoggingOptionsOrDict \| None` | `LoggingOptionsOrDict \| None` | `None` |
+| `hooks` | `Sequence[SdkHook] \| SdkHooksDict \| None` | `Sequence[AsyncSdkHook] \| AsyncSdkHooksDict \| None` | `None` |
 | `custom_http_client` | `HttpClient \| None` | — | `None` |
 | `custom_async_http_client` | — | `AsyncHttpClient \| None` | `None` |
-| `bearer_auth` | `str \| None` | `str \| None` | `None` |
+| `bearer_auth` | `str \| Callable[[], str] \| None` | `str \| Callable[[], Awaitable[str]] \| None` | `None` |
 
 The types those columns name — where each imports from and, for a credentials dict, its keys:
 
 | Type | Import from | Shape |
 | --- | --- | --- |
 | `RetryOptionsOrDict` | `firecrawl_api.core` | a retry count, `RetryOptions`, or a dict: `max_retries: int` · `initial_delay: float` · `backoff_factor: float` · `max_delay: float` · `max_jitter: float` · `status_codes_to_retry: frozenset[int]` · `http_methods_to_retry: frozenset[HttpMethod]` |
-| `HttpClient` | `firecrawl_api.core` | protocol — `send(request: HttpRequest) -> HttpResponse` · `close()`; `send` returns once the head has arrived and never reads the body, and raises `TransportError` (from `core`) when no response arrives — anything else it raises is never retried |
+| `LoggingOptionsOrDict` | `firecrawl_api.core` | `LoggingOptions` or a dict: `log_request_headers: bool` · `log_response_headers: bool` · `log_request_body: bool` · `body_size_limit: int` · `redaction_placeholder: str` · `unmask_headers: AbstractSet[str]` · `mask_headers: AbstractSet[str]` · `mask_keys: AbstractSet[str]` |
+| `SdkHook` | `firecrawl_api.core` | protocol — `before_request(request: HttpRequest, context: HookContext) -> HttpRequest` · `after_response(response: HttpResponse, context: HookContext) -> HttpResponse`; subclass it and override either, or pass plain functions as an `SdkHooksDict` |
+| `SdkHooksDict` | `firecrawl_api.core` | dict — `on_request`: functions `(HttpRequest, HookContext) -> HttpRequest` · `on_response`: functions `(HttpResponse, HookContext) -> HttpResponse`; both optional, the `on_request` ones run first, any other key is ignored |
+| `HttpClient` | `firecrawl_api.core` | protocol — `send(request: HttpRequest) -> HttpResponse` · `close()`; `send` returns once the head has arrived and never reads the body, and raises `SdkConnectionError` (from `core`; `SdkTimeoutError` for a timeout) when no response arrives, as the response's reads do for a body they cannot deliver, naming the call as `request.method` and `safe_url(request.url)` — anything else it raises is never retried |
+| `Callable` | `firecrawl_api.core` | — |
+| `AsyncSdkHook` | `firecrawl_api.core` | protocol — the same two methods as `async def`, taking `AsyncHookContext` and `AsyncHttpResponse`; `async def` functions go in an `AsyncSdkHooksDict` |
+| `AsyncSdkHooksDict` | `firecrawl_api.core` | dict — the same two keys, each function `async def`, taking `AsyncHookContext` and, for a response, `AsyncHttpResponse` |
 | `AsyncHttpClient` | `firecrawl_api.core` | protocol — `async send(request: HttpRequest) -> AsyncHttpResponse` · `async aclose()`; the same obligation, awaited |
+| `Awaitable` | `firecrawl_api.core` | — |
 
 ### Retries — on by default
 
@@ -99,6 +108,33 @@ The wait before retry *n* is `initial_delay × backoff_factor^(n−1)` plus up t
 
 A single call overrides two of these through `request_options` (`firecrawl_api/core/request_options.py`): `max_retries` and `status_codes_to_retry`, each merged over the client's policy field by field — `request_options={"max_retries": 0}` turns retrying off for that one call and leaves every other call alone.
 
+### Logging — off by default
+
+Every HTTP exchange is written through the standard `logging` module under the `firecrawl_api` logger, and the SDK configures nothing itself. Set that logger's level to turn it on: INFO writes the request line and a 2xx response line, WARNING a non-2xx response line and each retry, ERROR a call that ends in an exception, and DEBUG the header dumps and the request body that the flags below turn on. Or set `FIRECRAWL_API_LOG=info|debug` before the process starts: it sets the level, turns the three flags on for `debug`, and adds a stderr handler only where nothing listens.
+
+`LoggingOptions` fields (source: `firecrawl_api/core/logging.py`). Pass only the fields you change; each one left out takes its default, and a name set you pass replaces its default:
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `log_request_headers` | `bool` | `False` |
+| `log_response_headers` | `bool` | `False` |
+| `log_request_body` | `bool` | `False` |
+| `body_size_limit` | `int` (bytes) | `32768` |
+| `redaction_placeholder` | `str` | `"REDACTED"` |
+| `unmask_headers` | `AbstractSet[str]` | `frozenset()` |
+| `mask_headers` | `AbstractSet[str]` | `frozenset()` |
+| `mask_keys` | `AbstractSet[str]` | `frozenset({"sig", "signature", "access_token", "apikey", "api_key", "client_secret", "password", "refresh_token", "code", "assertion", "client_assertion"})` |
+
+A single call is quietened through `request_options` (`firecrawl_api/core/request_options.py`): `log_level`, a `logging` level constant, is a floor below which that call's records are not written; it never turns a dump or the body on. A header value prints `REDACTED` unless its name is on the runtime's safe list, a query value unless its key is a paging name, and a form field whose key is in `mask_keys` always; a JSON body prints as sent; a response body is never logged.
+
+### Hooks — none by default
+
+A hook is caller code run on every attempt of every request, retries included (source: `firecrawl_api/core/hooks.py`). `before_request` runs after authentication and before the request line is logged, and returns the request to send: the one it was given, or a `dataclasses.replace` of it. `after_response` runs after the response line and the 401 check and before the retry decision, and returns the response the call acts on. The client's hooks run first, in order, then the call's.
+
+A single call adds hooks through `request_options` (`firecrawl_api/core/request_options.py`): `hooks`, a list of hooks or an `SdkHooksDict`, appended to the client's and never replacing them. The client keeps the hooks it was given uncopied, so a list changed after construction is read by the next call. On the async client the per-call options are `AsyncRequestOptions`, whose `hooks` are `AsyncSdkHook` or an `AsyncSdkHooksDict`; a hook of the other flavour is a type error, and nothing is checked at run time.
+
+A hook that raises ends the call with that exception, after any open response is closed. The one exception is `SdkConnectionError` raised from `before_request` naming the call, `safe_url(context.url)`: the attempt is retried as a failed send, under the same method and retry-count rules as a transport failure. Raised from `after_response`, it ends the call like any other exception.
+
 ---
 
 ## Error-handling model (read once — applies to every operation)
@@ -108,17 +144,24 @@ Every operation is reached in two response modes:
 - **Parsed call.** Returns the decoded payload and raises `ApiError` on an error status, with the decoded body on `.error` and the status on `.status_code`.
 - **Raw call.** Reached through `.with_raw_response`; returns `ApiResult` — `Success` or `Failure` — and never raises for an API error. Read `.payload` on a `Success` or `.error` on a `Failure`; both carry `.status_code` and `.headers`.
 
+Everything a call raises derives from `SdkError`, so one `except SdkError` covers any number of calls; every member names the call as `.method` and `.url` and keeps what caused it on `__cause__`. Besides `ApiError`, three members raise in **both** modes: `ResponseDecodeError` for a body its declared type rejects, `SdkConnectionError` for no usable response (`SdkTimeoutError` when it timed out) and `AuthSchemeError` for a credential that could not be applied. `ApiError` and `ResponseDecodeError` are siblings, so `except ApiError` never catches a 2xx that broke its contract.
+
 What `.error` holds is fixed per operation. There are two cases:
 
-- **Case A — typed error.** The operation documents at least one error status, so `firecrawl_api/errors/` declares a union alias over the bodies those statuses map to — `RawError` is always its last arm, for any undocumented status — and `.error` is annotated with that alias. Narrow it with `isinstance`. The operation blocks name the alias and the status each arm maps from.
+- **Case A — typed error.** The operation documents at least one error status, so `firecrawl_api/errors/` declares a union alias over the bodies those statuses map to — `RawError` is always its last arm, for any undocumented status — and `.error` is annotated with that alias. Narrow it with a `match` class pattern or `isinstance`. The operation blocks name the alias and the status each arm maps from.
 - **Case B — raw error.** The operation documents no error status; `.error` is `RawError` (`firecrawl_api/core/results.py`): `status_code: int` · `content: bytes` · `text(encoding="utf-8"): str` · `json(): Any`.
 
 Core runtime types (`firecrawl_api/core/`) — public members with their **declared types**, verbatim from source:
 
 | Type | Public members | Source |
 | --- | --- | --- |
-| `ApiError` — raised by every parsed call; `.error` is a Case A alias from `firecrawl_api/errors/` or `RawError` | `error: E` · `status_code: int` · `headers: Mapping[str, str]` | `firecrawl_api/core/exceptions.py` |
-| `ApiResult[T, E]` — returned by every raw call; the `Success[T] \| Failure[E]` union | `payload: T` (on `Success`) · `error: E` (on `Failure`) · `status_code: int` · `headers: Mapping[str, str]` (both on either) | `firecrawl_api/core/results.py` |
+| `SdkError` — the root of everything a call raises | `method: HttpMethod` · `url: str` — the path rendered, no query; the cause on `__cause__` | `firecrawl_api/core/exceptions.py` |
+| `ApiError` — raised by every parsed call; `.error` is a Case A alias from `firecrawl_api/errors/` or `RawError` | `error: E` · `status_code: int` · `headers: Mapping[str, str]` · `method: HttpMethod` · `url: str` | `firecrawl_api/core/exceptions.py` |
+| `ResponseDecodeError` — a body its declared type rejects, in both modes | `status_code: int` · `headers: Mapping[str, str]` · `method` · `url` | `firecrawl_api/core/exceptions.py` |
+| `SdkConnectionError` — no usable response, in both modes | `method` · `url`; the HTTP library's exception on `__cause__` | `firecrawl_api/core/exceptions.py` |
+| `SdkTimeoutError` — the `SdkConnectionError` that timed out | `timeout: float` · `method` · `url` | `firecrawl_api/core/exceptions.py` |
+| `AuthSchemeError` — a credential that could not be applied, in both modes | `scheme_failures: tuple[Exception, ...]` · `method` · `url` | `firecrawl_api/core/exceptions.py` |
+| `ApiResult[T, E]` — returned by every raw call; the `Success[T] \| Failure[E]` union | `payload: T` (on `Success`) · `error: E` (on `Failure`) · `status_code: int` · `headers: Mapping[str, str]` · `method: HttpMethod` · `url: str` (all four on either) | `firecrawl_api/core/results.py` |
 | `RawError` | `status_code: int` · `content: bytes` · `text(encoding="utf-8"): str` · `json(): Any` | `firecrawl_api/core/results.py` |
 
 Typed error bodies (the arms of a Case A alias) are ordinary models — no special handling. The operation's **Type sources** table gives the module that declares each one; read field names, declared types and JSON aliases there, as for any other model.
@@ -127,13 +170,37 @@ Typed error bodies (the arms of a Case A alias) are ordinary models — no speci
 try:
     response = client.agent.start_agent(AgentRequest(prompt="some example string"))
 except ApiError as e:
-    # Case A — typed error: e.error is StartAgentErrorBody
-    if isinstance(e.error, Agent402Error1):
-        # Handle 402
-        print(e.error)
-    if isinstance(e.error, RawError):
-        # Any other error status
-        print(e.status_code, e.error.text())
+    # Case A — typed error: e.error is StartAgentErrorBody.
+    match e.error:
+        case Agent402ErrorStartAgent():
+            # Handle 402.
+            print(e.status_code, e.error)
+        case Agent429ErrorStartAgent():
+            # Handle 429.
+            print(e.status_code, e.error)
+        case RawError():
+            # Any other error status.
+            print(e.status_code, e.error.text())
+except ResponseDecodeError as e:
+    # Body rejected by its declared type.
+    print(f"{e.status_code}: undecodable body ({type(e.__cause__).__name__})")
+except SdkTimeoutError as e:
+    # No response, body or next event in time.
+    print(f"{e.method} {e.url} timed out after {e.timeout} s")
+except SdkConnectionError as e:
+    # Refused, dropped, or cut off mid-body.
+    print(f"{e.method} {e.url} could not connect: {e.__cause__!r}")
+except AuthSchemeError as e:
+    # A credential could not be applied; one failure per scheme tried.
+    for failure in e.scheme_failures:
+        print(f"{e.method} {e.url} unauthenticated: {failure}")
+except SdkError as e:
+    # A member added later.
+    print(e)
+except Exception as e:
+    # Not a call failure: input refused before sending (ValueError), a handler you wrote raising, or a bug here.
+    print(f"not a call failure: {e!r}")
+    raise e
 ```
 
 **Raw (`.with_raw_response`) variants: present on every operation** — the same call returns `ApiResult` instead of raising, with the same body on `Failure.error`. Of **52 operations**, **45 are Case A (typed)** and **7 are Case B (raw)**.
@@ -151,7 +218,7 @@ Each links to a sub-page with one block per operation, headed by its full access
 | **Four spellings, one signature** — the same method name and parameters on `Client` and `AsyncClient`, each also reachable through `.with_raw_response`; the async twin is a coroutine to `await`, with the same return types and error case, and where the **Async Type** column differs, pass the type it names | Getting a client |
 | **Parsed raises, raw returns** — `ApiError` versus `ApiResult` | Error-handling model |
 | **Case B error is always `RawError`** — also the last arm of every Case A alias, where a block's **Error arms** bullet ends in it | Error-handling model |
-| **A trailing `request_options`** — keyword-only and optional, for per-call overrides such as a timeout, extra headers, `max_retries` or `status_codes_to_retry`; every signature ends with it | here (`firecrawl_api/core/request_options.py`), Retries |
+| **A trailing `request_options`** — keyword-only and optional, for per-call overrides such as a timeout, extra headers, `max_retries`, `status_codes_to_retry`, `log_level` or `hooks`; every signature ends with it | here (`firecrawl_api/core/request_options.py`), Retries, Logging, Hooks |
 | **Base URL `https://api.firecrawl.dev/v2`** — this SDK's only server; override it with `base_url="https://…"` | Servers & auth |
 | **Parameter names are literal** — signatures are generated code verbatim, and everything behind the bare `*` must be passed by name | here |
 | **A parameter's wire name is its Python name** — sent as-is on the path, query string, header or body, unless the block's **Params** bullet carries a wire name beside the role | here |
@@ -160,24 +227,24 @@ Each links to a sub-page with one block per operation, headed by its full access
 
 Sub-pages chunk per `###` block: each block is self-contained given the table above, and assumes this page is loaded beside it.
 
-| Controller | Ops | Page |
-| --- | --- | --- |
-| `client.account` | 1 | [map/operations/account.md](map/operations/account.md) |
-| `client.agent` | 3 | [map/operations/agent.md](map/operations/agent.md) |
-| `client.billing` | 4 | [map/operations/billing.md](map/operations/billing.md) |
-| `client.crawling` | 6 | [map/operations/crawling.md](map/operations/crawling.md) |
-| `client.developer` | 2 | [map/operations/developer.md](map/operations/developer.md) |
-| `client.extraction` | 2 | [map/operations/extraction.md](map/operations/extraction.md) |
-| `client.feedback` | 2 | [map/operations/feedback.md](map/operations/feedback.md) |
-| `client.interact` | 4 | [map/operations/interact.md](map/operations/interact.md) |
-| `client.mapping_api` | 1 | [map/operations/mapping_api.md](map/operations/mapping_api.md) |
-| `client.miscellaneous` | 1 | [map/operations/miscellaneous.md](map/operations/miscellaneous.md) |
-| `client.monitoring` | 8 | [map/operations/monitoring.md](map/operations/monitoring.md) |
-| `client.research_api` | 3 | [map/operations/research_api.md](map/operations/research_api.md) |
-| `client.scraping` | 9 | [map/operations/scraping.md](map/operations/scraping.md) |
-| `client.search` | 2 | [map/operations/search.md](map/operations/search.md) |
-| `client.support` | 2 | [map/operations/support.md](map/operations/support.md) |
-| `client.threat_protection` | 2 | [map/operations/threat_protection.md](map/operations/threat_protection.md) |
+| Controller | Class | Ops | Page |
+| --- | --- | --- | --- |
+| `client.account` | `Account` / `AsyncAccount` | 1 | [map/operations/account.md](map/operations/account.md) |
+| `client.agent` | `Agent` / `AsyncAgent` | 3 | [map/operations/agent.md](map/operations/agent.md) |
+| `client.billing` | `Billing` / `AsyncBilling` | 4 | [map/operations/billing.md](map/operations/billing.md) |
+| `client.crawling` | `Crawling` / `AsyncCrawling` | 6 | [map/operations/crawling.md](map/operations/crawling.md) |
+| `client.developer` | `Developer` / `AsyncDeveloper` | 2 | [map/operations/developer.md](map/operations/developer.md) |
+| `client.extraction` | `Extraction` / `AsyncExtraction` | 2 | [map/operations/extraction.md](map/operations/extraction.md) |
+| `client.feedback` | `Feedback` / `AsyncFeedback` | 2 | [map/operations/feedback.md](map/operations/feedback.md) |
+| `client.interact` | `Interact` / `AsyncInteract` | 4 | [map/operations/interact.md](map/operations/interact.md) |
+| `client.mapping_api` | `MappingApi` / `AsyncMappingApi` | 1 | [map/operations/mapping_api.md](map/operations/mapping_api.md) |
+| `client.miscellaneous` | `Miscellaneous` / `AsyncMiscellaneous` | 1 | [map/operations/miscellaneous.md](map/operations/miscellaneous.md) |
+| `client.monitoring` | `Monitoring` / `AsyncMonitoring` | 8 | [map/operations/monitoring.md](map/operations/monitoring.md) |
+| `client.research_api` | `ResearchApi` / `AsyncResearchApi` | 3 | [map/operations/research_api.md](map/operations/research_api.md) |
+| `client.scraping` | `Scraping` / `AsyncScraping` | 9 | [map/operations/scraping.md](map/operations/scraping.md) |
+| `client.search` | `Search` / `AsyncSearch` | 2 | [map/operations/search.md](map/operations/search.md) |
+| `client.support` | `Support` / `AsyncSupport` | 2 | [map/operations/support.md](map/operations/support.md) |
+| `client.threat_protection` | `ThreatProtection` / `AsyncThreatProtection` | 2 | [map/operations/threat_protection.md](map/operations/threat_protection.md) |
 
 ---
 
@@ -189,12 +256,12 @@ Sub-pages chunk per `###` block: each block is self-contained given the table ab
 | --- | --- | --- |
 | Models (`SdkBaseModel` pydantic classes) | 303 | `firecrawl_api/models/` |
 | Enums (`Enum` over `str`) — Python member names + wire values | 85 | `firecrawl_api/models/enums/` |
-| Unions (plain) — `TypeAlias` over the arms | 16 | `firecrawl_api/models/unions/` |
+| Unions (plain) — `TypeAlias` over the arms | 14 | `firecrawl_api/models/unions/` |
 | Error aliases (one per Case A operation) | 44 | `firecrawl_api/errors/` |
 
 Conventions: a model is a `SdkBaseModel` (pydantic) class; a field whose wire name differs from its Python name carries it as `Field(alias=…)` (`javascript_returns` ↔ `"javascriptReturns"`) — read the alias off the field rather than deriving it. An omittable field is annotated `Optional[T]` and defaults to `UNSET`, and one that may also be explicitly null is `OptionalNullable[T]`; both come from `core` and neither is `typing.Optional` — there is no `None` arm unless the spec declared the property nullable, so passing `None` to the first is a type error rather than a value that serializes.
 
-Every model, enum and union also has an **input companion**, exported beside it from the same package (`Actions` ↔ `ActionsDict`). Wherever a signature names the companion you may pass either the model instance or a plain dict with the same keys, whichever reads better at the call site. An enum is a real `Enum` subclass over `str`; its companion is spelled `<Name>OrStr` or `<Name>OrInt` (`ChangeStatus` ↔ `ChangeStatusOrStr`) and additionally accepts a wire value this SDK version does not know. A union is a `TypeAlias` over its arms.
+Every model, enum and union also has an **input companion**, exported beside it from the same package (`Actions` ↔ `ActionsDict`). Wherever a signature names the companion you may pass either the model instance or a plain dict with the same keys, whichever reads better at the call site. An enum is a real `Enum` subclass over `str`; its companion is spelled `<Name>OrStr` or `<Name>OrInt` (`ChangeStatus` ↔ `ChangeStatusOrStr`) and additionally accepts a wire value this SDK version does not know. A union is a `TypeAlias` over its arms, ending in `Unknown`: a value this SDK version does not know, kept as it arrived in `.root` and sent back unchanged. An untagged one takes the first arm, in the order listed, that accepts the value.
 
 Import paths by content type (`from <package> import <Name>`):
 
@@ -206,20 +273,20 @@ Import paths by content type (`from <package> import <Name>`):
 | Enums | `firecrawl_api.models.enums` |
 | Unions | `firecrawl_api.models.unions`, `firecrawl_api.models` |
 | Error aliases | `firecrawl_api.errors` |
-| Core runtime (`ApiError`, `ApiResult`, `RawError`, …) | `firecrawl_api.core` |
+| Core runtime (`SdkError`, `ApiError`, `ApiResult`, `RawError`, …) | `firecrawl_api.core` |
 
 ---
 
 ## Servers & auth
 
-**Bearer token.** Pass `bearer_auth="<token>"`.
+**Bearer token.** Pass `bearer_auth="<token>"`, or a function returning it. A function is called on every request (an `async def` on the async client) and must return the credential: one that returns `None` or an empty string raises `AuthSchemeError` before anything is sent, as an empty string passed directly does. Left unset in code, it is read from `FIRECRAWL_API_BEARER_AUTH`.
 
 Operation blocks name their scheme in an **Auth** bullet; an operation whose spec declares no scheme carries no such bullet.
 
 - `AND` — every scheme listed must be configured for the call to succeed.
 - `OR` — any one of the schemes listed can be used; the first one you configured is the one sent, in the order listed.
 
-A scheme you did not configure is skipped silently rather than raising, and the request is sent anyway — so an authentication failure can mean no credential was sent rather than a bad one.
+A credential an operation requires but you did not configure fails that call with `AuthSchemeError` before anything is sent, naming the missing keyword; it is never sent anonymously. A keyword left unset in code is read from its environment variables once, when the client is built; a blank variable counts as unset, and a credentials object is read only when every member it requires is set. A `401` to a token the SDK issued drops that token and re-sends the call once with a fresh one; a `401` to a Basic, bearer or API-key credential is returned as it is.
 
 **One environment, one server** (`firecrawl_api/server/server_config.py`). The spec declares a single environment, so no `environment` keyword exists; the base URL and its override point:
 

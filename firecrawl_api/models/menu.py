@@ -4,12 +4,12 @@ from pydantic import Field
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .enums.type12 import Type12OrStr
+from .enums.type_menu import TypeMenuOrStr
 
 
 class Menu(SdkBaseModel):
-    type_: Type12OrStr = Field(alias="type")
+    type_: TypeMenuOrStr = Field(alias="type")
 
 
 class MenuDict(TypedDict):
-    type_: Type12OrStr
+    type_: TypeMenuOrStr

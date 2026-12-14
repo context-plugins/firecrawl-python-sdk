@@ -4,12 +4,12 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, RFC3339DateTime, SdkBaseModel
-from .enums.status10 import Status10OrStr
+from .enums.status_destroyed import StatusDestroyedOrStr
 
 
 class Session(SdkBaseModel):
     id: Optional[str] = UNSET
-    status: Optional[Status10OrStr] = UNSET
+    status: Optional[StatusDestroyedOrStr] = UNSET
     cdp_url: Optional[str] = Field(default=UNSET, alias="cdpUrl")
     live_view_url: Optional[str] = Field(default=UNSET, alias="liveViewUrl")
     interactive_live_view_url: Optional[str] = Field(default=UNSET, alias="interactiveLiveViewUrl")
@@ -22,7 +22,7 @@ class Session(SdkBaseModel):
 
 class SessionDict(TypedDict):
     id: NotRequired[str]
-    status: NotRequired[Status10OrStr]
+    status: NotRequired[StatusDestroyedOrStr]
     cdp_url: NotRequired[str]
     live_view_url: NotRequired[str]
     interactive_live_view_url: NotRequired[str]

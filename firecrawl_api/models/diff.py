@@ -18,11 +18,11 @@ class Diff(SdkBaseModel):
     text: Optional[str] = UNSET
     """Unified markdown diff. Present on markdown-only and mixed-mode monitors."""
 
-    json_value: Optional[Any] = Field(default=UNSET, alias="json")
+    json_value: Optional[dict[str, Any]] = Field(default=UNSET, alias="json")
     """For markdown-only monitors, a parseDiff AST ``{ files: [...] }``. For JSON-extraction (and mixed-mode) monitors,
     a per-field ``{ previous, current }`` map keyed by the JSON path into the extraction (e.g. ``plans[0].price``)."""
 
 
 class DiffDict(TypedDict):
     text: NotRequired[str]
-    json_value: NotRequired[Any]
+    json_value: NotRequired[dict[str, Any]]

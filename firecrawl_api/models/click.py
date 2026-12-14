@@ -4,11 +4,11 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import SdkBaseModel
-from .enums.type21 import Type21OrStr
+from .enums.type_click import TypeClickOrStr
 
 
 class Click(SdkBaseModel):
-    type_: Type21OrStr = Field(alias="type")
+    type_: TypeClickOrStr = Field(alias="type")
     """Click on an element"""
 
     selector: str
@@ -20,6 +20,6 @@ class Click(SdkBaseModel):
 
 
 class ClickDict(TypedDict):
-    type_: Type21OrStr
+    type_: TypeClickOrStr
     selector: str
     all: NotRequired[bool]

@@ -4,12 +4,12 @@ from pydantic import Field
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .enums.type1 import Type1OrStr
+from .enums.type_markdown import TypeMarkdownOrStr
 
 
 class Markdown(SdkBaseModel):
-    type_: Type1OrStr = Field(alias="type")
+    type_: TypeMarkdownOrStr = Field(alias="type")
 
 
 class MarkdownDict(TypedDict):
-    type_: Type1OrStr
+    type_: TypeMarkdownOrStr

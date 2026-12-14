@@ -4,7 +4,7 @@
 
 Accessor: `client.research_api` · Source: `firecrawl_api/apis/research_api.py` · 3 operations
 
-Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
+Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
 ### client.research_api.research_get_paper
 
@@ -27,7 +27,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /search/research/papers/{id}/similar`
 - **Auth**: `bearer_auth`
-- **Signature**: `def research_related_papers(id_: str, intent: str, *, mode: Mode5OrStr | None = Mode5.SIMILAR, k: int | None = 40, rerank: bool | None = None, anchor: str | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def research_related_papers(id_: str, intent: str, *, mode: ModeResearchRelatedPapersOrStr | None = ModeResearchRelatedPapers.SIMILAR, k: int | None = 40, rerank: bool | None = None, anchor: str | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `id_`, `intent`
 - **Params**: `id_` — path `id` · `intent` — query · `mode` — query · `k` — query · `rerank` — query · `anchor` — query
 - **Returns (parsed)**: `ResearchSimilarPapersResponse`
@@ -37,7 +37,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `Mode5OrStr` | `firecrawl_api/models/enums/mode5.py` |
+| `ModeResearchRelatedPapersOrStr` | `firecrawl_api/models/enums/mode_research_related_papers.py` |
 | `ResearchSimilarPapersResponse` | `firecrawl_api/models/research_similar_papers_response.py` |
 | `ResearchRelatedPapersErrorBody` | `firecrawl_api/errors/research_related_papers_error.py` |
 

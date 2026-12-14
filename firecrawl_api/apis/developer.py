@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -19,7 +20,7 @@ from ..errors.developer_search_error import DeveloperSearchErrorBody, developer_
 from ..errors.developer_search_post_error import DeveloperSearchPostErrorBody, developer_search_post_error_mapper
 from ..models.developer_search_response import DeveloperSearchResponse
 from ..models.enums.skills import SkillsOrStr
-from ..models.enums.types1 import Types1OrStr
+from ..models.enums.types_doc import TypesDocOrStr
 from ..models.search_developer_request import SearchDeveloperRequest, SearchDeveloperRequestDict
 from ..server.server import Server
 
@@ -33,7 +34,7 @@ class Developer:
         query: str,
         *,
         k: int | None = 10,
-        types: list[Types1OrStr] | None = None,
+        types: list[TypesDocOrStr] | None = None,
         repos: list[str] | None = None,
         sources: list[str] | None = None,
         skills: SkillsOrStr | None = None,
@@ -145,7 +146,7 @@ class AsyncDeveloper:
         query: str,
         *,
         k: int | None = 10,
-        types: list[Types1OrStr] | None = None,
+        types: list[TypesDocOrStr] | None = None,
         repos: list[str] | None = None,
         sources: list[str] | None = None,
         skills: SkillsOrStr | None = None,
@@ -157,7 +158,7 @@ class AsyncDeveloper:
         max_stars: int | None = None,
         archived: bool | None = None,
         fork: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> DeveloperSearchResponse:
         """Send a ``GET`` request.
 
@@ -226,7 +227,7 @@ class AsyncDeveloper:
         self,
         body: SearchDeveloperRequest | SearchDeveloperRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> DeveloperSearchResponse:
         """Send a ``POST`` request.
 
@@ -254,7 +255,7 @@ class DeveloperWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
         query: str,
         *,
         k: int | None = 10,
-        types: list[Types1OrStr] | None = None,
+        types: list[TypesDocOrStr] | None = None,
         repos: list[str] | None = None,
         sources: list[str] | None = None,
         skills: SkillsOrStr | None = None,
@@ -313,7 +314,7 @@ class DeveloperWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             query_params=[
                 param[str]("query", query),
                 param[int | None]("k", k),
-                param[list[Types1OrStr] | None]("types", types),
+                param[list[TypesDocOrStr] | None]("types", types),
                 param[list[str] | None]("repos", repos),
                 param[list[str] | None]("sources", sources),
                 param[SkillsOrStr | None]("skills", skills),
@@ -365,7 +366,7 @@ class AsyncDeveloperWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         query: str,
         *,
         k: int | None = 10,
-        types: list[Types1OrStr] | None = None,
+        types: list[TypesDocOrStr] | None = None,
         repos: list[str] | None = None,
         sources: list[str] | None = None,
         skills: SkillsOrStr | None = None,
@@ -377,7 +378,7 @@ class AsyncDeveloperWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         max_stars: int | None = None,
         archived: bool | None = None,
         fork: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[DeveloperSearchResponse, DeveloperSearchErrorBody]:
         """Send a ``GET`` request.
 
@@ -424,7 +425,7 @@ class AsyncDeveloperWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             query_params=[
                 param[str]("query", query),
                 param[int | None]("k", k),
-                param[list[Types1OrStr] | None]("types", types),
+                param[list[TypesDocOrStr] | None]("types", types),
                 param[list[str] | None]("repos", repos),
                 param[list[str] | None]("sources", sources),
                 param[SkillsOrStr | None]("skills", skills),
@@ -447,7 +448,7 @@ class AsyncDeveloperWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         self,
         body: SearchDeveloperRequest | SearchDeveloperRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[DeveloperSearchResponse, DeveloperSearchPostErrorBody]:
         """Send a ``POST`` request.
 
